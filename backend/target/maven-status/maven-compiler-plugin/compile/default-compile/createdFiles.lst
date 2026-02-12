@@ -1,0 +1,6 @@
+com\kwertie\database\DatabaseManager.class
+com\kwertie\service\MessageService.class
+com\kwertie\Application.class
+com\kwertie\controller\MessageController.class
+com\kwertie\repository\MessageRepository.class
+com\kwertie\controller\MessageController$Response.class
