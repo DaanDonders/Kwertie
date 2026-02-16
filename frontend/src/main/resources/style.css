@@ -1,0 +1,17 @@
+.root {
+    -fx-background-image: url("kwertie-background1.png");
+    -fx-background-size: cover;
+    /* cover fills the window but keeps aspect ratio */
+    /* fill the window */
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+.message {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+    -fx-padding: 10;
+    -fx-background-radius: 10;
+    -fx-max-width: 400;
+    -fx-alignment: center;
+}

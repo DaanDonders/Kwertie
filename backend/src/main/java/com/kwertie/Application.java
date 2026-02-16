@@ -10,13 +10,13 @@ public class Application {
         // Maak een Javalin server instance aan op poort 7000
         // Javalin regelt alle HTTP-verzoeken (GET, POST, PUT, DELETE)
         // Dit is de ingang van de backend
-        Javalin app = Javalin.create().start(7000);
+        Javalin app = Javalin.create().start(7001);
 
         // Registreer de routes van de controller
         // Elke route koppelt een URL endpoint aan een handler
         new MessageController().registerRoutes(app);
 
         // Console output zodat je weet dat de backend draait
-        System.out.println("Backend running on http://localhost:7000");
+        System.out.println("Backend running on http://localhost:7001");
     }
 }
