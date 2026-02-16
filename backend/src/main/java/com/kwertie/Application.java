@@ -7,7 +7,7 @@ public class Application {
 
     public static void main(String[] args) {
 
-        // Maak een Javalin server instance aan op poort 7000
+        // Maak een Javalin server instance aan op poort 7001
         // Javalin regelt alle HTTP-verzoeken (GET, POST, PUT, DELETE)
         // Dit is de ingang van de backend
         Javalin app = Javalin.create().start(7001);

@@ -49,7 +49,7 @@ public class MainController {
      */
     private void fetchMessageFromBackend() {
         try {
-            URL url = new URL("http://localhost:7000/api/hello"); // <-- backend endpoint
+            URL url = new URL("http://localhost:7001/api/hello"); // <-- backend endpoint
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
             connection.setRequestMethod("GET");
 
