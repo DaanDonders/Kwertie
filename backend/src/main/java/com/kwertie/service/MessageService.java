@@ -1,5 +1,8 @@
 package com.kwertie.service;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.kwertie.repository.MessageRepository;
 
 /**
@@ -29,5 +32,14 @@ public class MessageService {
      */
     public String getHelloMessage() {
         return repository.getMessageById(1);
+    }
+    public List<String> getWordArray(){
+        List<String> words = new ArrayList<>();
+        words.add("apple");
+        words.add("banana");
+        words.add("orange");
+        words.add("table");
+        words.add("chair");
+        return words;
     }
 }
