@@ -5,14 +5,10 @@ import com.kwertie.ui.controllers.*;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
-
-
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import com.google.gson.Gson;
-import com.google.gson.annotations.SerializedName;
 import java.util.List;
 
 
@@ -69,11 +65,8 @@ public class MainController {
 
             //String message = JsonParser.getField(response, "message");
             List<String> Listmessage = JsonParser.getFieldAsList(response, "message"); 
-            // TypingController typingController = new TypingController();
+            TypingController typingController = new TypingController();
             
-            // for(String message1 : Listmessage){
-            //     typingController.initialize(message1);
-            // }
 
 
 
@@ -85,6 +78,7 @@ public class MainController {
         
         
     }
+
 }
 
 
