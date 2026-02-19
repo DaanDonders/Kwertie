@@ -89,3 +89,7 @@ mysql-data/
 ############################
 *.swp
 *~
+
+# Optional extra safety
+**/pgdata/
+httpRequests/

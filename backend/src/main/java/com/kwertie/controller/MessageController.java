@@ -5,7 +5,6 @@ import io.javalin.Javalin;
 import io.javalin.http.Handler;
 import java.util.List;
 
-import org.eclipse.jetty.server.handler.HandlerWrapper;
 /**
  * MessageController
  *
@@ -35,22 +34,37 @@ public class MessageController {
         Handler helloHandler = ctx -> {
             // Haal het bericht op via de service
             String message = service.getHelloMessage();
-            
+
             // We sturen de database inhoud door als een object zodat de JSON-response
             // duidelijk gestructureerd is. Hierdoor heeft elk veld een naam (key)
             // en is het makkelijk uit te breiden of te verwerken aan de frontend kant.
-            ctx.json(new Response(message));
-            
+            ctx.json(new ApiResponse<>(message, "success"));
+
         };
 
-        Handler ListHandler = ctx ->{
-            List<String> message1 = service.getWordArray();
-            ctx.json(new Response1(message1));
+        Handler listHandler = ctx -> {
+            List<String> words = service.getWordArray();
+            ctx.json(new ApiResponse<>(words, "success"));
         };
 
         // Registratie van GET endpoint
         app.get("/api/hello", helloHandler);
-        app.get("/api/List", ListHandler);
+        app.get("/api/list", listHandler);
+    }
+
+    /**
+     * Generieke API-response wrapper
+     *
+     * @param <T> Type van de data
+     */
+    private static class ApiResponse<T> {
+        public T data;
+        public String status;
+
+        public ApiResponse(T data, String status) {
+            this.data = data;
+            this.status = status;
+        }
     }
 
     /**
@@ -64,17 +78,4 @@ public class MessageController {
             this.message = message;
         }
     }
-    
-
-
-
-    private static class Response1 {
-        public Object message; // of List<String> message;
-            public Response1(Object message) {
-                this.message = message; 
-            }
-    }   
-
-  
-
 }

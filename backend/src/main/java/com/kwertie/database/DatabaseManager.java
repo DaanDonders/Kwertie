@@ -20,11 +20,11 @@ public class DatabaseManager {
     // - localhost:1433 → SQL Server draait lokaal op poort 1433
     // - databaseName → naam van de database
     // - encrypt/trustServerCertificate → nodig voor lokale SQL Server configuratie
-    private static final String URL = "jdbc:sqlserver://localhost:1433;databaseName=KwertieDB;encrypt=true;trustServerCertificate=true";
+    private static final String URL = "jdbc:postgresql://localhost:5432/kwertie_db";
 
     // Inloggegevens voor SQL Server
-    private static final String USER = "sa";
-    private static final String PASSWORD = "YourStrong!Passw0rd";
+    private static final String USER = "admin";
+    private static final String PASSWORD = "admin";
 
     /**
      * Maakt en returnt een actieve database connectie.
