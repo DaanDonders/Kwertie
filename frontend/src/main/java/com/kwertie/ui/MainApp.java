@@ -19,7 +19,7 @@ public class MainApp extends Application {
         stage.setWidth(1280);
         stage.setHeight(720);
         stage.show();
-    }
+    } 
 
     public static void main(String[] args) {
         launch();

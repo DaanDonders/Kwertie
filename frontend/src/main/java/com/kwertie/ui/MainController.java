@@ -1,18 +1,25 @@
 package com.kwertie.ui;
 
+import com.kwertie.ui.controllers.*;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import com.google.gson.Gson;
+import com.google.gson.annotations.SerializedName;
+import java.util.List;
+
 
 import com.kwertie.ui.util.JsonParser;
 
 public class MainController {
-
+    
     @FXML
     private VBox messageContainer = new VBox();
 
@@ -49,23 +56,38 @@ public class MainController {
      */
     private void fetchMessageFromBackend() {
         try {
-            URL url = new URL("http://localhost:7001/api/hello"); // <-- backend endpoint
+            URL url = new URL("http://localhost:7001/api/List"); // <-- backend endpoint
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
             connection.setRequestMethod("GET");
 
             BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(connection.getInputStream()));
+                new InputStreamReader(connection.getInputStream()));
 
             String response = reader.readLine(); // assume single-line message
             reader.close();
+            System.out.println(response);
 
-            String message = JsonParser.getField(response, "message");
+            //String message = JsonParser.getField(response, "message");
+            List<String> Listmessage = JsonParser.getFieldAsList(response, "message"); 
+            // TypingController typingController = new TypingController();
+            
+            // for(String message1 : Listmessage){
+            //     typingController.initialize(message1);
+            // }
 
-            addMessage(message); // add the message to the VBox with styling
+
 
         } catch (Exception e) {
             e.printStackTrace();
             addMessage("Error connecting to backend");
         }
+
+        
+        
     }
 }
+
+
+
+
+
