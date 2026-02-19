@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+
+<VBox fx:id="messageContainer"
+      alignment="BOTTOM_CENTER"
+      spacing="20"
+      stylesheets="@style.css"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.kwertie.ui.MainController">
+
+    <Label fx:id="messageLabel"
+           text="Loading..."
+           styleClass="title"/>
+</VBox>

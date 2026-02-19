@@ -1,0 +1,40 @@
+.root {
+    -fx-background-image: url("kwertie-background.png");
+    -fx-background-size: cover;
+    /* cover fills the window but keeps aspect ratio */
+    /* fill the window */
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+.message {
+    -fx-background-color: #34495e;
+    -fx-text-fill: white;
+    -fx-padding: 10;
+    -fx-background-radius: 10;
+    -fx-max-width: 400;
+    -fx-alignment: center;
+}
+
+.word-label {
+    -fx-font-size: 32px;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+}
+
+.word-correct {
+    -fx-text-fill: green;
+}
+
+.word-wrong {
+    -fx-text-fill: red;
+}
+
+.input-field {
+    -fx-font-size: 18px;
+    -fx-pref-width: 250px;
+}
+
+.main-button {
+    -fx-font-size: 18px;
+}
