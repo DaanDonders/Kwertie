@@ -10,7 +10,7 @@ public class MainApp extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/main.fxml"));
+                getClass().getResource("/TypingView.fxml"));
 
         Scene scene = new Scene(loader.load());
 
@@ -19,7 +19,7 @@ public class MainApp extends Application {
         stage.setWidth(1280);
         stage.setHeight(720);
         stage.show();
-    }
+    } 
 
     public static void main(String[] args) {
         launch();

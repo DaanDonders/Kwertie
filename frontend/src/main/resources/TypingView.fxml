@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.kwertie.ui.controllers.TypingController"
+      spacing="20"
+      alignment="CENTER"
+      stylesheets="@style.css">
+
+    <Label fx:id="wordLabel" text="..." styleClass="word-label"/>
+
+    <TextField fx:id="inputField" promptText="Type het woord..." styleClass="input-field"/>
+
+    <Button text="Nieuw woord" onAction="#loadNewWord" styleClass="main-button"/>
+
+</VBox>
