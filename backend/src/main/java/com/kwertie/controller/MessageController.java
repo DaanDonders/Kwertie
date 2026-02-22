@@ -41,7 +41,6 @@ public class MessageController {
             // duidelijk gestructureerd is. Hierdoor heeft elk veld een naam (key)
             // en is het makkelijk uit te breiden of te verwerken aan de frontend kant.
             ctx.json(new ApiResponse<>(message, "success"));
-
         };
 
         Handler listHandler = ctx -> {

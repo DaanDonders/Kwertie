@@ -1,5 +1,10 @@
 package com.kwertie.controller.dto;
 
+/**
+ * Data Transfer Object (DTO) voor een inkomend scoreberekeningsverzoek.
+ * Bevat alle benodigde spelgegevens die door de client worden doorgestuurd.
+ * Wordt gebruikt door de controller om een GameSession op te bouwen.
+ */
 public class ScoreCalculationRequest {
 
     private String gameMode;
