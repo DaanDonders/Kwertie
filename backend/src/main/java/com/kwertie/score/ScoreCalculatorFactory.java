@@ -1,0 +1,19 @@
+package com.kwertie.score;
+
+import com.kwertie.configuration.GameMode;
+import com.kwertie.score.impl.FallingWordsScoreCalculator;
+
+/**
+ * Factoryklasse voor het aanmaken van de juiste ScoreCalculator.
+ * Selecteert op basis van de gekozen GameMode de bijbehorende implementatie.
+ * Centraliseert de het creëren van ScoreCalculator implementaties zodat de
+ * service geen concrete klassen hoeft te kennen.
+ */
+public class ScoreCalculatorFactory {
+    public ScoreCalculator getCalculator(GameMode gameMode) {
+
+        return switch (gameMode) {
+            case FALLING_WORDS -> new FallingWordsScoreCalculator();
+        };
+    }
+}

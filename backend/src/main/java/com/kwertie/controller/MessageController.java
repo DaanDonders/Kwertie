@@ -1,6 +1,8 @@
 package com.kwertie.controller;
 
 import com.kwertie.service.MessageService;
+import com.kwertie.controller.response.ApiResponse;
+
 import io.javalin.Javalin;
 import io.javalin.http.Handler;
 import java.util.List;
@@ -39,7 +41,6 @@ public class MessageController {
             // duidelijk gestructureerd is. Hierdoor heeft elk veld een naam (key)
             // en is het makkelijk uit te breiden of te verwerken aan de frontend kant.
             ctx.json(new ApiResponse<>(message, "success"));
-
         };
 
         Handler listHandler = ctx -> {
@@ -50,32 +51,5 @@ public class MessageController {
         // Registratie van GET endpoint
         app.get("/api/hello", helloHandler);
         app.get("/api/list", listHandler);
-    }
-
-    /**
-     * Generieke API-response wrapper
-     *
-     * @param <T> Type van de data
-     */
-    private static class ApiResponse<T> {
-        public T data;
-        public String status;
-
-        public ApiResponse(T data, String status) {
-            this.data = data;
-            this.status = status;
-        }
-    }
-
-    /**
-     * Eenvoudige inner class voor JSON response
-     * Javalin kan elk object converteren naar JSON
-     */
-    private static class Response {
-        public String message;
-
-        public Response(String message) {
-            this.message = message;
-        }
     }
 }
