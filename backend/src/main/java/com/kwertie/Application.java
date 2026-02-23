@@ -1,6 +1,7 @@
 package com.kwertie;
 
 import com.kwertie.controller.MessageController;
+
 import io.javalin.Javalin;
 
 public class Application {
