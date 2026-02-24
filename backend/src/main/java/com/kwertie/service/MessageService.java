@@ -39,4 +39,16 @@ public class MessageService {
     public List<String> getWordArray() {
         return wordRepository.getAllWords();
     }
+    
+    public List<String> getWordArrayAscending(){
+        return wordRepository.getAllWordsAscending();
+    }
+    
+    public List<String> getWordArrayDescending(){
+        return wordRepository.getAllWordsDescending();
+    }
+    public List<String> getWordArrayRandom(){
+        return wordRepository.getAllWordsRandom();  
+    }
+
 }
