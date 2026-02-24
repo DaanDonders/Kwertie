@@ -1,4 +1,4 @@
-package com.kwertie.controller.response;
+package com.kwertie.api.dto;
 
 /**
  * Generieke API-response wrapper

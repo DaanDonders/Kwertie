@@ -1,7 +1,7 @@
 package com.kwertie.controller;
 
+import com.kwertie.api.dto.ApiResponse;
 import com.kwertie.service.MessageService;
-import com.kwertie.controller.response.ApiResponse;
 
 import io.javalin.Javalin;
 import io.javalin.http.Handler;
