@@ -36,18 +36,18 @@ public class MessageService {
         return messageRepository.getMessageById(1);
     }
 
-    public List<String> getWordArray() {
-        return wordRepository.getAllWords();
-    }
+    // public List<String> getWordArray() {
+    //     return wordRepository.getAllWords();
+    // }
     
-    public List<String> getWordArrayAscending(){
+    public List<String> getWordsAscending(){
         return wordRepository.getAllWordsAscending();
     }
     
-    public List<String> getWordArrayDescending(){
+    public List<String> getWordsDescending(){
         return wordRepository.getAllWordsDescending();
     }
-    public List<String> getWordArrayRandom(){
+    public List<String> getWordsRandom(){
         return wordRepository.getAllWordsRandom();  
     }
 

@@ -5,18 +5,18 @@ import com.kwertie.database.DatabaseManager;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Collections;
 
     //queries voor ophalen woordenuit SQL database en heeft onderliggende methods voor aanbieden gesorteerde lijsten aan endpoint
 
 public class WordRepository {
 
 
-    public List<String> getAllWords() {
+    private List<String> getAllWords() {
 
         String sql = "SELECT word FROM public.\"MainWordList\"";
         List<String> words = new ArrayList<>();
@@ -36,7 +36,7 @@ public class WordRepository {
         return words;
     }
 
-    //method sorteert woorden van klein naar groot, in principe staan ze dat al, maar toch netter om dit in aparte functie aan te roepen voor duidelijkheid
+    //method sorteert woorden van klein naar groot, in principe staan ze dat al, maar toch netter om dit in aparte functie aan te roepen voor leesbaarheid code
     public List<String> getAllWordsAscending(){
         List<String> wordsSmallBig = getAllWords();
         wordsSmallBig.sort(Comparator.comparingInt(String::length));
@@ -54,7 +54,7 @@ public class WordRepository {
 
     public List<String>getAllWordsRandom() {
         List<String> wordsRandom = getAllWords(); 
-        wordsRandom.get(ThreadLocalRandom.current().nextInt(wordsRandom.size()));
+        Collections.shuffle(wordsRandom);
         return wordsRandom;
 }
 
