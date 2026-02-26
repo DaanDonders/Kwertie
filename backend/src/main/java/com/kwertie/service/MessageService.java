@@ -3,7 +3,7 @@ package com.kwertie.service;
 import java.util.List;
 
 import com.kwertie.repository.MessageRepository;
-import com.kwertie.repository.WordRepository;
+import com.kwertie.repository.WordListRepository;
 
 /**
  * MessageService
@@ -16,11 +16,11 @@ import com.kwertie.repository.WordRepository;
 public class MessageService {
 
     private final MessageRepository messageRepository;
-    private final WordRepository wordRepository;
+    private final WordListRepository wordRepository;
 
     public MessageService() {
         this.messageRepository = new MessageRepository();
-        this.wordRepository = new WordRepository();
+        this.wordRepository = new WordListRepository();
     }
 
     /**
@@ -36,7 +36,6 @@ public class MessageService {
         return messageRepository.getMessageById(1);
     }
 
-    public List<String> getWordArray() {
-        return wordRepository.getAllWords();
-    }
+
+
 }

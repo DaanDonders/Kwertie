@@ -43,13 +43,6 @@ public class MessageController {
             ctx.json(new ApiResponse<>(message, "success"));
         };
 
-        Handler listHandler = ctx -> {
-            List<String> words = service.getWordArray();
-            ctx.json(new ApiResponse<>(words, "success"));
-        };
 
-        // Registratie van GET endpoint
-        app.get("/api/hello", helloHandler);
-        app.get("/api/list", listHandler);
     }
 }

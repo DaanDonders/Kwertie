@@ -2,6 +2,8 @@ package com.kwertie;
 
 import com.kwertie.controller.MessageController;
 import com.kwertie.controller.ScoreController;
+import com.kwertie.controller.WordListController;
+import com.kwertie.service.WordListService;
 
 import io.javalin.Javalin;
 
@@ -14,10 +16,13 @@ public class Application {
         // Dit is de ingang van de backend
         Javalin app = Javalin.create().start(7001);
 
+
+
         // Registreer de routes van de controller
         // Elke route koppelt een URL endpoint aan een handler
         new MessageController().registerRoutes(app);
         new ScoreController().registerRoutes(app);
+        new WordListController().registerRoutes(app);
 
         // Console output zodat je weet dat de backend draait
         System.out.println("Backend running on http://localhost:7001");
@@ -33,6 +38,9 @@ public class Application {
         // Register controllers
         new ScoreController().registerRoutes(app);
         new MessageController().registerRoutes(app);
+        new WordListController().registerRoutes(app);
+
+
 
         // Set default response content type to JSON for all responses
         app.before(ctx -> ctx.contentType("application/json"));

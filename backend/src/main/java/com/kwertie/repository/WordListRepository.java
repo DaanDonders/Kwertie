@@ -3,18 +3,22 @@ package com.kwertie.repository;
 import com.kwertie.database.DatabaseManager;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Collections;
 
-public class WordRepository {
+//query voor ophalen wordList uit SQL database 
+
+public class WordListRepository {
+
 
     public List<String> getAllWords() {
 
-        String sql = "SELECT word FROM words";
+        String sql = "SELECT word FROM public.\"main_word_list\"";
         List<String> words = new ArrayList<>();
 
         try (Connection conn = DatabaseManager.getConnection();
@@ -31,4 +35,8 @@ public class WordRepository {
 
         return words;
     }
+
+   
+
+
 }
