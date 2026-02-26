@@ -43,36 +43,6 @@ public class MessageController {
             ctx.json(new ApiResponse<>(message, "success"));
         };
 
-        // Handler listHandler = ctx -> {
-        //     List<String> words = service.getWordArray();
-        //     ctx.json(new ApiResponse<>(words, "success"));
-        // };
-
-        Handler listAscendingHandler = ctx -> {
-            List<String> words = service.getWordsAscending();
-            ctx.json(new ApiResponse<>(words, "success"));
-        };
-
-        Handler listDescendingHandler = ctx -> {
-            List<String> words = service.getWordsDescending();
-            ctx.json(new ApiResponse<>(words, "success"));
-        };
-
-        Handler listRandomHandler = ctx -> {
-            List<String> words = service.getWordsRandom();
-            ctx.json(new ApiResponse<>(words, "success"));
-        };
-        // Registratie van GET endpoint
-        app.get("/api/hello", helloHandler);
-        //app.get("/api/list", listHandler);
-        app.get("/api/listAscending", listAscendingHandler);
-        app.get("/api/listDescending", listDescendingHandler);
-        app.get("/api/listRandom",listRandomHandler);
-
-        // app.put("/updateWord", ctx -> {
-        //     WordUpdateRequest request = ctx.bodyAsClass(WordUpdateRequest.class);
-
-        // })
 
     }
 }

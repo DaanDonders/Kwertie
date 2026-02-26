@@ -5,18 +5,13 @@
 -- >>>mogelijke optie om csv bestand aan docker toe te voegen voor betere afsplitsing data(tabel) en database init
 
 -- Create words table
-CREATE TABLE IF NOT EXISTS words (
+CREATE TABLE IF NOT EXISTS main_word_list (
     id SERIAL PRIMARY KEY,
     word VARCHAR(255) NOT NULL
 );
 
--- Seed words
-CREATE TABLE IF NOT EXISTS public."MainWordList"
-(
-    word TEXT
-);
 
-INSERT INTO public."MainWordList" (word) VALUES
+INSERT INTO main_word_list (word) VALUES
 ('a'),
 ('I'),
 ('an'),
@@ -29,7 +24,7 @@ INSERT INTO public."MainWordList" (word) VALUES
 ('at'),
 ('it'),
 ('we'),
-('me'),
+('me'), 
 ('my'),
 ('by'),
 ('to'),
