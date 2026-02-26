@@ -1,16 +1,16 @@
-package com.kwertie.controller.dto;
+package com.kwertie.api.dto;
 
 /**
  * Data Transfer Object (DTO) voor het terugsturen van een berekende score.
  * Bevat de uiteindelijke score en een optionele toelichting of breakdown.
  * Wordt door de controller gebruikt als API-respons richting de client.
  */
-public class ScoreResponse {
+public class ScoreCalculationResponse {
 
     private int score;
     private String breakdown;
 
-    public ScoreResponse(int score, String breakdown) {
+    public ScoreCalculationResponse(int score, String breakdown) {
         this.score = score;
         this.breakdown = breakdown;
     }

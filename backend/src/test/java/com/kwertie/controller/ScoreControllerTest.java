@@ -1,8 +1,8 @@
 package com.kwertie.controller;
 
 import com.kwertie.Application;
-import com.kwertie.controller.dto.ScoreCalculationRequest;
-import com.kwertie.controller.response.ApiResponse;
+import com.kwertie.api.dto.ApiResponse;
+import com.kwertie.api.dto.ScoreCalculationRequest;
 import com.google.gson.Gson;
 import io.javalin.Javalin;
 import org.junit.jupiter.api.Test;

@@ -1,12 +1,12 @@
 package com.kwertie.controller;
 
+import com.kwertie.api.dto.ApiResponse;
+import com.kwertie.api.dto.ScoreCalculationRequest;
+import com.kwertie.api.dto.ScoreCalculationResponse;
 import com.kwertie.configuration.GameMode;
-import com.kwertie.controller.dto.ScoreCalculationRequest;
-import com.kwertie.controller.dto.ScoreResponse;
 import com.kwertie.score.GameSession;
 import com.kwertie.score.Score;
 import com.kwertie.service.ScoreService;
-import com.kwertie.controller.response.ApiResponse;
 
 import io.javalin.Javalin;
 import io.javalin.http.Handler;
@@ -61,7 +61,7 @@ public class ScoreController {
             Score score = scoreService.calculateScore(session);
 
             // Maak response DTO
-            ScoreResponse response = new ScoreResponse(
+            ScoreCalculationResponse response = new ScoreCalculationResponse(
                     score.getValue(),
                     score.getBreakdown());
 

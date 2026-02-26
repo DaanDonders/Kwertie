@@ -65,6 +65,13 @@
             <version>2.10.1</version>
             <scope>test</scope>
         </dependency>
+
+        <!-- Shared API module containing DTOs -->
+        <dependency>
+            <groupId>com.kwertie</groupId>
+            <artifactId>api</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
 
     <build>

@@ -1,4 +1,4 @@
-package com.kwertie.controller.dto;
+package com.kwertie.api.dto;
 
 /**
  * Data Transfer Object (DTO) voor een inkomend scoreberekeningsverzoek.

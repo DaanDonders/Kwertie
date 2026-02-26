@@ -10,6 +10,7 @@ services:
       - "5432:5432"
     volumes:
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./word_list.csv:/docker-entrypoint-initdb.d/word_list.csv
   pgadmin:
     image: dpage/pgadmin4
     container_name: kwertie-pgadmin
