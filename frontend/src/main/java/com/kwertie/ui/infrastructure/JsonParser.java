@@ -1,4 +1,4 @@
-package com.kwertie.ui.util;
+package com.kwertie.ui.infrastructure;
 
 import java.util.ArrayList;
 import java.util.List;

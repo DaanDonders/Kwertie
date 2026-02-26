@@ -14,7 +14,7 @@ public class WordRepository {
 
     public List<String> getAllWords() {
 
-        String sql = "SELECT word FROM words";
+        String sql = "SELECT word FROM public.\"MainWordList\"";
         List<String> words = new ArrayList<>();
 
         try (Connection conn = DatabaseManager.getConnection();

@@ -1,12 +1,14 @@
-package com.kwertie.ui.service;
+package com.kwertie.ui.infrastructure;
 
-import com.kwertie.ui.util.JsonParser;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Collections;
 import java.util.List;
+
+import com.kwertie.ui.domain.Difficulty;
+import com.kwertie.ui.domain.GameMode;
 
 /**
  * BackendService
@@ -15,10 +17,17 @@ import java.util.List;
  * Alle HTTP GET requests worden hier afgehandeld.
  * Controllers hoeven dus niet zelf HTTP of JSON te verwerken.
  */
-public class BackendService {
+public class BackendService implements WordProvider {
 
     // Basis-URL van de backend API
     private static final String BASE_URL = "http://localhost:7001/api";
+
+    @Override
+    public List<String> getWords(GameMode gameMode, Difficulty difficulty) {
+        // return the word list based on game mode and difficulty
+        // you can later extend this to different variants
+        return fetchWordList();
+    }
 
     /**
      * Haalt de lijst met woorden op van de backend.
