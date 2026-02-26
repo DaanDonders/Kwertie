@@ -1,23 +1,15 @@
+--COPY public."MainWordList"(word)
+--FROM '/docker-entrypoint-initdb.d/english_words.csv'
+--DELIMITER ','
+--CSV HEADER;
+-- >>>mogelijke optie om csv bestand aan docker toe te voegen voor betere afsplitsing data(tabel) en database init
+
 -- Create words table
-CREATE TABLE IF NOT EXISTS words (
-    id SERIAL PRIMARY KEY,
+CREATE TABLE IF NOT EXISTS main_word_list (
     word VARCHAR(255) NOT NULL
 );
 
--- Seed words
-INSERT INTO words (word) VALUES
-('appel'),
-('banaan'),
-('sinaasappel'),
-('tafel'),
-('stoel');
-
--- Create messages table
-CREATE TABLE IF NOT EXISTS messages (
-    id SERIAL PRIMARY KEY,
-    text VARCHAR(255) NOT NULL
-);
-
--- Seed messages
-INSERT INTO messages (text) VALUES
-('helloworld');
+-- Load words from CSV
+COPY main_word_list(word)
+FROM '/docker-entrypoint-initdb.d/word_list.csv'
+CSV HEADER;

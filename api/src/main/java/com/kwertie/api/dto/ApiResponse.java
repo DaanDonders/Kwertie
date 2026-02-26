@@ -10,6 +10,10 @@ public class ApiResponse<T> {
     private T data;
     private String status;
 
+    /** Default constructor nodig voor Jackson */
+    public ApiResponse() {
+    }
+
     public ApiResponse(T data, String status) {
         this.data = data;
         this.status = status;
