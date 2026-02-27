@@ -1,4 +1,4 @@
-package com.kwertie.ui.util;
+package com.kwertie.ui.infrastructure;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.kwertie.api.dto.ApiResponse;
