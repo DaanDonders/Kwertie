@@ -1,5 +1,12 @@
 package com.kwertie.ui.application;
 
+/**
+ * AppScreen
+ *
+ * Enum voor hoofdschermen van de applicatie:
+ * - Bevat mapping van schermnaam naar FXML pad
+ * - Wordt gebruikt door NavigationManager voor navigatie
+ */
 public enum AppScreen {
 
     MAIN("/screens/main/MainView.fxml"),

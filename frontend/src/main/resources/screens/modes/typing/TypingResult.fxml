@@ -8,5 +8,5 @@
     spacing="20" alignment="CENTER" style="-fx-padding: 40;">
 
     <Label fx:id="scoreLabel" text="Score: 0" style="-fx-font-size: 24px;" />
-    <Label fx:id="accuracyLabel" text="Accuracy: 0%" style="-fx-font-size: 18px;" />
+    <Label fx:id="breakdownLabel" text="Breakdown: ..." style="-fx-font-size: 18px;" />
 </VBox>

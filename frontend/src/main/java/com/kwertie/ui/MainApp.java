@@ -11,14 +11,20 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/**
+ * MainApp
+ *
+ * Frontend entry point:
+ * - Laadt AppShell FXML en controller
+ * - Initialiseert NavigationManager met BackendService
+ * - Start het hoofdscherm en toont de JavaFX stage
+ */
 public class MainApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-
-        // Laad AppShell
-        FXMLLoader shellLoader = new FXMLLoader(
-                getClass().getResource("/shell/AppShell.fxml"));
+        // Laad AppShell FXML en haal controller op
+        FXMLLoader shellLoader = new FXMLLoader(getClass().getResource("/shell/AppShell.fxml"));
         Parent root = shellLoader.load();
         AppShellController appShell = shellLoader.getController();
 
@@ -26,13 +32,13 @@ public class MainApp extends Application {
         BackendService backendService = new BackendService();
         NavigationManager navigation = new NavigationManager(appShell, backendService);
 
-        // Set navigation in AppShell
+        // Stel navigation in AppShell
         appShell.setNavigation(navigation);
 
-        // Start op de main screen
+        // Start op het main screen
         navigation.goTo(AppScreen.MAIN);
 
-        // Toon stage
+        // Toon stage en configureer scene
         Scene scene = new Scene(root);
         stage.setTitle("Kwertie Typing Game");
         scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
@@ -43,6 +49,7 @@ public class MainApp extends Application {
     }
 
     public static void main(String[] args) {
+        // Start JavaFX application
         launch();
     }
 }
