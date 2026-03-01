@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+    fx:controller="com.kwertie.ui.controller.AppShellController"
+    prefWidth="1280" prefHeight="720">
+
+    <!-- Background Layer -->
+    <Pane styleClass="app-background" />
+
+    <!-- Watermark -->
+    <Label text="KWERTIE" styleClass="watermark" />
+
+    <!-- Main Layout -->
+    <BorderPane>
+
+        <!-- Top bar with Home and Settings -->
+        <top>
+            <AnchorPane prefHeight="60" prefWidth="1280" style="-fx-padding:10;">
+                <!-- Home button top-left -->
+                <Button fx:id="homeButton" text="🏠" styleClass="icon-button"
+                    AnchorPane.leftAnchor="10" AnchorPane.topAnchor="10" />
+                <!-- Settings button top-right -->
+                <Button fx:id="settingsButton" text="⚙️" styleClass="icon-button"
+                    AnchorPane.rightAnchor="10" AnchorPane.topAnchor="10" />
+            </AnchorPane>
+        </top>
+
+        <!-- Center placeholder for dynamic content -->
+        <center>
+            <StackPane fx:id="contentContainer" />
+        </center>
+
+    </BorderPane>
+
+</StackPane>

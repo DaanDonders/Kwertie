@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+  fx:controller="com.kwertie.ui.controller.MainController"
+  spacing="20"
+  alignment="CENTER">
+
+  <padding>
+    <Insets top="40" right="40" bottom="40" left="40" />
+  </padding>
+
+  <!-- Game mode selection -->
+  <ChoiceBox fx:id="gameModeChoiceBox" prefWidth="200" />
+
+  <!-- Difficulty selection -->
+  <ChoiceBox fx:id="difficultyChoiceBox" prefWidth="200" />
+
+  <!-- Play button -->
+  <Button fx:id="playButton" text="Play" styleClass="play-button" />
+
+</VBox>
