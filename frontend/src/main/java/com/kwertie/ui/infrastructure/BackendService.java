@@ -1,86 +1,107 @@
 package com.kwertie.ui.infrastructure;
 
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.util.Collections;
-import java.util.List;
-
-import com.kwertie.ui.domain.Difficulty;
-import com.kwertie.ui.domain.GameMode;
+import com.kwertie.api.dto.ApiResponse;
+import com.kwertie.api.dto.ScoreCalculationRequest;
+import com.kwertie.api.dto.ScoreCalculationResponse;
+import com.kwertie.api.dto.WordListResponse;
+import com.kwertie.ui.domain.*;
+import java.net.*;
+import java.net.http.*;
+import java.util.*;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * BackendService
- * 
- * Deze klasse verzorgt alle communicatie met de backend API.
- * Alle HTTP GET requests worden hier afgehandeld.
- * Controllers hoeven dus niet zelf HTTP of JSON te verwerken.
+ *
+ * Service-laag voor communicatie met de backend:
+ * - Haalt woordenlijsten op
+ * - Stuurt scoreberekeningen naar backend
+ * - Bevat generieke async GET/POST helpers
  */
-public class BackendService implements WordProvider {
+public class BackendService {
 
-    // Basis-URL van de backend API
     private static final String BASE_URL = "http://localhost:7001/api";
+    private final HttpClient httpClient = HttpClient.newHttpClient();
 
-    @Override
+    // Haal woordenlijst synchronously (bij init)
     public List<String> getWords(GameMode gameMode, Difficulty difficulty) {
-        // return the word list based on game mode and difficulty
-        // you can later extend this to different variants
-        return fetchWordList();
-    }
-
-    /**
-     * Haalt de lijst met woorden op van de backend.
-     * 
-     * @return een lijst van Strings met woorden; lege lijst bij fout
-     */
-    public List<String> fetchWordList() {
         try {
-            // Voer HTTP GET uit op /list endpoint
-            String response = performGet("/list");
-
-            // Parse de 'data' array uit de JSON response
-            return JsonParser.getFieldAsList(response, "data");
+            return fetchWordList().join();
         } catch (Exception e) {
             e.printStackTrace();
             return Collections.emptyList();
         }
     }
 
-    /**
-     * Haalt het "Hello World" bericht op van de backend.
-     * Kan gebruikt worden voor testdoeleinden of statusmeldingen.
-     * 
-     * @return een lijst van Strings met de berichten; lege lijst bij fout
-     */
-    public List<String> fetchHelloWorldMessage() {
+    // Haal woordenlijst async van backend
+    public CompletableFuture<List<String>> fetchWordList() {
+        return get("/wordList", WordListResponse.class)
+                .thenApply(resp -> resp != null && resp.getWords() != null
+                        ? resp.getWords()
+                        : Collections.emptyList());
+    }
+
+    // Verstuur scoreberekening naar backend
+    public CompletableFuture<ScoreCalculationResponse> calculateScore(ScoreCalculationRequest request) {
+        return post("/scores/calculate", request, ScoreCalculationResponse.class);
+    }
+
+    // ========================
+    // Generic HTTP helpers
+    // ========================
+
+    // Async GET naar backend en parse naar TResponse
+    public <TResponse> CompletableFuture<TResponse> get(String endpoint, Class<TResponse> responseClass) {
         try {
-            String response = performGet("/hello");
-            return JsonParser.getFieldAsList(response, "data");
+            HttpRequest httpRequest = HttpRequest.newBuilder()
+                    .uri(URI.create(BASE_URL + endpoint))
+                    .GET()
+                    .build();
+
+            return httpClient.sendAsync(httpRequest, HttpResponse.BodyHandlers.ofString())
+                    .thenApply(HttpResponse::body)
+                    .thenApply(body -> {
+                        try {
+                            ApiResponse<TResponse> apiResponse = JsonParser.parse(body, responseClass);
+                            return apiResponse.getData();
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            return null;
+                        }
+                    });
+
         } catch (Exception e) {
             e.printStackTrace();
-            return Collections.emptyList();
+            return CompletableFuture.completedFuture(null);
         }
     }
 
-    /**
-     * Voert een HTTP GET request uit naar het opgegeven endpoint.
-     * 
-     * @param endpoint het pad na de basis-URL (bijv. "/list")
-     * @return de body van de HTTP response als String
-     * @throws Exception bij netwerk- of leesfouten
-     */
-    private String performGet(String endpoint) throws Exception {
-        URL url = new URL(BASE_URL + endpoint);
-        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-        connection.setRequestMethod("GET");
+    // Async POST naar backend en parse naar TResponse
+    public <TRequest, TResponse> CompletableFuture<TResponse> post(
+            String endpoint, TRequest requestBody, Class<TResponse> responseClass) {
+        try {
+            String json = JsonParser.toJson(requestBody);
+            HttpRequest httpRequest = HttpRequest.newBuilder()
+                    .uri(URI.create(BASE_URL + endpoint))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(json))
+                    .build();
 
-        // Lees de response van de backend
-        BufferedReader reader = new BufferedReader(
-                new InputStreamReader(connection.getInputStream()));
-        String response = reader.readLine();
-        reader.close();
+            return httpClient.sendAsync(httpRequest, HttpResponse.BodyHandlers.ofString())
+                    .thenApply(HttpResponse::body)
+                    .thenApply(body -> {
+                        try {
+                            ApiResponse<TResponse> apiResponse = JsonParser.parse(body, responseClass);
+                            return apiResponse.getData();
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                            return null;
+                        }
+                    });
 
-        return response;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return CompletableFuture.completedFuture(null);
+        }
     }
 }

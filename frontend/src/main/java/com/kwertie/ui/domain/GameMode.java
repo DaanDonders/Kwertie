@@ -1,11 +1,20 @@
 package com.kwertie.ui.domain;
 
+/**
+ * GameMode
+ *
+ * Enum voor game modes:
+ * - Bevat naam en FXML pad voor elke mode
+ * - Wordt gebruikt door controllers en navigation manager
+ */
 public enum GameMode {
 
     TYPING(
             "Typing",
             "/screens/modes/typing/TypingPlaying.fxml"),
-
+    TYPING_RESULT(
+            "Typing Result",
+            "/screens/modes/typing/TypingResult.fxml"),
     FALLING_WORDS(
             "Falling Words",
             "/screens/modes/fallingwords/FallingWordsPlaying.fxml");
@@ -24,6 +33,7 @@ public enum GameMode {
 
     @Override
     public String toString() {
-        return displayName;// ChoiceBox toont deze waarde in plaats van de enum constant naam
+        // Wordt getoond in ChoiceBox in de UI
+        return displayName;
     }
 }

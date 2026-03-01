@@ -15,4 +15,5 @@
 
   <Button text="Nieuw woord" onAction="#loadNewWord" styleClass="main-button" />
 
+  <Button text="Test Result Screen" onAction="#onTestResult" />
 </VBox>

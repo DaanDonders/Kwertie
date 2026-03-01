@@ -10,7 +10,7 @@ public class ScoreCalculationRequest {
     private String gameMode;
     private int successfulWords;
     private int missedWords;
-    private long survivalTime;
+    private int survivalTime;
 
     public String getGameMode() {
         return gameMode;
@@ -24,7 +24,7 @@ public class ScoreCalculationRequest {
         return missedWords;
     }
 
-    public long getSurvivalTime() {
+    public int getSurvivalTime() {
         return survivalTime;
     }
 
@@ -41,7 +41,7 @@ public class ScoreCalculationRequest {
         this.missedWords = missedWords;
     }
 
-    public void setSurvivalTimeSeconds(int survivalTime) {
+    public void setSurvivalTime(int survivalTime) {
         this.survivalTime = survivalTime;
     }
 }

@@ -10,6 +10,9 @@ public class ScoreCalculationResponse {
     private int score;
     private String breakdown;
 
+    public ScoreCalculationResponse() {
+    }
+
     public ScoreCalculationResponse(int score, String breakdown) {
         this.score = score;
         this.breakdown = breakdown;

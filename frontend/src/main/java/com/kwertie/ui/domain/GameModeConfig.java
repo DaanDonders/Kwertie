@@ -1,5 +1,12 @@
 package com.kwertie.ui.domain;
 
+/**
+ * GameModeConfig
+ *
+ * Simpele configuratieklasse:
+ * - Houdt de gekozen game mode en difficulty bij
+ * - Wordt gebruikt door controllers om settings door te geven
+ */
 public class GameModeConfig {
     private final GameMode gameMode;
     private final Difficulty difficulty;

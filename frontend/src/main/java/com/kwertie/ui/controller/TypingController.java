@@ -8,84 +8,87 @@ import javafx.util.Duration;
 
 import java.util.List;
 
+import com.kwertie.api.dto.ScoreCalculationRequest;
+import com.kwertie.ui.application.GameEndListener;
+import com.kwertie.ui.application.NavigationManager;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameModeConfig;
-import com.kwertie.ui.infrastructure.WordProvider;
 
 /**
- * Controller voor de Typing Game view.
- * Beheert tonen van woorden, controleren van user input en wisselen van
- * woorden.
- * WordProvider en GameModeConfig worden geïnjecteerd voor modulariteit en
- * toekomstbestendigheid.
+ * TypingController
+ *
+ * Controller voor Typing game view:
+ * - Beheert tonen van woorden en controleren van input
+ * - Wisselt woorden bij correcte/missende input
+ * - Stuurt benodigde data voor score naar backend via BackendService
  */
-public class TypingController {
+public class TypingController extends BaseController {
 
-    private final WordProvider wordProvider;
+    private GameEndListener gameEndListener;
     private final GameModeConfig config;
 
     private List<String> wordList;
     private int counter = 0;
     private String currentWord;
 
+    private int succesfulWords = 0;
+    private int missedWords = 0;
+
     @FXML
     private Label wordLabel;
-
     @FXML
     private TextField inputField;
 
-    /**
-     * Constructor - wordProvider en config worden geleverd door NavigationManager.
-     */
-    public TypingController(WordProvider wordProvider, GameModeConfig config) {
-        this.wordProvider = wordProvider;
+    // Constructor: ontvang GameModeConfig van NavigationManager
+    public TypingController(GameModeConfig config) {
         this.config = config;
     }
 
-    /**
-     * Initialisatie bij FXML-load: laad woordenlijst en stel eerste woord in.
-     */
+    @Override
+    public void setNavigation(NavigationManager navigation) {
+        this.navigation = navigation;
+    }
+
     @FXML
     public void initialize() {
+        // Laad woordenlijst voor gekozen game mode & difficulty
         Difficulty difficulty = config.getDifficulty();
-        wordList = wordProvider.getWords(config.getGameMode(), difficulty);
+        wordList = backendService.getWords(config.getGameMode(), difficulty);
+
         if (wordList.isEmpty()) {
             wordLabel.setText("Geen woorden beschikbaar");
             return;
         }
 
+        // Stel eerste woord in en focus input field
         currentWord = wordList.get(counter);
         wordLabel.setText(currentWord);
-
-        // Listener: druk op Enter om het getypte woord te controleren
         inputField.setOnAction(e -> checkWord());
-
-        // focus direct op input
         inputField.requestFocus();
     }
 
-    /**
-     * Controleert of het getypte woord correct is en update de styling.
-     */
+    // Controleer user input en update styling
     private void checkWord() {
         String typed = inputField.getText().trim();
         wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
 
         if (typed.equals(currentWord)) {
+            succesfulWords++;
             wordLabel.getStyleClass().add("word-correct");
+
+            // Korte pauze en laad nieuw woord
             PauseTransition pause = new PauseTransition(Duration.millis(300));
             pause.setOnFinished(evt -> loadNewWord());
             pause.play();
         } else {
+            missedWords++;
             wordLabel.getStyleClass().add("word-wrong");
         }
 
         inputField.clear();
     }
 
-    /**
-     * Laadt het volgende woord in de lijst en reset styling/focus.
-     */
+    // Laad het volgende woord en reset styling/focus
     @FXML
     private void loadNewWord() {
         counter++;
@@ -94,8 +97,29 @@ public class TypingController {
 
         currentWord = wordList.get(counter);
         wordLabel.setText(currentWord);
-
         wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
         inputField.requestFocus();
+    }
+
+    // Setter voor GameEndListener
+    public void setGameEndListener(GameEndListener listener) {
+        this.gameEndListener = listener;
+    }
+
+    @FXML
+    private void onTestResult() {
+        // Maak score request
+        ScoreCalculationRequest request = new ScoreCalculationRequest();
+        request.setGameMode("TYPING");
+        request.setSuccessfulWords(succesfulWords);
+        request.setMissedWords(missedWords);
+        request.setSurvivalTime(60);
+
+        // Verstuur naar backend en notify listener op JavaFX thread
+        backendService.calculateScore(request).thenAccept(response -> {
+            if (response != null && gameEndListener != null) {
+                runOnFxThread(() -> gameEndListener.onGameEnd(response));
+            }
+        });
     }
 }
