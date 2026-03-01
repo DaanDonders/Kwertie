@@ -5,6 +5,8 @@ import java.util.EnumMap;
 import java.util.function.Function;
 
 import com.kwertie.ui.controller.AppShellController;
+import com.kwertie.ui.controller.TypingController;
+import com.kwertie.ui.controller.TypingResultController;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameMode;
 import com.kwertie.ui.domain.GameModeConfig;
@@ -22,6 +24,8 @@ public class NavigationManager {
     private final AppShellController appShellController;
     private final WordProvider wordProvider;
 
+    private Object currentController;
+
     /** Map van game mode naar controller factory (config → controller) */
     private final EnumMap<GameMode, Function<GameModeConfig, Object>> controllerFactories = new EnumMap<>(
             GameMode.class);
@@ -31,10 +35,25 @@ public class NavigationManager {
         this.wordProvider = wordProvider;
 
         // Registreer controller factories voor alle game modes
-        controllerFactories.put(GameMode.TYPING,
-                config -> new com.kwertie.ui.controller.TypingController(wordProvider, config));
+        controllerFactories.put(GameMode.TYPING, config -> {
+            TypingController controller = new TypingController(wordProvider, config);
+
+            controller.setGameEndListener(response -> {
+
+                startGame(GameMode.TYPING_RESULT, config.getDifficulty());
+
+                TypingResultController resultController = getCurrentController(TypingResultController.class);
+
+                if (resultController != null) {
+                    resultController.setResponse(response);
+                }
+            });
+
+            return controller;
+        });
         controllerFactories.put(GameMode.FALLING_WORDS,
                 config -> new com.kwertie.ui.controller.FallingWordsController());
+        controllerFactories.put(GameMode.TYPING_RESULT, config -> new TypingResultController());
         // Meer game modes kunnen hier eenvoudig toegevoegd worden
     }
 
@@ -90,10 +109,21 @@ public class NavigationManager {
                 navigable.setNavigation(this);
             }
 
+            // Keep track of currently displayed controller
+            currentController = controller;
+
             appShellController.setContent(view, showHome);
 
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T> T getCurrentController(Class<T> clazz) {
+        if (clazz.isInstance(currentController)) {
+            return (T) currentController;
+        }
+        return null;
     }
 }

@@ -22,4 +22,9 @@ public class JsonParser {
                 json,
                 mapper.getTypeFactory().constructParametricType(ApiResponse.class, dataClass));
     }
+
+    /** Serialize any object to JSON string */
+    public static String toJson(Object obj) throws Exception {
+        return mapper.writeValueAsString(obj);
+    }
 }

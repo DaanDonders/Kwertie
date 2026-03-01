@@ -8,8 +8,13 @@ import javafx.util.Duration;
 
 import java.util.List;
 
+import com.kwertie.api.dto.ScoreCalculationRequest;
+import com.kwertie.ui.application.GameEndListener;
+import com.kwertie.ui.application.Navigable;
+import com.kwertie.ui.application.NavigationManager;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameModeConfig;
+import com.kwertie.ui.infrastructure.BackendService;
 import com.kwertie.ui.infrastructure.WordProvider;
 
 /**
@@ -19,7 +24,10 @@ import com.kwertie.ui.infrastructure.WordProvider;
  * WordProvider en GameModeConfig worden geïnjecteerd voor modulariteit en
  * toekomstbestendigheid.
  */
-public class TypingController {
+public class TypingController implements Navigable {
+
+    private NavigationManager navigation;
+    private GameEndListener gameEndListener;
 
     private final WordProvider wordProvider;
     private final GameModeConfig config;
@@ -40,6 +48,11 @@ public class TypingController {
     public TypingController(WordProvider wordProvider, GameModeConfig config) {
         this.wordProvider = wordProvider;
         this.config = config;
+    }
+
+    @Override
+    public void setNavigation(NavigationManager navigation) {
+        this.navigation = navigation;
     }
 
     /**
@@ -97,5 +110,29 @@ public class TypingController {
 
         wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
         inputField.requestFocus();
+    }
+
+    public void setGameEndListener(GameEndListener listener) {
+        this.gameEndListener = listener;
+    }
+
+    @FXML
+    private void onTestResult() {
+        // 1️⃣ Collect dummy stats for now
+        ScoreCalculationRequest request = new ScoreCalculationRequest();
+        request.setGameMode("TYPING");
+        request.setSuccessfulWords(10);
+        request.setMissedWords(2);
+        request.setSurvivalTime(45000);
+
+        BackendService backendService = new BackendService();
+
+        // 2️⃣ Send request asynchronously
+        backendService.calculateScore(request).thenAccept(response -> {
+            if (response != null && gameEndListener != null) {
+                // Notify listener on JavaFX thread
+                javafx.application.Platform.runLater(() -> gameEndListener.onGameEnd(response));
+            }
+        });
     }
 }

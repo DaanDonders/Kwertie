@@ -5,7 +5,9 @@ public enum GameMode {
     TYPING(
             "Typing",
             "/screens/modes/typing/TypingPlaying.fxml"),
-
+    TYPING_RESULT(
+            "Typing Result",
+            "/screens/modes/typing/TypingResult.fxml"),
     FALLING_WORDS(
             "Falling Words",
             "/screens/modes/fallingwords/FallingWordsPlaying.fxml");

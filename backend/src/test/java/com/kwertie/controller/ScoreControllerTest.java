@@ -32,7 +32,7 @@ public class ScoreControllerTest {
             request.setGameMode("FALLING_WORDS");
             request.setSuccessfulWords(25);
             request.setMissedWords(3);
-            request.setSurvivalTimeSeconds(60);
+            request.setSurvivalTime(60);
 
             String jsonRequest = gson.toJson(request);
 

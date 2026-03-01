@@ -37,7 +37,6 @@ public class MainController implements Navigable {
         difficultyChoiceBox.setItems(FXCollections.observableArrayList(
                 "Easy", "Medium", "Hard"));
         difficultyChoiceBox.getSelectionModel().selectFirst();
-
         playButton.setOnAction(e -> {
             GameMode selectedMode = gameModeChoiceBox.getValue();
             Difficulty difficulty = switch (difficultyChoiceBox.getValue()) {
@@ -50,5 +49,16 @@ public class MainController implements Navigable {
             // Simple, uniform call — NavigationManager handles injection internally
             navigation.startGame(selectedMode, difficulty);
         });
+
+    }
+
+    // Convert ChoiceBox value to Difficulty enum
+    private Difficulty difficultyChoiceBoxToDifficulty() {
+        return switch (difficultyChoiceBox.getValue()) {
+            case "Easy" -> Difficulty.EASY;
+            case "Medium" -> Difficulty.MEDIUM;
+            case "Hard" -> Difficulty.HARD;
+            default -> Difficulty.EASY;
+        };
     }
 }

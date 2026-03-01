@@ -2,6 +2,7 @@ package com.kwertie.score;
 
 import com.kwertie.configuration.GameMode;
 import com.kwertie.score.impl.FallingWordsScoreCalculator;
+import com.kwertie.score.impl.TypingScoreCalculator;
 
 /**
  * Factoryklasse voor het aanmaken van de juiste ScoreCalculator.
@@ -13,6 +14,7 @@ public class ScoreCalculatorFactory {
     public ScoreCalculator getCalculator(GameMode gameMode) {
 
         return switch (gameMode) {
+            case TYPING -> new TypingScoreCalculator();
             case FALLING_WORDS -> new FallingWordsScoreCalculator();
         };
     }
