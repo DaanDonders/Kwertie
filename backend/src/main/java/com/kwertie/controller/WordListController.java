@@ -2,6 +2,8 @@ package com.kwertie.controller;
 
 import java.util.List;
 
+import com.kwertie.api.dto.AddWordRequest;
+import com.kwertie.api.dto.AddWordResponse;
 import com.kwertie.api.dto.ApiResponse;
 import com.kwertie.api.dto.WordListResponse;
 import com.kwertie.service.WordListService;
@@ -25,6 +27,8 @@ public class WordListController {
 
     public void registerRoutes(Javalin app) {
         app.get("/api/wordList", this::getWords);
+        // allow clients to add a new word to the list
+        app.post("/api/wordList", this::postWord);
     }
 
     public void getWords(Context ctx) {
@@ -57,5 +61,20 @@ public class WordListController {
                 new ApiResponse<>(
                         new WordListResponse(words),
                         "success"));
+    }
+
+    public void postWord(Context ctx){
+        System.out.println("controller post");
+
+        AddWordRequest request = ctx.bodyAsClass(AddWordRequest.class);
+        // perform service action
+        wordListService.postWordService(request.getWord());
+        // echo the word back in the response
+        ctx.json(
+                new ApiResponse<>(
+                    new AddWordResponse(request.getWord()),
+                    "success"));
+    
+        
     }
 }

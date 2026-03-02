@@ -11,6 +11,8 @@ import com.kwertie.api.dto.ApiResponse;
 import com.kwertie.api.dto.ScoreCalculationRequest;
 import com.kwertie.api.dto.ScoreCalculationResponse;
 import com.kwertie.api.dto.WordListResponse;
+import com.kwertie.api.dto.AddWordRequest;
+import com.kwertie.api.dto.AddWordResponse;
 import com.kwertie.ui.domain.*;
 import java.net.*;
 import java.io.*;
@@ -60,11 +62,22 @@ public class BackendService implements WordProvider {
      * Stuurt een scoreberekening request naar de backend.
      * Dit gebruikt de generieke post helper.
      * 
-     * @param request ScoreCalculationRequest met dummy of echte data
-     * @return CompletableFuture met ScoreCalculationResponse van de backend
+     * @param request WordRequest met dummy of echte data
+     * @return CompletableFuture met WordResponse van de backend
      */
     public CompletableFuture<ScoreCalculationResponse> calculateScore(ScoreCalculationRequest request) {
         return post("/scores/calculate", request, ScoreCalculationResponse.class);
+    }
+
+        /**
+     * Stuurt een scoreberekening request naar de backend.
+     * Dit gebruikt de generieke post helper.
+     * 
+     * @param request AddWordResponse met dummy of echte data
+     * @return CompletableFuture met AddWordResponse van de backend
+     */
+    public CompletableFuture<AddWordResponse> postWord(AddWordRequest request) {
+        return post("/wordList", request, AddWordResponse.class);
     }
 
     /**
@@ -125,6 +138,7 @@ public class BackendService implements WordProvider {
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(json))
                     .build();
+                    
 
             // Verstuur async en parse de response
             return httpClient.sendAsync(httpRequest, HttpResponse.BodyHandlers.ofString())

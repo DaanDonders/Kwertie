@@ -22,4 +22,11 @@
   <!-- Play button -->
   <Button fx:id="playButton" text="Play" styleClass="play-button" />
 
+    <!-- Add word button en veld -->
+  <TextField fx:id="wordField" prefWidth = "500"
+    promptText="Voeg woord toe aan Woordenlijst"/>
+
+    <Button text="Toevoegen"
+            
+            onAction="#addWord"/>
 </VBox>

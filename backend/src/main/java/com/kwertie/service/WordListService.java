@@ -35,4 +35,8 @@ public class WordListService {
         Collections.shuffle(wordsRandom);
         return wordsRandom;
     }
+
+    public void postWordService(String word){
+        wordListRepository.postWordDB(word);
+    }
 }

@@ -5,14 +5,21 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.kwertie</groupId>
+    <parent>
+        <groupId>com.kwertie</groupId>
+        <artifactId>kwertie-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <!-- coordinates inherited from parent -->
     <artifactId>frontend</artifactId>
-    <version>1.0-SNAPSHOT</version>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
         <javafx.version>21.0.2</javafx.version>
+        <!-- platform classifier for javafx native libs; change to mac or linux as needed -->
+        <javafx.platform>win</javafx.platform>
     </properties>
 
     <dependencies>
@@ -21,6 +28,7 @@
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-graphics</artifactId>
             <version>${javafx.version}</version>
+            <classifier>${javafx.platform}</classifier>
         </dependency>
 
         <!-- JavaFX Controls -->
@@ -28,6 +36,7 @@
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
             <version>${javafx.version}</version>
+            <classifier>${javafx.platform}</classifier>
         </dependency>
 
         <!-- JavaFX FXML -->
@@ -35,6 +44,7 @@
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
             <version>${javafx.version}</version>
+            <classifier>${javafx.platform}</classifier>
         </dependency>
 
         <!-- Jackson Databind for JSON handling -->
@@ -81,6 +91,9 @@
                 <version>0.0.8</version>
                 <configuration>
                     <mainClass>com.kwertie.ui.MainApp</mainClass>
+                    <!-- ensure plugin uses the same platform property when setting module path -->
+                    <platform>${javafx.platform}</platform>
+                    <!-- allows running via mvn javafx:run without manual module-path args -->
                 </configuration>
             </plugin>
             
