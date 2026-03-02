@@ -29,9 +29,8 @@ public class MainController implements Navigable {
     @FXML
     private Button playButton;
 
-    @FXML 
+    @FXML
     private TextField wordField;
-
 
     @Override
     public void setNavigation(NavigationManager navigation) {
@@ -76,7 +75,7 @@ public class MainController implements Navigable {
     private void addWord() {
         String word = wordField.getText();
 
-        if (word == null || word.isBlank() || word.length() < 50) {
+        if (word == null || word.isBlank() || word.length() > 50) {
             System.out.println("geen woord ");
             return;
         }
@@ -87,13 +86,12 @@ public class MainController implements Navigable {
             if (response != null) {
                 System.out.println("word addded!");
                 // Notify listener on JavaFX thread
-                
-            }});
 
-        
+            }
+        });
+
         System.out.println("Toegevoegd woord: " + word);
         wordField.clear();
     }
-
 
 }

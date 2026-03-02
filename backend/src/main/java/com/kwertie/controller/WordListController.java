@@ -63,7 +63,7 @@ public class WordListController {
                         "success"));
     }
 
-    public void postWord(Context ctx){
+    public void postWord(Context ctx) {
         System.out.println("controller post");
 
         AddWordRequest request = ctx.bodyAsClass(AddWordRequest.class);
@@ -72,9 +72,8 @@ public class WordListController {
         // echo the word back in the response
         ctx.json(
                 new ApiResponse<>(
-                    new AddWordResponse(request.getWord()),
-                    "success"));
-    
-        
+                        new AddWordResponse(request.getWord()),
+                        "success"));
+
     }
 }
