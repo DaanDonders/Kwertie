@@ -1,0 +1,126 @@
+package com.kwertie.ui.application;
+
+import java.io.IOException;
+import java.util.EnumMap;
+import java.util.function.Function;
+
+import com.kwertie.ui.controller.*;
+import com.kwertie.ui.domain.Difficulty;
+import com.kwertie.ui.domain.GameMode;
+import com.kwertie.ui.domain.GameModeConfig;
+import com.kwertie.ui.infrastructure.BackendService;
+
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+
+/**
+ * NavigationManager
+ *
+ * Beheert navigatie tussen schermen en game modes:
+ * - Start game modes met automatische dependency-injectie
+ * - Laadt FXML views in AppShellController
+ * - Houdt huidige controller bij voor referentie
+ */
+public class NavigationManager {
+
+    private final AppShellController appShellController;
+    private final BackendService backendService;
+    private Object currentController;
+
+    // Map game mode → controller factory (config → controller)
+    private final EnumMap<GameMode, Function<GameModeConfig, BaseController>> controllerFactories = new EnumMap<>(
+            GameMode.class);
+
+    public NavigationManager(AppShellController appShellController, BackendService backendService) {
+        this.appShellController = appShellController;
+        this.backendService = backendService;
+
+        // Registreer factory voor Typing game mode
+        controllerFactories.put(GameMode.TYPING, config -> {
+            TypingController controller = new TypingController(config);
+            controller.setBackendService(backendService);
+            controller.setGameEndListener(response -> {
+                TypingResultController resultController = (TypingResultController) startGame(
+                        GameMode.TYPING_RESULT,
+                        config.getDifficulty());
+                if (resultController != null)
+                    resultController.setResponse(response);
+            });
+            return controller;
+        });
+
+        // Registreer factory voor Falling Words
+        controllerFactories.put(GameMode.FALLING_WORDS, config -> {
+            FallingWordsController controller = new FallingWordsController();
+            controller.setBackendService(backendService);
+            return controller;
+        });
+
+        // Registreer factory voor Typing Result
+        controllerFactories.put(GameMode.TYPING_RESULT, config -> {
+            TypingResultController controller = new TypingResultController();
+            controller.setBackendService(backendService);
+            return controller;
+        });
+    }
+
+    // Navigeer naar een AppScreen (bijv. MAIN of SETTINGS)
+    public void goTo(AppScreen screen) {
+        loadView(screen.getViewPath(), screen != AppScreen.MAIN);
+    }
+
+    // Start een game mode met dependency injectie
+    public Object startGame(GameMode mode, Difficulty difficulty) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(mode.getPlayingViewPath()));
+
+            // Maak GameModeConfig aan
+            GameModeConfig config = new GameModeConfig(mode, difficulty);
+
+            // Maak correcte controller op basis van GameModeConfig via geregistreerde
+            // factory
+            Function<GameModeConfig, BaseController> factory = controllerFactories.get(mode);
+            if (factory != null)
+                loader.setController(factory.apply(config));
+
+            Parent view = loader.load();
+
+            // Injecteer navigation
+            BaseController controller = loader.getController();
+            controller.setNavigation(this);
+
+            // Toon view in AppShell
+            appShellController.setContent(view, true);
+
+            currentController = controller;
+            return controller;
+
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    // Laadt een FXML view in AppShell met home-knop visibility boolean
+    private void loadView(String fxmlPath, boolean showHome) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            Parent view = loader.load();
+
+            Object controller = loader.getController();
+            if (controller instanceof BaseController baseController)
+                baseController.setNavigation(this);
+
+            currentController = controller;
+            appShellController.setContent(view, showHome);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Huidige controller teruggeven
+    public BaseController getCurrentController() {
+        return (BaseController) currentController;
+    }
+}

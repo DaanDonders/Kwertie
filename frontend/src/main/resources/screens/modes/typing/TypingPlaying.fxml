@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+  xmlns:fx="http://javafx.com/fxml"
+  spacing="20"
+  alignment="CENTER"
+  stylesheets="/screens/modes/typing/TypingPlaying.css">
+
+  <Label fx:id="timerLabel" text="60s" styleClass="timer-display" />
+
+  <Label fx:id="wordsLabel" text="Woorden: 0" styleClass="stat-label" />
+
+  <Label fx:id="wordLabel" text="..." styleClass="word-label" />
+
+  <TextField fx:id="inputField" promptText="Type het woord..." styleClass="input-field" />
+
+  <HBox spacing="12" alignment="CENTER">
+    <Button fx:id="startButton" text="Start" onAction="#startGame" styleClass="main-button" />
+    <Button fx:id="restartButton" text="Opnieuw" onAction="#restartGame" styleClass="secondary-button" />
+  </HBox>
+
+</VBox>

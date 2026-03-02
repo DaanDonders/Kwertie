@@ -1,8 +1,6 @@
 .root {
     -fx-background-image: url("kwertie-background.png");
     -fx-background-size: cover;
-    /* cover fills the window but keeps aspect ratio */
-    /* fill the window */
     -fx-background-position: center center;
     -fx-background-repeat: no-repeat;
 }
@@ -54,4 +52,8 @@
     -fx-font-size: 48px;
     -fx-text-fill: #d1345b;
     -fx-font-weight: 800;
+}
+
+.play-button:hover {
+    -fx-background-color: #004d40;
 }
