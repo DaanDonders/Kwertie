@@ -1,5 +1,7 @@
 package com.kwertie.ui.service;
 
+import com.kwertie.api.dto.ApiResponse;
+import com.kwertie.api.dto.WordListResponse;
 import com.kwertie.ui.util.JsonParser;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -27,27 +29,12 @@ public class BackendService {
      */
     public List<String> fetchWordList() {
         try {
-            // Voer HTTP GET uit op /list endpoint
-            String response = performGet("/list");
+            String responseJson = performGet("/wordList");
 
-            // Parse de 'data' array uit de JSON response
-            return JsonParser.getFieldAsList(response, "data");
-        } catch (Exception e) {
-            e.printStackTrace();
-            return Collections.emptyList();
-        }
-    }
+            ApiResponse<WordListResponse> apiResponse = JsonParser.parse(responseJson, WordListResponse.class);
 
-    /**
-     * Haalt het "Hello World" bericht op van de backend.
-     * Kan gebruikt worden voor testdoeleinden of statusmeldingen.
-     * 
-     * @return een lijst van Strings met de berichten; lege lijst bij fout
-     */
-    public List<String> fetchHelloWorldMessage() {
-        try {
-            String response = performGet("/hello");
-            return JsonParser.getFieldAsList(response, "data");
+            return apiResponse.getData() != null ? apiResponse.getData().getWords() : Collections.emptyList();
+
         } catch (Exception e) {
             e.printStackTrace();
             return Collections.emptyList();

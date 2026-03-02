@@ -38,3 +38,20 @@
 .main-button {
     -fx-font-size: 18px;
 }
+
+.secondary-button {
+    -fx-font-size: 16px;
+    -fx-padding: 8 24;
+}
+
+.stat-label {
+    -fx-font-size: 18px;
+    -fx-text-fill: #1f2a44;
+    -fx-font-weight: bold;
+}
+
+.timer-display {
+    -fx-font-size: 48px;
+    -fx-text-fill: #d1345b;
+    -fx-font-weight: 800;
+}

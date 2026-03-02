@@ -1,9 +1,7 @@
 package com.kwertie.ui.util;
 
-import java.util.ArrayList;
-import java.util.List;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.kwertie.api.dto.ApiResponse;
 
 /**
  * Hulpklasse voor JSON-parsing.
@@ -13,19 +11,15 @@ public class JsonParser {
 
     private static final ObjectMapper mapper = new ObjectMapper();
 
-    /** Haalt één veld uit JSON. */
-    public static String getField(String jsonString, String fieldName) throws Exception {
-        return mapper.readTree(jsonString).path(fieldName).asText(null);
-    }
-
-    /** Haalt een array van Strings uit JSON. */
-    public static List<String> getFieldAsList(String jsonString, String fieldName) throws Exception {
-        JsonNode arrayNode = mapper.readTree(jsonString).path(fieldName);
-        List<String> result = new ArrayList<>();
-        if (arrayNode.isArray()) {
-            for (JsonNode item : arrayNode)
-                result.add(item.asText());
-        }
-        return result;
+    /**
+     * Zet een JSON-string om naar een ApiResponse van het opgegeven type.
+     * Voorbeeld gebruik:
+     * ApiResponse<WordListResponse> resp = JsonParser.parse(responseJson,
+     * WordListResponse.class);
+     */
+    public static <T> ApiResponse<T> parse(String json, Class<T> dataClass) throws Exception {
+        return mapper.readValue(
+                json,
+                mapper.getTypeFactory().constructParametricType(ApiResponse.class, dataClass));
     }
 }

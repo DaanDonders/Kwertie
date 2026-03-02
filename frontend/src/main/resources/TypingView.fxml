@@ -1,19 +1,24 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.kwertie.ui.controllers.TypingController"
-      spacing="20"
-      alignment="CENTER"
-      stylesheets="@style.css">
+    xmlns:fx="http://javafx.com/fxml"
+    fx:controller="com.kwertie.ui.controllers.TypingController"
+    spacing="20"
+    alignment="CENTER"
+    stylesheets="@style.css">
 
-    <Label fx:id="wordLabel" text="..." styleClass="word-label"/>
+  <Label fx:id="timerLabel" text="60s" styleClass="timer-display"/>
 
-    <TextField fx:id="inputField" promptText="Type het woord..." styleClass="input-field"/>
+  <Label fx:id="wordsLabel" text="Words: 0" styleClass="stat-label"/>
 
-    <Button text="Nieuw woord" onAction="#loadNewWord" styleClass="main-button"/>
+  <Label fx:id="wordLabel" text="..." styleClass="word-label"/>
+
+  <TextField fx:id="inputField" promptText="Type..." styleClass="input-field"/>
+
+  <HBox spacing="12" alignment="CENTER">
+    <Button fx:id="startButton" text="Start" onAction="#startGame" styleClass="primary-button"/>
+    <Button fx:id="restartButton" text="Restart" onAction="#restartGame" styleClass="secondary-button"/>
+  </HBox>
 
 </VBox>
