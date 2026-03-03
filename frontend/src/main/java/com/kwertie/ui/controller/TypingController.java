@@ -7,11 +7,10 @@ import com.kwertie.ui.application.GameEndListener;
 import com.kwertie.ui.application.NavigationManager;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameModeConfig;
+import com.kwertie.ui.game.GameTimer;
 import com.kwertie.ui.game.GameTimerConfig;
 
-import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
-import javafx.animation.Timeline;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -33,17 +32,14 @@ public class TypingController extends BaseController {
 
     private GameEndListener gameEndListener;
     private final GameModeConfig config;
+    private GameTimer gameTimer;
     private final GameTimerConfig timerConfig = GameTimerConfig.defaultConfig();
 
     private List<String> wordList;
     private int counter = 0;
     private String currentWord;
-
     private int succesfulWords = 0;
     private int missedWords = 0;
-
-    private Timeline countdownTimeline;
-    private final IntegerProperty timeLeft = new SimpleIntegerProperty();
     private final IntegerProperty wordsTypedProperty = new SimpleIntegerProperty();
 
     @FXML
@@ -74,6 +70,7 @@ public class TypingController extends BaseController {
         // Laad woordenlijst voor gekozen game mode & difficulty
         Difficulty difficulty = config.getDifficulty();
         wordList = backendService.getWords(config.getGameMode(), difficulty);
+        gameTimer = new GameTimer(timerConfig);
 
         setupBindings();
 
@@ -93,7 +90,7 @@ public class TypingController extends BaseController {
 
     // Controleer user input en update styling
     private void checkWord() {
-        if (timeLeft.get() <= 0)
+        if (gameTimer.timeLeftProperty().get() <= 0)
             return;
 
         String typed = inputField.getText().trim();
@@ -111,7 +108,7 @@ public class TypingController extends BaseController {
         } else {
             missedWords++;
             wordLabel.getStyleClass().add("word-wrong");
-            applyTimePenalty(timerConfig.getWrongInputDeduction());
+            gameTimer.applyTimePenalty();
         }
 
         inputField.clear();
@@ -123,7 +120,7 @@ public class TypingController extends BaseController {
         if (counter >= wordList.size())
             counter = 0;
 
-        currentWord = wordList.get(counter);
+        currentWord = wordList.get(counter).trim();
         wordLabel.setText(currentWord);
         wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
         inputField.requestFocus();
@@ -145,19 +142,16 @@ public class TypingController extends BaseController {
     }
 
     private void startNewGame() {
-        stopTimer();
-
         succesfulWords = 0;
         missedWords = 0;
         wordsTypedProperty.set(0);
         counter = 0;
 
-        currentWord = wordList.get(counter);
+        currentWord = wordList.get(counter).trim();
         wordLabel.setText(currentWord);
         wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
 
-        timeLeft.set(timerConfig.getDefaultTime());
-        startTimer();
+        gameTimer.startTimer();
 
         inputField.setDisable(false);
         inputField.requestFocus();
@@ -168,7 +162,7 @@ public class TypingController extends BaseController {
     }
 
     private void resetToStart() {
-        stopTimer();
+        gameTimer.reset();
         succesfulWords = 0;
         missedWords = 0;
         wordsTypedProperty.set(0);
@@ -178,7 +172,6 @@ public class TypingController extends BaseController {
         wordLabel.setText(currentWord);
         wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
 
-        timeLeft.set(timerConfig.getDefaultTime());
         inputField.setDisable(true);
         if (startButton != null)
             startButton.setDisable(false);
@@ -188,46 +181,26 @@ public class TypingController extends BaseController {
 
     private void setupBindings() {
         if (timerLabel != null) {
-            timerLabel.textProperty().bind(Bindings.format("%ds", timeLeft));
+            timerLabel.textProperty().bind(Bindings.format("%ds", gameTimer.timeLeftProperty()));
         }
+        gameTimer.setOnExpired(this::timerExpired);
+
         if (wordsLabel != null) {
             wordsLabel.textProperty().bind(Bindings.concat("Woorden: ", wordsTypedProperty));
         }
     }
 
-    private void applyTimePenalty(int seconds) {
-        timeLeft.set(Math.max(0, timeLeft.get() - seconds));
-        if (timeLeft.get() == 0) {
-            timerExpired();
-        }
-    }
-
-    private void startTimer() {
-        countdownTimeline = new Timeline(
-                new KeyFrame(Duration.seconds(1), event -> {
-                    timeLeft.set(timeLeft.get() - 1);
-                    if (timeLeft.get() <= 0) {
-                        timerExpired();
-                    }
-                }));
-        countdownTimeline.setCycleCount(Timeline.INDEFINITE);
-        countdownTimeline.play();
-    }
-
-    private void stopTimer() {
-        if (countdownTimeline != null) {
-            countdownTimeline.stop();
-        }
-    }
-
     private void timerExpired() {
-        stopTimer();
-        timeLeft.set(0);
-        wordLabel.setText("Time is up!");
+        gameTimer.stop();
+        wordLabel.setText("GAME OVER!");
+
         inputField.setDisable(true);
         if (startButton != null)
             startButton.setDisable(false);
-        onTestResult();
+
+        PauseTransition pause = new PauseTransition(Duration.millis(1500));
+        pause.setOnFinished(e -> onTestResult());
+        pause.play();
     }
 
     // Setter voor GameEndListener
