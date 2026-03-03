@@ -38,3 +38,26 @@
 .play-button:hover {
     -fx-background-color: #004d40;
 }
+
+.add-word-button {
+    -fx-background-color: linear-gradient(to bottom right, #26a69a, #00796b);
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 14px 40px;
+    -fx-background-radius: 12px;
+    -fx-cursor: hand;
+
+    /* subtiele schaduw */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 8, 0.3, 0, 4);
+}
+
+.add-word-button:hover {
+    -fx-background-color: linear-gradient(to bottom right, #4db6ac, #004d40);
+}
+
+.add-word-button:pressed {
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 4, 0.2, 0, 2);
+}
