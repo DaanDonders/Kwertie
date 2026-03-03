@@ -1,40 +1,52 @@
-/* Root background gradient */
+/* Root */
+.app-shell {
+    -fx-background-color: #0A0F1C;
+}
+
+/* Base AppShell: solid dark fill */
 .app-background {
-    -fx-background-color: linear-gradient(to bottom right, #e0f7fa, #b2ebf2);
+    -fx-background-color: #0A0F1C;
 }
 
-/* Watermark */
-.watermark {
-    -fx-font-size: 120px;
-    -fx-text-fill: gray;
-    -fx-opacity: 0.05;
-    -fx-alignment: center;
-    -fx-mouse-transparent: true;
-    /* key fix */
+/* Radial Gradient Background with 10% opacity */
+.app-background-radial {
+    -fx-background-color: radial-gradient(center 50% 50%,
+            /* center of the pane */
+            radius 50%,
+            /* covers full width/height */
+            rgba(0, 245, 255, 0.1),
+            /* center cyan with 10% opacity */
+            #0A0F1C
+            /* edge color remains opaque dark */
+        );
 }
 
-/* Icon buttons (Home & Settings) */
-.icon-button {
+/* Buttons */
+.app-button {
+    -fx-pref-width: 100px;
+    -fx-pref-height: 100px;
     -fx-background-color: transparent;
-    -fx-font-size: 28px;
-    -fx-text-fill: #333;
+    -fx-border-color: #00F5FF;
+    -fx-border-width: 1px;
     -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.25), 8, 0, 0, 0);
+    -fx-transition: all 0.2s ease-in-out;
 }
 
-.icon-button:hover {
-    -fx-text-fill: #00796b;
+.app-button:hover {
+    -fx-border-color: #00F5FF;
+    -fx-effect: dropshadow(gaussian, #00F5FF, 20, 0.8, 0, 0);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
 }
 
-/* Play button */
-.play-button {
-    -fx-background-color: #00796b;
-    -fx-text-fill: white;
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
-    -fx-padding: 12px 36px;
-    -fx-background-radius: 8px;
+.icon-shape {
+    -fx-fill: #00FFFF;
+    /* same as border */
 }
 
-.play-button:hover {
-    -fx-background-color: #004d40;
+/* Separator */
+.separator-line {
+    -fx-fill: rgba(0, 245, 255, 0.4);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 8, 0, 0, 4);
 }

@@ -8,6 +8,7 @@ import com.kwertie.ui.controller.*;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameMode;
 import com.kwertie.ui.domain.GameModeConfig;
+import com.kwertie.ui.guitarhero.controller.GuitarHeroController;
 import com.kwertie.ui.infrastructure.BackendService;
 
 import javafx.fxml.FXMLLoader;
@@ -59,6 +60,13 @@ public class NavigationManager {
         // Registreer factory voor Typing Result
         controllerFactories.put(GameMode.TYPING_RESULT, config -> {
             TypingResultController controller = new TypingResultController();
+            controller.setBackendService(backendService);
+            return controller;
+        });
+
+        // Registreer factory voor Guitar Hero game mode Result
+        controllerFactories.put(GameMode.GUITAR_HERO, config -> {
+            GuitarHeroController controller = new GuitarHeroController();
             controller.setBackendService(backendService);
             return controller;
         });

@@ -43,8 +43,8 @@ public class MainApp extends Application {
         stage.setTitle("Kwertie Typing Game");
         scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
         stage.setScene(scene);
-        stage.setWidth(1280);
-        stage.setHeight(720);
+        stage.setWidth(1440);
+        stage.setHeight(850);
         stage.show();
     }
 
