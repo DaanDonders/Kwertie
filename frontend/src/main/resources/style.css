@@ -35,7 +35,7 @@
 
 .app-button:hover {
     -fx-border-color: #00F5FF;
-    -fx-effect: dropshadow(gaussian, #00F5FF, 20, 0.8, 0, 0);
+    -fx-effect: dropshadow(gaussian, #00F5FF, 3.5, 0.8, 0, 0);
     -fx-scale-x: 1.05;
     -fx-scale-y: 1.05;
 }
