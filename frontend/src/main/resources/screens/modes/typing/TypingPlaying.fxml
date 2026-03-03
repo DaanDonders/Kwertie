@@ -9,11 +9,17 @@
   alignment="CENTER"
   stylesheets="/screens/modes/typing/TypingPlaying.css">
 
+  <Label fx:id="timerLabel" text="60s" styleClass="timer-display" />
+
+  <Label fx:id="wordsLabel" text="Woorden: 0" styleClass="stat-label" />
+
   <Label fx:id="wordLabel" text="..." styleClass="word-label" />
 
   <TextField fx:id="inputField" promptText="Type het woord..." styleClass="input-field" />
 
-  <Button text="Nieuw woord" onAction="#loadNewWord" styleClass="main-button" />
+  <HBox spacing="12" alignment="CENTER">
+    <Button fx:id="startButton" text="Start" onAction="#startGame" styleClass="main-button" />
+    <Button fx:id="restartButton" text="Opnieuw" onAction="#restartGame" styleClass="secondary-button" />
+  </HBox>
 
-  <Button text="Test Result Screen" onAction="#onTestResult" />
 </VBox>
