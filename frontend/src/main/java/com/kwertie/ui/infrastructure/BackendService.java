@@ -1,10 +1,3 @@
-/**
- * BackendService
- * 
- * Deze klasse verzorgt alle communicatie met de backend API.
- * Alle HTTP GET requests worden hier afgehandeld.
- * Controllers hoeven dus niet zelf HTTP of JSON te verwerken.
- */
 package com.kwertie.ui.infrastructure;
 
 import com.kwertie.api.dto.ApiResponse;
@@ -15,30 +8,26 @@ import com.kwertie.api.dto.AddWordRequest;
 import com.kwertie.api.dto.AddWordResponse;
 import com.kwertie.ui.domain.*;
 import java.net.*;
-import java.io.*;
 import java.net.http.*;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Serviceklasse die verantwoordelijk is voor alle communicatie met de backend.
- * Behandelt zowel het ophalen van woorden als het versturen van scoredata.
+ * BackendService
+ *
+ * Service-laag voor communicatie met de backend:
+ * - Haalt woordenlijsten op
+ * - Stuurt scoreberekeningen naar backend
+ * - Bevat generieke async GET/POST helpers
  */
-public class BackendService implements WordProvider {
+public class BackendService {
 
-    // Basis-URL van de backend API
     private static final String BASE_URL = "http://localhost:7001/api";
     private final HttpClient httpClient = HttpClient.newHttpClient();
 
-    /**
-     * Haalt een lijst van woorden op voor een bepaalde game mode en difficulty.
-     * Voor nu wordt alleen fetchWordList() gebruikt, maar later kan het uitgebreid
-     * worden.
-     */
-    @Override
+    // Haal woordenlijst synchronously (bij init)
     public List<String> getWords(GameMode gameMode, Difficulty difficulty) {
         try {
-            // Synchrone call voor compatibiliteit, gebruik getWordsAsync() voor async
             return fetchWordList().join();
         } catch (Exception e) {
             e.printStackTrace();
@@ -46,11 +35,7 @@ public class BackendService implements WordProvider {
         }
     }
 
-    /**
-     * Haalt de lijst met woorden op van de backend via async GET.
-     * 
-     * @return CompletableFuture met lijst van woorden
-     */
+    // Haal woordenlijst async van backend
     public CompletableFuture<List<String>> fetchWordList() {
         return get("/wordList", WordListResponse.class)
                 .thenApply(resp -> resp != null && resp.getWords() != null
@@ -65,11 +50,12 @@ public class BackendService implements WordProvider {
      * @param request WordRequest met dummy of echte data
      * @return CompletableFuture met WordResponse van de backend
      */
+    // Verstuur scoreberekening naar backend
     public CompletableFuture<ScoreCalculationResponse> calculateScore(ScoreCalculationRequest request) {
         return post("/scores/calculate", request, ScoreCalculationResponse.class);
     }
 
-        /**
+    /**
      * Stuurt een scoreberekening request naar de backend.
      * Dit gebruikt de generieke post helper.
      * 
@@ -113,34 +99,17 @@ public class BackendService implements WordProvider {
         }
     }
 
-    /**
-     * Generieke async POST helper.
-     * Stuurt een DTO naar de backend en parseert de ApiResponse naar TResponse.
-     * 
-     * @param endpoint      pad na de basis-URL (bijv. "/api/scores/calculate")
-     * @param requestBody   DTO die naar backend gestuurd wordt
-     * @param responseClass Klasse van het verwachte response object
-     * @param <TRequest>    type van de request DTO
-     * @param <TResponse>   type van de response DTO
-     * @return CompletableFuture met het geparsed TResponse object; null bij fout
-     */
+    // Async POST naar backend en parse naar TResponse
     public <TRequest, TResponse> CompletableFuture<TResponse> post(
-            String endpoint,
-            TRequest requestBody,
-            Class<TResponse> responseClass) {
+            String endpoint, TRequest requestBody, Class<TResponse> responseClass) {
         try {
-            // Zet request DTO om naar JSON
             String json = JsonParser.toJson(requestBody);
-
-            // Bouw een HTTP POST request
             HttpRequest httpRequest = HttpRequest.newBuilder()
                     .uri(URI.create(BASE_URL + endpoint))
                     .header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(json))
                     .build();
-                    
 
-            // Verstuur async en parse de response
             return httpClient.sendAsync(httpRequest, HttpResponse.BodyHandlers.ofString())
                     .thenApply(HttpResponse::body)
                     .thenApply(body -> {
@@ -157,25 +126,5 @@ public class BackendService implements WordProvider {
             e.printStackTrace();
             return CompletableFuture.completedFuture(null);
         }
-    }
-
-    /**
-     * Voert een HTTP GET request uit naar het opgegeven endpoint.
-     * Dit is momenteel synchrone methode; blokkeert de thread.
-     * 
-     * @param endpoint pad na de basis-URL (bijv. "/wordList")
-     * @return response body als String
-     * @throws Exception bij netwerk- of leesfouten
-     */
-    private String performGet(String endpoint) throws Exception {
-        URL url = new URL(BASE_URL + endpoint);
-        HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-        connection.setRequestMethod("GET");
-
-        BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
-        String response = reader.readLine();
-        reader.close();
-
-        return response;
     }
 }

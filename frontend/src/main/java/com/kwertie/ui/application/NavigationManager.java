@@ -4,114 +4,114 @@ import java.io.IOException;
 import java.util.EnumMap;
 import java.util.function.Function;
 
-import com.kwertie.ui.controller.AppShellController;
-import com.kwertie.ui.controller.TypingController;
-import com.kwertie.ui.controller.TypingResultController;
+import com.kwertie.ui.controller.*;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameMode;
 import com.kwertie.ui.domain.GameModeConfig;
-import com.kwertie.ui.infrastructure.WordProvider;
+import com.kwertie.ui.infrastructure.BackendService;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 
 /**
- * Verantwoordelijk voor navigatie tussen schermen en starten van game modes.
- * Beheert ook het aanmaken van controllers met de juiste dependencies.
+ * NavigationManager
+ *
+ * Beheert navigatie tussen schermen en game modes:
+ * - Start game modes met automatische dependency-injectie
+ * - Laadt FXML views in AppShellController
+ * - Houdt huidige controller bij voor referentie
  */
 public class NavigationManager {
 
     private final AppShellController appShellController;
-    private final WordProvider wordProvider;
-
+    private final BackendService backendService;
     private Object currentController;
 
-    /** Map van game mode naar controller factory (config → controller) */
-    private final EnumMap<GameMode, Function<GameModeConfig, Object>> controllerFactories = new EnumMap<>(
+    // Map game mode → controller factory (config → controller)
+    private final EnumMap<GameMode, Function<GameModeConfig, BaseController>> controllerFactories = new EnumMap<>(
             GameMode.class);
 
-    public NavigationManager(AppShellController appShellController, WordProvider wordProvider) {
+    public NavigationManager(AppShellController appShellController, BackendService backendService) {
         this.appShellController = appShellController;
-        this.wordProvider = wordProvider;
+        this.backendService = backendService;
 
-        // Registreer controller factories voor alle game modes
+        // Registreer factory voor Typing game mode
         controllerFactories.put(GameMode.TYPING, config -> {
-            TypingController controller = new TypingController(wordProvider, config);
-
+            TypingController controller = new TypingController(config);
+            controller.setBackendService(backendService);
             controller.setGameEndListener(response -> {
-
-                startGame(GameMode.TYPING_RESULT, config.getDifficulty());
-
-                TypingResultController resultController = getCurrentController(TypingResultController.class);
-
-                if (resultController != null) {
+                TypingResultController resultController = (TypingResultController) startGame(
+                        GameMode.TYPING_RESULT,
+                        config.getDifficulty());
+                if (resultController != null)
                     resultController.setResponse(response);
-                }
             });
-
             return controller;
         });
-        controllerFactories.put(GameMode.FALLING_WORDS,
-                config -> new com.kwertie.ui.controller.FallingWordsController());
-        controllerFactories.put(GameMode.TYPING_RESULT, config -> new TypingResultController());
-        // Meer game modes kunnen hier eenvoudig toegevoegd worden
+
+        // Registreer factory voor Falling Words
+        controllerFactories.put(GameMode.FALLING_WORDS, config -> {
+            FallingWordsController controller = new FallingWordsController();
+            controller.setBackendService(backendService);
+            return controller;
+        });
+
+        // Registreer factory voor Typing Result
+        controllerFactories.put(GameMode.TYPING_RESULT, config -> {
+            TypingResultController controller = new TypingResultController();
+            controller.setBackendService(backendService);
+            return controller;
+        });
     }
 
-    /**
-     * Navigeer naar een niet-game scherm (bijv. hoofdmenu of instellingen)
-     */
+    // Navigeer naar een AppScreen (bijv. MAIN of SETTINGS)
     public void goTo(AppScreen screen) {
-        loadView(screen.getViewPath(), screen != AppScreen.MAIN); // Home knop zichtbaar tenzij Main
+        loadView(screen.getViewPath(), screen != AppScreen.MAIN);
     }
 
-    /**
-     * Start een game mode en injecteer automatisch dependencies via de factory
-     */
-    public void startGame(GameMode mode, Difficulty difficulty) {
+    // Start een game mode met dependency injectie
+    public Object startGame(GameMode mode, Difficulty difficulty) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(mode.getPlayingViewPath()));
 
             // Maak GameModeConfig aan
             GameModeConfig config = new GameModeConfig(mode, difficulty);
 
-            // Maak controller aan via de geregistreerde factory
-            Function<GameModeConfig, Object> factory = controllerFactories.get(mode);
-            if (factory != null) {
+            // Maak correcte controller op basis van GameModeConfig via geregistreerde
+            // factory
+            Function<GameModeConfig, BaseController> factory = controllerFactories.get(mode);
+            if (factory != null)
                 loader.setController(factory.apply(config));
-            }
 
             Parent view = loader.load();
 
-            // Indien controller navigable is, geef NavigationManager door
-            Object controller = loader.getController();
-            if (controller instanceof Navigable navigable) {
-                navigable.setNavigation(this);
-            }
+            // Injecteer navigation
+            BaseController controller = loader.getController();
+            controller.setNavigation(this);
 
-            // Zet de content in AppShell
+            // Toon view in AppShell
             appShellController.setContent(view, true);
+
+            currentController = controller;
+            return controller;
 
         } catch (IOException e) {
             e.printStackTrace();
+            return null;
         }
     }
 
-    /**
-     * Laadt een FXML view in AppShell met optie voor Home zichtbaarheid
-     */
+    // Laadt een FXML view in AppShell met home-knop visibility boolean
     private void loadView(String fxmlPath, boolean showHome) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
             Parent view = loader.load();
 
             Object controller = loader.getController();
-            if (controller instanceof Navigable navigable) {
-                navigable.setNavigation(this);
-            }
+            if (controller instanceof BaseController baseController)
+                baseController.setNavigation(this);
 
-            // Keep track of currently displayed controller
             currentController = controller;
-
             appShellController.setContent(view, showHome);
 
         } catch (IOException e) {
@@ -119,11 +119,8 @@ public class NavigationManager {
         }
     }
 
-    @SuppressWarnings("unchecked")
-    public <T> T getCurrentController(Class<T> clazz) {
-        if (clazz.isInstance(currentController)) {
-            return (T) currentController;
-        }
-        return null;
+    // Huidige controller teruggeven
+    public BaseController getCurrentController() {
+        return (BaseController) currentController;
     }
 }

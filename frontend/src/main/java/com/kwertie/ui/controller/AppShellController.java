@@ -8,35 +8,42 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 
+/**
+ * AppShellController
+ *
+ * Controller voor de hoofdstructuur van de applicatie:
+ * - Beheert content placeholder en navigatieknoppen
+ * - Stuurt navigatie via NavigationManager
+ * - Geen business logic, puur UI beheer
+ */
 public class AppShellController {
 
     @FXML
     private StackPane contentContainer;
-
     @FXML
     private Button homeButton;
-
     @FXML
     private Button settingsButton;
 
     private NavigationManager navigation;
 
-    /** Injected once from MainApp */
+    // Injecteer NavigationManager en configureer knoppen
     public void setNavigation(NavigationManager navigation) {
         this.navigation = navigation;
 
+        // Home-knop navigeert naar main screen
         homeButton.setOnAction(e -> {
             if (this.navigation != null) {
                 this.navigation.goTo(AppScreen.MAIN);
             }
         });
 
+        // Settings-knop placeholder voor toekomstige functionaliteit
         settingsButton.setOnAction(e -> {
-            // placeholder for future settings
         });
     }
 
-    /** Set new content into the placeholder */
+    // Vervang content in de container en toon/verberg home-knop
     public void setContent(Node node, boolean showHome) {
         contentContainer.getChildren().setAll(node);
         homeButton.setVisible(showHome);
