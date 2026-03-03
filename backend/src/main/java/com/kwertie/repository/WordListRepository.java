@@ -45,4 +45,21 @@ public class WordListRepository {
 
         return words;
     }
+
+    public void postWordDB(String word){
+        String sql = "INSERT INTO main_word_list (word) VALUES (?)";
+        //vult SQL query aan met op de positie ?  als parameter index met waarde 1        
+        try (Connection conn = DatabaseManager.getConnection(); 
+            PreparedStatement stmt = conn.prepareStatement(sql)){
+            stmt.setString(1, word);
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            // Databasefouten worden hier afgehandeld
+            e.printStackTrace();
+        }
+        
+    
+    }
+
 }
