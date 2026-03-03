@@ -4,12 +4,14 @@ import com.kwertie.ui.application.NavigationManager;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameMode;
 import com.kwertie.ui.infrastructure.BackendService;
-import com.kwertie.ui.infrastructure.WordProvider;
+import javax.lang.model.element.VariableElement;
 
+import com.kwertie.api.dto.AddWordRequest;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.TextField;
 
 /**
  * MainController
