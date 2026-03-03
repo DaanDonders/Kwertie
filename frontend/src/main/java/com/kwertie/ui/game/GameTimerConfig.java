@@ -1,7 +1,8 @@
 package com.kwertie.ui.game;
 
 /**
- * Timerconfiguratie waarbij er in 60 seconden zoveel mogelijk woorden getypt moeten worden.
+ * Timerconfiguratie waarbij er in 60 seconden zoveel mogelijk woorden getypt
+ * moeten worden.
  * Bij een fout woord wordt er 3 seconden van de resterende tijd afgetrokken.
  */
 public class GameTimerConfig {

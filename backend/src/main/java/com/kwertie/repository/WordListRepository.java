@@ -26,7 +26,7 @@ public class WordListRepository {
 
     public List<String> getAllWords() {
 
-        String sql = "SELECT word FROM words";
+        String sql = "SELECT word FROM main_word_list";
         List<String> words = new ArrayList<>();
 
         try (Connection conn = DatabaseManager.getConnection();
@@ -46,11 +46,11 @@ public class WordListRepository {
         return words;
     }
 
-    public void postWordDB(String word){
+    public void postWordDB(String word) {
         String sql = "INSERT INTO main_word_list (word) VALUES (?)";
-        //vult SQL query aan met op de positie ?  als parameter index met waarde 1        
-        try (Connection conn = DatabaseManager.getConnection(); 
-            PreparedStatement stmt = conn.prepareStatement(sql)){
+        // vult SQL query aan met op de positie ? als parameter index met waarde 1
+        try (Connection conn = DatabaseManager.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, word);
             stmt.executeUpdate();
 
@@ -58,8 +58,7 @@ public class WordListRepository {
             // Databasefouten worden hier afgehandeld
             e.printStackTrace();
         }
-        
-    
+
     }
 
 }

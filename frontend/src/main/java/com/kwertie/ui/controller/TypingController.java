@@ -80,8 +80,10 @@ public class TypingController extends BaseController {
         if (wordList.isEmpty()) {
             wordLabel.setText("Geen woorden beschikbaar");
             inputField.setDisable(true);
-            if (startButton != null) startButton.setDisable(true);
-            if (restartButton != null) restartButton.setDisable(true);
+            if (startButton != null)
+                startButton.setDisable(true);
+            if (restartButton != null)
+                restartButton.setDisable(true);
             return;
         }
 
@@ -91,7 +93,8 @@ public class TypingController extends BaseController {
 
     // Controleer user input en update styling
     private void checkWord() {
-        if (timeLeft.get() <= 0) return;
+        if (timeLeft.get() <= 0)
+            return;
 
         String typed = inputField.getText().trim();
         wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
@@ -126,17 +129,18 @@ public class TypingController extends BaseController {
         inputField.requestFocus();
     }
 
-    
     @FXML
     private void startGame() {
-        if (wordList == null || wordList.isEmpty()) return;
+        if (wordList == null || wordList.isEmpty())
+            return;
         startNewGame();
     }
 
     // Herstart de game en reset timer/voortgang
     @FXML
     private void restartGame() {
-        if (wordList == null || wordList.isEmpty()) return;
+        if (wordList == null || wordList.isEmpty())
+            return;
         startNewGame();
     }
 
@@ -157,8 +161,10 @@ public class TypingController extends BaseController {
 
         inputField.setDisable(false);
         inputField.requestFocus();
-        if (startButton != null) startButton.setDisable(true);
-        if (restartButton != null) restartButton.setDisable(false);
+        if (startButton != null)
+            startButton.setDisable(true);
+        if (restartButton != null)
+            restartButton.setDisable(false);
     }
 
     private void resetToStart() {
@@ -174,8 +180,10 @@ public class TypingController extends BaseController {
 
         timeLeft.set(timerConfig.getDefaultTime());
         inputField.setDisable(true);
-        if (startButton != null) startButton.setDisable(false);
-        if (restartButton != null) restartButton.setDisable(true);
+        if (startButton != null)
+            startButton.setDisable(false);
+        if (restartButton != null)
+            restartButton.setDisable(true);
     }
 
     private void setupBindings() {
@@ -217,7 +225,8 @@ public class TypingController extends BaseController {
         timeLeft.set(0);
         wordLabel.setText("Time is up!");
         inputField.setDisable(true);
-        if (startButton != null) startButton.setDisable(false);
+        if (startButton != null)
+            startButton.setDisable(false);
         onTestResult();
     }
 

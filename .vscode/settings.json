@@ -10,11 +10,4 @@
         "backend/src/main/java"
     ],
     "java.configuration.updateBuildConfiguration": "interactive",
-    "java.configuration.runtimes": [
-        {
-            "name": "JavaSE-21",
-            "path": "/Library/Java/JavaVirtualMachines/zulu-21.jdk/Contents/Home",
-            "default": true
-        }
-    ]
 }
