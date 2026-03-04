@@ -31,6 +31,7 @@ public class AppShellController {
 
     @FXML
     public void initialize() {
+        contentContainer.setPickOnBounds(false);
 
         // Load Orbitron SAFELY
         var fontStream = getClass().getResourceAsStream("/fonts/Orbitron-Regular.ttf");

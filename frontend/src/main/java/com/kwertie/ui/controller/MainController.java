@@ -4,14 +4,18 @@ import com.kwertie.ui.application.NavigationManager;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameMode;
 import com.kwertie.ui.infrastructure.BackendService;
-import javax.lang.model.element.VariableElement;
+
+import javafx.util.Duration;
 
 import com.kwertie.api.dto.AddWordRequest;
+
+import javafx.animation.ScaleTransition;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 
 /**
  * MainController
@@ -24,11 +28,17 @@ import javafx.scene.control.TextField;
 public class MainController extends BaseController {
 
     @FXML
-    private ChoiceBox<GameMode> gameModeChoiceBox;
+    private Button leaderboardButton;
+
     @FXML
-    private ChoiceBox<String> difficultyChoiceBox;
+    private ComboBox<GameMode> gameModeComboBox;
+    @FXML
+    private ComboBox<String> difficultyComboBox;
     @FXML
     private Button playButton;
+
+    @FXML
+    private HBox wordPanel;
 
     @FXML
     private TextField wordField;
@@ -47,17 +57,17 @@ public class MainController extends BaseController {
 
     // Vul ChoiceBoxes met opties en selecteer eerste item
     private void setupChoiceBoxes() {
-        gameModeChoiceBox.getItems().setAll(GameMode.values());
-        gameModeChoiceBox.getSelectionModel().selectFirst();
+        gameModeComboBox.getItems().setAll(GameMode.values());
+        gameModeComboBox.getSelectionModel().selectFirst();
 
-        difficultyChoiceBox.setItems(FXCollections.observableArrayList("Easy", "Medium", "Hard"));
-        difficultyChoiceBox.getSelectionModel().selectFirst();
+        difficultyComboBox.setItems(FXCollections.observableArrayList("EASY", "MEDIUM", "HARD"));
+        difficultyComboBox.getSelectionModel().selectFirst();
     }
 
     // Stel action handler in voor playButton
     private void setupPlayButton() {
         playButton.setOnAction(e -> {
-            GameMode selectedMode = gameModeChoiceBox.getValue();
+            GameMode selectedMode = gameModeComboBox.getValue();
             Difficulty difficulty = getSelectedDifficulty();
 
             // Start spel via NavigationManager
@@ -67,12 +77,41 @@ public class MainController extends BaseController {
 
     // Converteer geselecteerde string naar Difficulty enum
     private Difficulty getSelectedDifficulty() {
-        return switch (difficultyChoiceBox.getValue()) {
+        return switch (difficultyComboBox.getValue().toLowerCase()) {
             case "Easy" -> Difficulty.EASY;
             case "Medium" -> Difficulty.MEDIUM;
             case "Hard" -> Difficulty.HARD;
             default -> Difficulty.EASY;
         };
+    }
+
+    @FXML
+    private void toggleWordPanel() {
+
+        if (!wordPanel.isVisible()) {
+            wordPanel.setVisible(true);
+            wordPanel.setManaged(true);
+
+            wordPanel.setScaleX(0);
+            wordPanel.setScaleY(0);
+
+            ScaleTransition st = new ScaleTransition(Duration.millis(200), wordPanel);
+            st.setToX(1);
+            st.setToY(1);
+            st.play();
+
+        } else {
+            ScaleTransition st = new ScaleTransition(Duration.millis(150), wordPanel);
+            st.setToX(0);
+            st.setToY(0);
+
+            st.setOnFinished(e -> {
+                wordPanel.setVisible(false);
+                wordPanel.setManaged(false);
+            });
+
+            st.play();
+        }
     }
 
     @FXML
@@ -97,5 +136,4 @@ public class MainController extends BaseController {
         System.out.println("Toegevoegd woord: " + word);
         wordField.clear();
     }
-
 }

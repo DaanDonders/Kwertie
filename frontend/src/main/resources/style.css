@@ -45,6 +45,110 @@
     /* same as border */
 }
 
+/* =======================
+   Play Button
+   ======================= */
+.play-button {
+    -fx-pref-width: 300px;
+    -fx-pref-height: 100px;
+
+    -fx-background-color: transparent;
+    -fx-border-color: #00F5FF;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+
+    /* subtle neon glow */
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.35), 3.5, 0.3, 0, 0);
+}
+
+.play-button:hover {
+    -fx-background-color: rgba(0, 245, 255, 0.08);
+    -fx-effect: dropshadow(gaussian, #00F5FF, 18, 0.6, 0, 0);
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+.play-button:pressed {
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+    -fx-effect: dropshadow(gaussian, #00F5FF, 8, 0.4, 0, 0);
+}
+
+/* =======================
+   ComboBox: tron-combo
+   ======================= */
+.tron-combo {
+    -fx-pref-width: 305px;
+    -fx-pref-height: 48px;
+    -fx-alignment: CENTER;
+    /* center text */
+    -fx-background-color: transparent;
+    -fx-border-color: #00F5FF;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-font-family: "Inter";
+    -fx-font-size: 20px;
+    -fx-text-fill: #9bfcff;
+    -fx-padding: 0 0 0 12px;
+    /* adjust for text spacing */
+}
+
+/* Arrow button background (transparent) */
+.tron-combo .arrow-button {
+    -fx-background-color: transparent;
+}
+
+/* Custom SVG arrow scaled like play button */
+.tron-combo .arrow {
+    -fx-shape: "M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z";
+    -fx-background-color: #9bfcff;
+
+    /* ensure visible */
+    -fx-pref-width: 14px;
+    -fx-pref-height: 7.4px;
+    -fx-min-width: 14px;
+    -fx-min-height: 7.4px;
+    -fx-max-width: 14px;
+    -fx-max-height: 7.4px;
+
+    -fx-translate-x: -7px;
+}
+
+/* Hover effect on collapsed ComboBox */
+.tron-combo:hover {
+    -fx-background-color: rgba(0, 245, 255, 0.08);
+    /* subtle neon overlay */
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.2), 8, 0.4, 0, 0);
+}
+
+/* Dropdown list items */
+.tron-combo .list-cell {
+    -fx-alignment: CENTER;
+    /* center text */
+    -fx-background-color: transparent;
+    -fx-text-fill: #9bfcff;
+    -fx-font-size: 20px;
+    -fx-font-family: "Inter";
+}
+
+/* Dropdown border */
+.tron-combo .list-view {
+    -fx-background-color: transparent;
+    /* same as collapsed background */
+    -fx-border-color: #00F5FF;
+    /* match collapsed ComboBox border */
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+/* Hover effect for dropdown items */
+.tron-combo .list-cell:hover {
+    -fx-background-color: rgba(0, 245, 255, 0.15);
+}
+
 /* Separator */
 .separator-line {
     -fx-fill: rgba(0, 245, 255, 0.4);
@@ -68,29 +172,17 @@
     -fx-font-weight: 800;
 }
 
-.play-button:hover {
-    -fx-background-color: #004d40;
+.app-textfield {
+    -fx-background-color: transparent;
+    -fx-text-fill: #d1faff;
+    -fx-prompt-text-fill: #6b7280;
+    -fx-font-size: 15px;
+    -fx-font-weight: 500;
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
 }
 
-.add-word-button {
-    -fx-background-color: linear-gradient(to bottom right, #26a69a, #00796b);
-    -fx-text-fill: white;
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
-    -fx-padding: 14px 40px;
-    -fx-background-radius: 12px;
-    -fx-cursor: hand;
-
-    /* subtiele schaduw */
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 8, 0.3, 0, 4);
-}
-
-.add-word-button:hover {
-    -fx-background-color: linear-gradient(to bottom right, #4db6ac, #004d40);
-}
-
-.add-word-button:pressed {
-    -fx-scale-x: 0.97;
-    -fx-scale-y: 0.97;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 4, 0.2, 0, 2);
+.app-textfield:focused {
+    -fx-prompt-text-fill: #9ca3af;
 }

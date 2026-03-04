@@ -10,16 +10,16 @@ package com.kwertie.ui.domain;
 public enum GameMode {
 
     TYPING(
-            "Typing",
+            "TYPING",
             "/screens/modes/typing/TypingPlaying.fxml"),
     TYPING_RESULT(
-            "Typing Result",
+            "TYPING RESULT",
             "/screens/modes/typing/TypingResult.fxml"),
     FALLING_WORDS(
-            "Falling Words",
+            "FALLING WORDS",
             "/screens/modes/fallingwords/FallingWordsPlaying.fxml"),
     GUITAR_HERO(
-            "Letter Hero",
+            "LETTER HERO",
             "/screens/modes/guitarhero/GuitarHeroPlaying.fxml");
 
     private final String displayName;
