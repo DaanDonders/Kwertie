@@ -2,11 +2,27 @@
 
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.Button?>
 
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml"
-    spacing="20" alignment="CENTER" style="-fx-padding: 40;">
+      fx:controller="com.kwertie.ui.controller.TypingResultController"
+      spacing="20" alignment="CENTER" style="-fx-padding: 40;">
 
     <Label fx:id="scoreLabel" text="Score: 0" style="-fx-font-size: 24px;" />
     <Label fx:id="breakdownLabel" text="Breakdown: ..." style="-fx-font-size: 18px;" />
+
+    <!-- nieuw: username input -->
+    <TextField fx:id="usernameField"
+               promptText="Enter 3 letters"
+               maxWidth="200"/>
+
+    <!-- nieuw: error label -->
+    <Label fx:id="usernameErrorLabel"
+           textFill="red"
+           visible="false"/>
+
+    <!-- nieuw: knop (Enter werkt ook in controller) -->
+    <Button text="Submit"
+            onAction="#submitUsername"/>
 </VBox>

@@ -10,7 +10,11 @@ package com.kwertie.ui.application;
 public enum AppScreen {
 
     MAIN("/screens/main/MainView.fxml"),
-    SETTINGS("/screens/settings/SettingsView.fxml");
+    SETTINGS("/screens/settings/SettingsView.fxml"),
+
+    RESULT("/screens/typing/TypingResult.fxml"),
+    LEADERBOARD("/screens/leaderboard/LeaderboardView.fxml");
+
 
     private final String viewPath;
 
