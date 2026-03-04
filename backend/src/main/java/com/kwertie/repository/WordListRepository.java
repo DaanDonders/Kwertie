@@ -1,13 +1,13 @@
 package com.kwertie.repository;
 
-import com.kwertie.database.DatabaseManager;
-
-import java.util.ArrayList;
-import java.util.List;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.kwertie.database.DatabaseManager;
 
 /**
  * WordListRepository
@@ -45,4 +45,20 @@ public class WordListRepository {
 
         return words;
     }
+
+    public void postWordDB(String word) {
+        String sql = "INSERT INTO main_word_list (word) VALUES (?)";
+        // vult SQL query aan met op de positie ? als parameter index met waarde 1
+        try (Connection conn = DatabaseManager.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, word);
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            // Databasefouten worden hier afgehandeld
+            e.printStackTrace();
+        }
+
+    }
+
 }

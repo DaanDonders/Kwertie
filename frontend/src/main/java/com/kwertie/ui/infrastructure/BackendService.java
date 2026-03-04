@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
+import com.kwertie.api.dto.AddWordRequest;
+import com.kwertie.api.dto.AddWordResponse;
 import com.kwertie.api.dto.ApiResponse;
 import com.kwertie.api.dto.LeaderboardEntryResponse;
 import com.kwertie.api.dto.LeaderboardResponse;
@@ -56,6 +58,13 @@ public class BackendService {
                         : Collections.emptyList());
     }
 
+    /**
+     * Stuurt een scoreberekening request naar de backend.
+     * Dit gebruikt de generieke post helper.
+     * 
+     * @param request WordRequest met dummy of echte data
+     * @return CompletableFuture met WordResponse van de backend
+     */
     // Verstuur scoreberekening naar backend
     public CompletableFuture<ScoreCalculationResponse> calculateScore(ScoreCalculationRequest request) {
         return post("/scores/calculate", request, ScoreCalculationResponse.class);
@@ -100,12 +109,25 @@ public class BackendService {
                         : Collections.emptyList());
     }
 
-    // ========================
-    // Generic HTTP helpers
-    // ========================
 
     /**
-     * Async GET naar backend en parse naar TResponse, verwacht ApiResponse<TResponse>.
+     * Stuurt een scoreberekening request naar de backend.
+     * Dit gebruikt de generieke post helper.
+     * 
+     * @param request AddWordResponse met dummy of echte data
+     * @return CompletableFuture met AddWordResponse van de backend
+     */
+    public CompletableFuture<AddWordResponse> postWord(AddWordRequest request) {
+        return post("/wordList", request, AddWordResponse.class);
+    }
+
+    /**
+     * Generieke async GET helper die een endpoint ophaalt en parsed naar TResponse.
+     * 
+     * @param endpoint      pad na de basis-URL
+     * @param responseClass klasse van het verwachte response object
+     * @param <TResponse>   type van response DTO
+     * @return CompletableFuture met TResponse of null bij fout
      */
     public <TResponse> CompletableFuture<TResponse> get(String endpoint, Class<TResponse> responseClass) {
         try {
