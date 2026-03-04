@@ -1,4 +1,4 @@
-package com.kwertie.repository;
+package com.kwertie.api.dto;
 
 public class SubmitScoreRequest {
 

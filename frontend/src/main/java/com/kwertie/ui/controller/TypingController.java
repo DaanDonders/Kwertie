@@ -13,6 +13,7 @@ import com.kwertie.ui.application.GameEndListener;
 import com.kwertie.ui.application.NavigationManager;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameModeConfig;
+import com.kwertie.ui.infrastructure.BackendService;
 
 /**
  * TypingController
@@ -51,11 +52,27 @@ public class TypingController extends BaseController {
 
     @FXML
     public void initialize() {
-        // Laad woordenlijst voor gekozen game mode & difficulty
+
+    }
+
+    @Override
+    public void setBackendService(BackendService backendService) {
+        super.setBackendService(backendService);
+        initGame();
+    }
+
+    /**
+     * Start de game zodra backendService aanwezig is.
+     */
+    private void initGame() {
+        if (wordLabel == null || inputField == null) {
+            return;
+        }
+
         Difficulty difficulty = config.getDifficulty();
         wordList = backendService.getWords(config.getGameMode(), difficulty);
 
-        if (wordList.isEmpty()) {
+        if (wordList == null || wordList.isEmpty()) {
             wordLabel.setText("Geen woorden beschikbaar");
             return;
         }
@@ -63,6 +80,7 @@ public class TypingController extends BaseController {
         // Stel eerste woord in en focus input field
         currentWord = wordList.get(counter);
         wordLabel.setText(currentWord);
+
         inputField.setOnAction(e -> checkWord());
         inputField.requestFocus();
     }
@@ -91,9 +109,10 @@ public class TypingController extends BaseController {
     // Laad het volgende woord en reset styling/focus
     @FXML
     private void loadNewWord() {
+        if (wordList == null || wordList.isEmpty()) return;
+
         counter++;
-        if (counter >= wordList.size())
-            counter = 0;
+        if (counter >= wordList.size()) counter = 0;
 
         currentWord = wordList.get(counter);
         wordLabel.setText(currentWord);

@@ -3,10 +3,12 @@ package com.kwertie.ui.controller;
 import com.kwertie.api.dto.ScoreCalculationResponse;
 import com.kwertie.ui.application.AppScreen;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
+
 
 /**
  * TypingResultController
@@ -57,8 +59,7 @@ public class TypingResultController extends BaseController {
 
     // Werk score en breakdown labels bij
     private void updateUI() {
-        if (scoreLabel == null || breakdownLabel == null)
-            return; // FXML nog niet geladen
+        if (scoreLabel == null || breakdownLabel == null) return;
 
         if (scoreResponse != null) {
             scoreLabel.setText("Score: " + scoreResponse.getScore());
@@ -68,13 +69,15 @@ public class TypingResultController extends BaseController {
             breakdownLabel.setText("Breakdown: N/A");
         }
     }
+
     @FXML
     public void submitUsername() {
-        String username = usernameField == null || usernameField.getText() == null
+        String username = (usernameField == null || usernameField.getText() == null)
                 ? ""
                 : usernameField.getText().trim().toUpperCase();
 
-        if (!username.matches("[A-Z]{3}")) {
+        // Validatie: exact 3 letters
+        if (!username.matches("[a-zA-Z]{3}")) {
             if (usernameErrorLabel != null) {
                 usernameErrorLabel.setText("Username must be exactly 3 letters.");
                 usernameErrorLabel.setVisible(true);
@@ -86,13 +89,30 @@ public class TypingResultController extends BaseController {
             usernameErrorLabel.setVisible(false);
         }
 
-        // score uit de response halen
+        // Score uit de response halen
         int points = (scoreResponse != null) ? scoreResponse.getScore() : 0;
 
-        // POST naar backend
-        backendService.submitScore(username, points);
+        // Zorg dat backendService en navigation bestaan
+        if (backendService == null || navigation == null) {
+            if (usernameErrorLabel != null) {
+                usernameErrorLabel.setText("Internal error: backend/navigation not set.");
+                usernameErrorLabel.setVisible(true);
+            }
+            return;
+        }
 
-        // Navigeer naar leaderboard screen
-        navigation.goTo(AppScreen.LEADERBOARD);
+        // POST naar backend en pas daarna navigeren
+        backendService.submitScore(username, points)
+                .thenRun(() -> Platform.runLater(() -> navigation.goTo(AppScreen.LEADERBOARD)))
+                .exceptionally(ex -> {
+                    Platform.runLater(() -> {
+                        if (usernameErrorLabel != null) {
+                            String msg = (ex.getCause() != null) ? ex.getCause().getMessage() : ex.getMessage();
+                            usernameErrorLabel.setText("Submit failed: " + msg);
+                            usernameErrorLabel.setVisible(true);
+                        }
+                    });
+                    return null;
+                });
     }
 }

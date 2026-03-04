@@ -2,8 +2,10 @@ package com.kwertie.controller;
 
 import java.util.List;
 
-import com.kwertie.repository.LeaderboardEntryResponse;
-import com.kwertie.repository.SubmitScoreRequest;
+import com.kwertie.api.dto.ApiResponse;
+import com.kwertie.api.dto.LeaderboardEntryResponse;
+import com.kwertie.api.dto.LeaderboardResponse;
+import com.kwertie.api.dto.SubmitScoreRequest;
 import com.kwertie.service.LeaderboardService;
 
 import io.javalin.Javalin;
@@ -25,18 +27,27 @@ public class LeaderboardController {
     private void submitScore(Context ctx) {
         SubmitScoreRequest request = ctx.bodyAsClass(SubmitScoreRequest.class);
 
-        // Service doet Username-validatie (exact 3 letters + uppercase)
+            System.out.println("POST /api/leaderboard username=" + request.getUsername()
+            + " points=" + request.getPoints());
+
         leaderboardService.addEntry(request.getUsername(), request.getPoints());
 
+        // frontend verwacht ApiResponse JSON body
+        ctx.json(new ApiResponse<>(null, "success"));
         ctx.status(200);
     }
 
     private void getLeaderboard(Context ctx) {
-        List<LeaderboardEntryResponse> response = leaderboardService.getLeaderboard().stream()
-                .map(e -> new LeaderboardEntryResponse(e.getUsername().getValue(), e.getPoints()))
+        List<LeaderboardEntryResponse> entries = leaderboardService.getLeaderboard().stream()
+                .map(e -> new LeaderboardEntryResponse(
+                        e.getUsername().getValue(),
+                        e.getPoints()))
                 .toList();
 
-        ctx.json(response);
+        // frontend verwacht data.entries
+        LeaderboardResponse data = new LeaderboardResponse(entries);
+
+        ctx.json(new ApiResponse<>(data, "success"));
         ctx.status(200);
     }
 }

@@ -11,8 +11,11 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import com.kwertie.api.dto.ApiResponse;
+import com.kwertie.api.dto.LeaderboardEntryResponse;
+import com.kwertie.api.dto.LeaderboardResponse;
 import com.kwertie.api.dto.ScoreCalculationRequest;
 import com.kwertie.api.dto.ScoreCalculationResponse;
+import com.kwertie.api.dto.SubmitScoreRequest;
 import com.kwertie.api.dto.WordListResponse;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameMode;
@@ -23,12 +26,17 @@ import com.kwertie.ui.domain.GameMode;
  * Service-laag voor communicatie met de backend:
  * - Haalt woordenlijsten op
  * - Stuurt scoreberekeningen naar backend
- * - Bevat generieke async GET/POST helpers
+ * - Submit scores + haalt leaderboard op
+ * - Generic async GET/POST helpers die ApiResponse<T> verwachten
  */
 public class BackendService {
 
     private static final String BASE_URL = "http://localhost:7001/api";
     private final HttpClient httpClient = HttpClient.newHttpClient();
+
+    // ========================
+    // Words / Score calculation
+    // ========================
 
     // Haal woordenlijst synchronously (bij init)
     public List<String> getWords(GameMode gameMode, Difficulty difficulty) {
@@ -54,85 +62,51 @@ public class BackendService {
     }
 
     // ========================
-    // Leaderboard (nieuw)
+    // Leaderboard
     // ========================
 
     /**
      * Submit username + points naar backend.
      * Backend endpoint: POST /api/leaderboard
      *
-     * Let op: jouw backend moet een ApiResponse wrapper teruggeven (data mag null/{} zijn),
-     * omdat de post() helper altijd ApiResponse parse't.
+     * Backend moet JSON terugsturen als ApiResponse (data mag null zijn),
+     * omdat post() altijd ApiResponse parse't.
      */
     public CompletableFuture<Void> submitScore(String username, int points) {
         Map<String, Object> body = new HashMap<>();
-        body.put("username", username);
-        body.put("points", points);
+        SubmitScoreRequest request = new SubmitScoreRequest();
+        request.setUsername(username);
+        request.setPoints(points);
 
-        // We hebben geen response-data nodig
-        return post("/leaderboard", body, Object.class).thenApply(r -> null);
+        return post("/leaderboard", request, SubmitScoreRequest.class).thenApply(r -> null);
     }
 
     /**
-     * Haal leaderboard op (gesorteerd vanuit backend).
+     * Haal leaderboard op.
      * Backend endpoint: GET /api/leaderboard
      *
-     * Verwachte backend JSON (via ApiResponse):
+     * Verwachte backend JSON:
      * {
+     *   "status": "success",
      *   "data": {
      *     "entries": [ { "username": "AAA", "points": 10 }, ... ]
      *   }
      * }
      */
-    public CompletableFuture<List<LeaderboardEntryDto>> getLeaderboard() {
+    public CompletableFuture<List<LeaderboardEntryResponse>> getLeaderboard() {
         return get("/leaderboard", LeaderboardResponse.class)
                 .thenApply(resp -> (resp != null && resp.getEntries() != null)
                         ? resp.getEntries()
                         : Collections.emptyList());
     }
 
-    // DTO voor response data
-    public static class LeaderboardResponse {
-
-        private List<LeaderboardEntryDto> entries;
-
-        public List<LeaderboardEntryDto> getEntries() {
-            return entries;
-        }
-
-        public void setEntries(List<LeaderboardEntryDto> entries) {
-            this.entries = entries;
-        }
-    }
-
-    // DTO voor individuele leaderboard entries
-    public static class LeaderboardEntryDto {
-
-        private String username;
-        private int points;
-
-        public String getUsername() {
-            return username;
-        }
-
-        public int getPoints() {
-            return points;
-        }
-
-        public void setUsername(String username) {
-            this.username = username;
-        }
-
-        public void setPoints(int points) {
-            this.points = points;
-        }
-    }
-
     // ========================
     // Generic HTTP helpers
     // ========================
 
-    // Async GET naar backend en parse naar TResponse
+    /**
+     * Async GET naar backend en parse naar TResponse, verwacht ApiResponse<TResponse>.
+     */
     public <TResponse> CompletableFuture<TResponse> get(String endpoint, Class<TResponse> responseClass) {
         try {
             HttpRequest httpRequest = HttpRequest.newBuilder()
@@ -144,8 +118,11 @@ public class BackendService {
                     .thenApply(HttpResponse::body)
                     .thenApply(body -> {
                         try {
+                            // (optioneel) debug:
+                            // System.out.println("RAW GET " + endpoint + ": " + body);
+
                             ApiResponse<TResponse> apiResponse = JsonParser.parse(body, responseClass);
-                            return apiResponse.getData();
+                            return apiResponse != null ? apiResponse.getData() : null;
                         } catch (Exception e) {
                             System.err.println(e.getMessage());
                             return null;
@@ -158,7 +135,9 @@ public class BackendService {
         }
     }
 
-    // Async POST naar backend en parse naar TResponse
+    /**
+     * Async POST naar backend en parse naar TResponse, verwacht ApiResponse<TResponse>.
+     */
     public <TRequest, TResponse> CompletableFuture<TResponse> post(
             String endpoint, TRequest requestBody, Class<TResponse> responseClass) {
         try {
@@ -174,8 +153,11 @@ public class BackendService {
                     .thenApply(HttpResponse::body)
                     .thenApply(body -> {
                         try {
+                            // (optioneel) debug:
+                            // System.out.println("RAW POST " + endpoint + ": " + body);
+
                             ApiResponse<TResponse> apiResponse = JsonParser.parse(body, responseClass);
-                            return apiResponse.getData();
+                            return apiResponse != null ? apiResponse.getData() : null;
                         } catch (Exception e) {
                             System.err.println(e.getMessage());
                             return null;
