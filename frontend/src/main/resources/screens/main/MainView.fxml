@@ -9,18 +9,17 @@
   spacing="20"
   alignment="CENTER">
   <padding>
-    <Insets top="40" right="40" bottom="40" left="40"/>
+    <Insets top="40" right="40" bottom="40" left="40" />
   </padding>
   <!-- Game mode selection -->
-  <ChoiceBox fx:id="gameModeChoiceBox" prefWidth="200"/>
+  <ChoiceBox fx:id="gameModeChoiceBox" prefWidth="200" />
   <!-- Difficulty selection -->
-  <ChoiceBox fx:id="difficultyChoiceBox" prefWidth="200"/>
+  <ChoiceBox fx:id="difficultyChoiceBox" prefWidth="200" />
   <!-- Play button -->
-  <Button fx:id="playButton" text="Play" styleClass="play-button"/>
+  <Button fx:id="playButton" text="Play" styleClass="play-button" />
   <!-- Add word button en veld -->
-  <TextField fx:id="wordField" prefWidth = "100"  maxWidth="200"
-          promptText="Voeg woord toe aan Woordenlijst"/>
+  <TextField fx:id="wordField" prefWidth="100" maxWidth="200"
+    promptText="Voeg woord toe aan Woordenlijst" />
   <Button text="Toevoegen"
-                  
-                  onAction="#addWord"/>
+    onAction="#addWord" />
 </VBox>

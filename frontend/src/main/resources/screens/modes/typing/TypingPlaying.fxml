@@ -19,7 +19,13 @@
 
   <HBox spacing="12" alignment="CENTER">
     <Button fx:id="startButton" text="Start" onAction="#startGame" styleClass="main-button" />
-    <Button fx:id="restartButton" text="Opnieuw" onAction="#restartGame" styleClass="secondary-button" />
+    <Button fx:id="restartButton" text="Opnieuw" onAction="#restartGame"
+      styleClass="secondary-button" />
   </HBox>
+
+  <Button fx:id="testResultButton"
+    text="Test Resultaat"
+    onAction="#onTestResult"
+  />
 
 </VBox>

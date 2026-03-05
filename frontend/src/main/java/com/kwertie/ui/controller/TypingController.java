@@ -55,6 +55,8 @@ public class TypingController extends BaseController {
     private Button startButton;
     @FXML
     private Button restartButton;
+    @FXML
+    private Button testResultButton;
 
     // Constructor: ontvang GameModeConfig van NavigationManager
     public TypingController(GameModeConfig config) {
@@ -68,19 +70,6 @@ public class TypingController extends BaseController {
 
     @FXML
     public void initialize() {
-
-    }
-
-    @Override
-    public void setBackendService(BackendService backendService) {
-        super.setBackendService(backendService);
-        initGame();
-    }
-
-    /**
-     * Start de game zodra backendService aanwezig is.
-     */
-    private void initGame() {
         if (wordLabel == null || inputField == null) {
             return;
         }
@@ -132,10 +121,11 @@ public class TypingController extends BaseController {
 
     // Laad het volgende woord en reset styling/focus
     private void loadNewWord() {
-        if (wordList == null || wordList.isEmpty()) return;
+        if (wordList == null || wordList.isEmpty())
+            return;
 
         counter++;
-        if (counter >= wordList.size()) 
+        if (counter >= wordList.size())
             counter = 0;
 
         currentWord = wordList.get(counter).trim();
@@ -227,6 +217,7 @@ public class TypingController extends BaseController {
     }
 
     // Verstuur score naar backend en navigeer naar resultaatscherm
+    @FXML
     private void onTestResult() {
         ScoreCalculationRequest request = new ScoreCalculationRequest();
         request.setGameMode("TYPING");
