@@ -4,10 +4,15 @@ import java.io.IOException;
 import java.util.EnumMap;
 import java.util.function.Function;
 
-import com.kwertie.ui.controller.*;
+import com.kwertie.ui.controller.AppShellController;
+import com.kwertie.ui.controller.BaseController;
+import com.kwertie.ui.controller.FallingWordsController;
+import com.kwertie.ui.controller.TypingController;
+import com.kwertie.ui.controller.TypingResultController;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameMode;
 import com.kwertie.ui.domain.GameModeConfig;
+import com.kwertie.ui.guitarhero.controller.GuitarHeroController;
 import com.kwertie.ui.infrastructure.BackendService;
 
 import javafx.fxml.FXMLLoader;
@@ -62,10 +67,20 @@ public class NavigationManager {
             controller.setBackendService(backendService);
             return controller;
         });
+
+        // Registreer factory voor Guitar Hero game mode Result
+        controllerFactories.put(GameMode.GUITAR_HERO, config -> {
+            GuitarHeroController controller = new GuitarHeroController();
+            controller.setBackendService(backendService);
+            return controller;
+        });
     }
 
     // Navigeer naar een AppScreen (bijv. MAIN of SETTINGS)
     public void goTo(AppScreen screen) {
+        if (currentController instanceof TypingController tc) {
+            tc.cleanup();
+        }
         loadView(screen.getViewPath(), screen != AppScreen.MAIN);
     }
 
@@ -88,6 +103,7 @@ public class NavigationManager {
             // Injecteer navigation
             BaseController controller = loader.getController();
             controller.setNavigation(this);
+            controller.setBackendService(backendService);
 
             // Toon view in AppShell
             appShellController.setContent(view, true);
@@ -96,7 +112,7 @@ public class NavigationManager {
             return controller;
 
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println(e.getMessage());
             return null;
         }
     }
@@ -108,14 +124,15 @@ public class NavigationManager {
             Parent view = loader.load();
 
             Object controller = loader.getController();
-            if (controller instanceof BaseController baseController)
-                baseController.setNavigation(this);
-
+if (controller instanceof BaseController baseController) {
+    baseController.setNavigation(this);
+    baseController.setBackendService(backendService);
+}
             currentController = controller;
             appShellController.setContent(view, showHome);
 
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println(e.getMessage());
         }
     }
 

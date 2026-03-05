@@ -2,25 +2,128 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.*?>
 
-<VBox xmlns:fx="http://javafx.com/fxml"
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
   fx:controller="com.kwertie.ui.controller.MainController"
-  spacing="20"
-  alignment="CENTER">
-  <padding>
-    <Insets top="40" right="40" bottom="40" left="40"/>
-  </padding>
-  <!-- Game mode selection -->
-  <ChoiceBox fx:id="gameModeChoiceBox" prefWidth="200"/>
-  <!-- Difficulty selection -->
-  <ChoiceBox fx:id="difficultyChoiceBox" prefWidth="200"/>
-  <!-- Play button -->
-  <Button fx:id="playButton" text="Play" styleClass="play-button"/>
-  <!-- Add word button en veld -->
-  <TextField fx:id="wordField" prefWidth = "100"  maxWidth="200"
-          promptText="Voeg woord toe aan Woordenlijst"/>
-  <Button text="Toevoegen"
-                  
-                  onAction="#addWord"/>
-</VBox>
+  prefWidth="1440" prefHeight="850">
+
+  <AnchorPane>
+    <Button fx:id="leaderboardButton"
+      styleClass="app-button"
+      layoutX="670"
+      layoutY="50"
+      prefWidth="100" prefHeight="100"
+      minWidth="100" minHeight="100"
+      maxWidth="100" maxHeight="100">
+      <graphic>
+        <SVGPath styleClass="icon-shape"
+          content="M160-200h160v-320H160v320Zm240 0h160v-560H400v560Zm240 0h160v-240H640v240ZM80-120v-480h240v-240h320v320h240v400H80Z"
+          scaleX="0.06"
+          scaleY="0.06" />
+      </graphic>
+    </Button>
+
+    <!-- Game mode selection -->
+    <ComboBox fx:id="gameModeComboBox" layoutX="365" layoutY="275" prefWidth="305"
+      styleClass="tron-combo">
+    </ComboBox>
+
+    <!-- Difficulty selection -->
+    <ComboBox fx:id="difficultyComboBox" layoutX="770" layoutY="275" prefWidth="305"
+      styleClass="tron-combo">
+    </ComboBox>
+
+    <!-- Play button -->
+    <Button fx:id="playButton"
+      layoutX="570" layoutY="550"
+      prefWidth="300" prefHeight="100"
+      maxWidth="300" maxHeight="100"
+      minWidth="300" minHeight="100"
+      styleClass="play-button">
+
+      <padding>
+        <Insets top="0" right="0" bottom="0" left="10" />
+      </padding>
+      <graphic>
+        <SVGPath content="M320-200v-560l440 280-440 280Zm80-280Zm0 134 210-134-210-134v268Z"
+          scaleX="0.12" scaleY="0.12"
+          fill="#00F5FF" />
+      </graphic>
+    </Button>
+
+    <Button fx:id="addWordButton"
+      styleClass="app-button"
+      layoutX="1280"
+      layoutY="670"
+      prefWidth="100" prefHeight="100"
+      minWidth="100" minHeight="100"
+      maxWidth="100" maxHeight="100"
+      onAction="#toggleWordPanel">
+
+      <graphic>
+        <SVGPath styleClass="icon-shape"
+          content="M440-120v-320H120v-80h320v-320h80v320h320v80H520v320h-80Z"
+          scaleX="0.06"
+          scaleY="0.06" />
+      </graphic>
+    </Button>
+  </AnchorPane>
+
+  <HBox fx:id="wordPanel"
+    spacing="10"
+    maxWidth="300"
+    prefHeight="50"
+    maxHeight="50"
+    minHeight="50"
+    visible="false"
+    managed="false"
+    alignment="CENTER_LEFT"
+    style="-fx-background-color: #111827;
+             -fx-background-radius: 20;
+             -fx-border-color: #00F5FF;
+             -fx-border-radius: 20;
+             -fx-border-width: 2;"
+    StackPane.alignment="BOTTOM_RIGHT"
+    layoutY="-50"
+  >
+
+    <StackPane.margin>
+      <Insets top="0" right="40" bottom="160" left="0" />
+    </StackPane.margin>
+
+    <padding>
+      <Insets top="0" right="10" bottom="0" left="15" />
+    </padding>
+
+    <!-- TextField -->
+    <TextField fx:id="wordField"
+      promptText="Voeg woord toe..."
+      HBox.hgrow="ALWAYS"
+      prefHeight="40"
+      maxHeight="40"
+      styleClass="app-textfield" />
+
+    <!-- Button -->
+    <Button onAction="#addWord"
+      styleClass="app-button"
+      prefWidth="40"
+      prefHeight="40"
+      minWidth="40"
+      minHeight="40"
+      maxWidth="40"
+      maxHeight="40">
+
+      <graphic>
+        <SVGPath styleClass="icon-shape"
+          content="M440-120v-320H120v-80h320v-320h80v320h320v80H520v320h-80Z"
+          scaleX="0.05"
+          scaleY="0.05" />
+      </graphic>
+    </Button>
+
+  </HBox>
+
+</StackPane>
