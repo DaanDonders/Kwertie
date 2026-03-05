@@ -1,7 +1,10 @@
 package com.kwertie;
 
+import com.kwertie.controller.LeaderboardController;
 import com.kwertie.controller.ScoreController;
 import com.kwertie.controller.WordListController;
+import com.kwertie.repository.LeaderboardFileRepository;
+import com.kwertie.service.LeaderboardService;
 
 import io.javalin.Javalin;
 
@@ -23,6 +26,10 @@ public class Application {
         new ScoreController().registerRoutes(app);
         new WordListController().registerRoutes(app);
 
+        LeaderboardFileRepository leaderboardRepo = new LeaderboardFileRepository("data/leaderboard.json");
+        LeaderboardService leaderboardService = new LeaderboardService(leaderboardRepo);
+        new LeaderboardController(leaderboardService).registerRoutes(app);
+
         // Console output dat backend draait
         System.out.println("Backend running on http://localhost:7001");
     }
@@ -35,6 +42,10 @@ public class Application {
         // Registreer controllers
         new ScoreController().registerRoutes(app);
         new WordListController().registerRoutes(app);
+
+        LeaderboardFileRepository leaderboardRepo = new LeaderboardFileRepository("data/leaderboard.json");
+        LeaderboardService leaderboardService = new LeaderboardService(leaderboardRepo);
+        new LeaderboardController(leaderboardService).registerRoutes(app);
 
         // Zet default response type JSON
         app.before(ctx -> ctx.contentType("application/json"));

@@ -39,12 +39,27 @@
 
         <!-- Submit Button -->
         <Button text="Submit Score"
+            onAction="#submitUsername"
             prefWidth="320"
             prefHeight="60"
             styleClass="result-submit-button"
             StackPane.alignment="BOTTOM_CENTER"
             translateY="-215" />
     </StackPane>
+
+    <!-- nieuw: username input -->
+    <TextField fx:id="usernameField"
+        promptText="Enter 3 letters"
+        maxWidth="200"
+        StackPane.alignment="BOTTOM_CENTER"
+        translateY="-100" />
+
+    <!-- nieuw: error label -->
+    <Label fx:id="usernameErrorLabel"
+        textFill="red"
+        visible="false"
+        StackPane.alignment="BOTTOM_CENTER"
+        translateY="-150" />
 
     <!-- Leaderboard Button (Top) -->
     <HBox alignment="TOP_CENTER"

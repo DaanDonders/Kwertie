@@ -7,6 +7,7 @@ import com.kwertie.ui.application.GameEndListener;
 import com.kwertie.ui.application.NavigationManager;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameModeConfig;
+
 import com.kwertie.ui.game.GameTimer;
 import com.kwertie.ui.game.GameTimerConfig;
 
@@ -59,6 +60,8 @@ public class TypingController extends BaseController {
     @FXML
     private Button restartButton;
     @FXML
+    private Button testResultButton;
+    @FXML
     private Label gameOverLabel;
 
     // Constructor: ontvang GameModeConfig van NavigationManager
@@ -73,14 +76,17 @@ public class TypingController extends BaseController {
 
     @FXML
     public void initialize() {
-        // Laad woordenlijst voor gekozen game mode & difficulty
+        if (wordLabel == null || inputField == null) {
+            return;
+        }
+
         Difficulty difficulty = config.getDifficulty();
         wordList = backendService.getWords(config.getGameMode(), difficulty);
         gameTimer = new GameTimer(timerConfig);
 
         setupBindings();
 
-        if (wordList.isEmpty()) {
+        if (wordList == null || wordList.isEmpty()) {
             wordLabel.setText("Geen woorden beschikbaar");
             inputField.setDisable(true);
             if (startButton != null)
@@ -89,7 +95,6 @@ public class TypingController extends BaseController {
                 restartButton.setDisable(true);
             return;
         }
-
         inputField.setOnAction(e -> checkWord());
         resetToStart();
     }
@@ -122,6 +127,9 @@ public class TypingController extends BaseController {
 
     // Laad het volgende woord en reset styling/focus
     private void loadNewWord() {
+        if (wordList == null || wordList.isEmpty())
+            return;
+
         counter++;
         if (counter >= wordList.size())
             counter = 0;
@@ -240,6 +248,7 @@ public class TypingController extends BaseController {
     }
 
     // Verstuur score naar backend en navigeer naar resultaatscherm
+    @FXML
     private void onTestResult() {
         ScoreCalculationRequest request = new ScoreCalculationRequest();
         request.setGameMode("TYPING");
