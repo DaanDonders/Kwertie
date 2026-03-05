@@ -63,6 +63,8 @@ public class TypingController extends BaseController {
     private Button testResultButton;
     @FXML
     private Label gameOverLabel;
+    @FXML
+    private Label pressEnterLabel;
 
     // Constructor: ontvang GameModeConfig van NavigationManager
     public TypingController(GameModeConfig config) {
@@ -222,6 +224,7 @@ public class TypingController extends BaseController {
         inputField.setDisable(true);
         gameTimer.stop();
         gameOverLabel.setVisible(true);
+        pressEnterLabel.setVisible(true);
 
         if (startButton != null) {
             startButton.setDisable(false);

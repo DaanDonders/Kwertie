@@ -7,6 +7,8 @@ import com.kwertie.ui.infrastructure.BackendService;
 
 import javafx.util.Duration;
 
+import java.util.Arrays;
+
 import com.kwertie.api.dto.AddWordRequest;
 
 import javafx.animation.ScaleTransition;
@@ -57,7 +59,10 @@ public class MainController extends BaseController {
 
     // Vul ChoiceBoxes met opties en selecteer eerste item
     private void setupChoiceBoxes() {
-        gameModeComboBox.getItems().setAll(GameMode.values());
+        gameModeComboBox.getItems().setAll(
+                Arrays.stream(GameMode.values())
+                        .filter(mode -> mode != GameMode.TYPING_RESULT)
+                        .toList());
         gameModeComboBox.getSelectionModel().selectFirst();
 
         difficultyComboBox.setItems(FXCollections.observableArrayList("EASY", "MEDIUM", "HARD"));

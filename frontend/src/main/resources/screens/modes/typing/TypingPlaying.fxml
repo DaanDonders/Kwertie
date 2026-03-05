@@ -148,4 +148,11 @@
     visible="false"
     StackPane.alignment="CENTER" />
 
+  <Label fx:id="pressEnterLabel"
+    text="Press Enter to continue..."
+    styleClass="enter-label"
+    visible="false"
+    StackPane.alignment="CENTER"
+    translateY="172" />
+
 </StackPane>

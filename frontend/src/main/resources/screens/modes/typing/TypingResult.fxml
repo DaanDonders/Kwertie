@@ -38,7 +38,8 @@
         </VBox>
 
         <!-- Submit Button -->
-        <Button text="Submit Score"
+        <Button fx:id="submitButton"
+            text="Submit Score"
             onAction="#submitUsername"
             prefWidth="320"
             prefHeight="60"
@@ -47,19 +48,29 @@
             translateY="-215" />
     </StackPane>
 
-    <!-- nieuw: username input -->
-    <TextField fx:id="usernameField"
-        promptText="Enter 3 letters"
-        maxWidth="200"
+    <HBox fx:id="wordPanel"
+        maxWidth="300"
+        prefHeight="50"
+        maxHeight="50"
+        minHeight="50"
+        alignment="CENTER"
+        styleClass="word-panel"
         StackPane.alignment="BOTTOM_CENTER"
-        translateY="-100" />
+        translateY="-115">
+        <!-- nieuw: username input -->
+        <TextField fx:id="usernameField"
+            styleClass="app-textfield"
+            alignment="CENTER"
+            promptText="Enter 3 letters"
+            maxWidth="200" />
+    </HBox>
 
     <!-- nieuw: error label -->
     <Label fx:id="usernameErrorLabel"
         textFill="red"
         visible="false"
         StackPane.alignment="BOTTOM_CENTER"
-        translateY="-150" />
+        translateY="-95" />
 
     <!-- Leaderboard Button (Top) -->
     <HBox alignment="TOP_CENTER"
@@ -87,4 +98,15 @@
             </graphic>
         </Button>
     </HBox>
+
+    <ListView fx:id="leaderboardList"
+        styleClass="leaderboard-list"
+        StackPane.alignment="BOTTOM_LEFT"
+        prefWidth="400"
+        prefHeight="600"
+        minWidth="400"
+        minHeight="600"
+        maxWidth="400"
+        maxHeight="600"
+        visible="false" />
 </StackPane>

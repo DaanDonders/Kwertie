@@ -79,3 +79,8 @@
     -fx-fill: #00F5FF;
     /* neon color */
 }
+
+.enter-label {
+    -fx-font-size: 24px;
+    -fx-text-fill: #9bfcff;
+}
