@@ -7,6 +7,8 @@ import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
+import javafx.scene.text.Font;
+import javafx.scene.text.Text;
 
 /**
  * AppShellController
@@ -24,6 +26,26 @@ public class AppShellController {
     private Button homeButton;
     @FXML
     private Button settingsButton;
+    @FXML
+    private Text brandText;
+
+    @FXML
+    public void initialize() {
+        contentContainer.setPickOnBounds(false);
+
+        // Load Orbitron SAFELY
+        var fontStream = getClass().getResourceAsStream("/fonts/Orbitron-Regular.ttf");
+
+        if (fontStream != null) {
+            Font orbitron = Font.loadFont(fontStream, 200);
+            brandText.setFont(orbitron);
+        }
+
+        brandText.setStyle(
+                "-fx-fill: rgba(0,245,255,0.06);" +
+                        "-fx-effect: dropshadow(gaussian, rgba(0,245,255,0.15), 40, 0.5, 0, 0);" +
+                        "-fx-letter-spacing: 4%;");
+    }
 
     private NavigationManager navigation;
 

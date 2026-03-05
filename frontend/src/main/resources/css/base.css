@@ -1,0 +1,21 @@
+/* ================================
+   BASE THEME
+   ================================ */
+
+.app-shell {
+    -fx-background-color: #0A0F1C;
+    -fx-font-family: "Orbitron";
+}
+
+/* Base background */
+.app-background {
+    -fx-background-color: #0A0F1C;
+}
+
+/* Radial glow background */
+.app-background-radial {
+    -fx-background-color: radial-gradient(center 50% 50%,
+            radius 50%,
+            rgba(0, 245, 255, 0.1),
+            #0A0F1C);
+}
