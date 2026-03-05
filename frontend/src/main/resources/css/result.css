@@ -1,0 +1,43 @@
+/* ================================
+   RESULT SCREEN
+   ================================ */
+
+.result-container {
+    -fx-alignment: CENTER;
+    -fx-spacing: 32;
+}
+
+.result-score-label {
+    -fx-font-size: 48px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #00F5FF;
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.4), 12, 0.4, 0, 0);
+}
+
+.result-breakdown-label {
+    -fx-font-size: 20px;
+    -fx-text-fill: #9bfcff;
+}
+
+.result-submit-button {
+    -fx-text-fill: #00F5FF;
+    -fx-font-size: 30px;
+    -fx-background-color: transparent;
+    -fx-border-color: #00F5FF;
+    -fx-border-width: 1px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.25), 8, 0, 0, 0);
+}
+
+.result-submit-button:hover {
+    -fx-effect: dropshadow(gaussian, #00F5FF, 6, 0.8, 0, 0);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.result-icon-background {
+    -fx-fill: rgba(10, 18, 28, 0.9);
+    -fx-stroke: #00f0ff;
+    -fx-stroke-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0, 240, 255, 0.35), 30, 0.2, 0, 0);
+}

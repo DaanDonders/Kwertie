@@ -14,10 +14,13 @@ import javafx.animation.PauseTransition;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.util.Duration;
 
 /**
@@ -31,6 +34,7 @@ import javafx.util.Duration;
 public class TypingController extends BaseController {
 
     private GameEndListener gameEndListener;
+    private EventHandler<KeyEvent> enterListener;
     private final GameModeConfig config;
     private GameTimer gameTimer;
     private final GameTimerConfig timerConfig = GameTimerConfig.defaultConfig();
@@ -54,6 +58,8 @@ public class TypingController extends BaseController {
     private Button startButton;
     @FXML
     private Button restartButton;
+    @FXML
+    private Label gameOverLabel;
 
     // Constructor: ontvang GameModeConfig van NavigationManager
     public TypingController(GameModeConfig config) {
@@ -128,6 +134,8 @@ public class TypingController extends BaseController {
 
     @FXML
     private void startGame() {
+        gameOverLabel.setVisible(false);
+
         if (wordList == null || wordList.isEmpty())
             return;
         startNewGame();
@@ -136,6 +144,13 @@ public class TypingController extends BaseController {
     // Herstart de game en reset timer/voortgang
     @FXML
     private void restartGame() {
+        gameOverLabel.setVisible(false);
+        // Remove the Enter listener if it exists
+        if (enterListener != null) {
+            inputField.getScene().removeEventFilter(KeyEvent.KEY_PRESSED, enterListener);
+            enterListener = null;
+        }
+
         if (wordList == null || wordList.isEmpty())
             return;
         startNewGame();
@@ -159,6 +174,11 @@ public class TypingController extends BaseController {
             startButton.setDisable(true);
         if (restartButton != null)
             restartButton.setDisable(false);
+        // Remove the Enter listener if it exists
+        if (enterListener != null) {
+            inputField.getScene().removeEventFilter(KeyEvent.KEY_PRESSED, enterListener);
+            enterListener = null;
+        }
     }
 
     private void resetToStart() {
@@ -186,21 +206,32 @@ public class TypingController extends BaseController {
         gameTimer.setOnExpired(this::timerExpired);
 
         if (wordsLabel != null) {
-            wordsLabel.textProperty().bind(Bindings.concat("Woorden: ", wordsTypedProperty));
+            wordsLabel.textProperty().bind(Bindings.concat("Words: ", wordsTypedProperty));
         }
     }
 
     private void timerExpired() {
-        gameTimer.stop();
-        wordLabel.setText("GAME OVER!");
-
         inputField.setDisable(true);
-        if (startButton != null)
-            startButton.setDisable(false);
+        gameTimer.stop();
+        gameOverLabel.setVisible(true);
 
-        PauseTransition pause = new PauseTransition(Duration.millis(1500));
-        pause.setOnFinished(e -> onTestResult());
-        pause.play();
+        if (startButton != null) {
+            startButton.setDisable(false);
+        }
+
+        // Create listener and store it in the field
+        enterListener = event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                // Remove listener
+                inputField.getScene().removeEventFilter(KeyEvent.KEY_PRESSED, enterListener);
+                enterListener = null;
+
+                // Proceed to results
+                onTestResult();
+            }
+        };
+
+        inputField.getScene().addEventFilter(KeyEvent.KEY_PRESSED, enterListener);
     }
 
     // Setter voor GameEndListener
@@ -221,5 +252,12 @@ public class TypingController extends BaseController {
                 runOnFxThread(() -> gameEndListener.onGameEnd(response));
             }
         });
+    }
+
+    public void cleanup() {
+        if (enterListener != null && inputField.getScene() != null) {
+            inputField.getScene().removeEventFilter(KeyEvent.KEY_PRESSED, enterListener);
+            enterListener = null;
+        }
     }
 }

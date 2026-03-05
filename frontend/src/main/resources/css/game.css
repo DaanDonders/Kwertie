@@ -1,0 +1,81 @@
+/* ================================
+   GAME CONTAINER
+   ================================ */
+
+.game-container {
+    -fx-alignment: CENTER;
+    -fx-spacing: 28;
+}
+
+/* Word display */
+.game-word-label {
+    -fx-text-fill: #00F5FF;
+    -fx-font-size: 100px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #d1faff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.5), 10, 0.4, 0, 0);
+}
+
+/* Game input */
+.game-input {
+    -fx-font-size: 48px;
+    -fx-pref-width: 320px;
+    -fx-border-color: #00F5FF;
+    -fx-border-width: 0 0 1 0;
+}
+
+.game-input:focused {
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.4), 6, 0.4, 0, 0);
+}
+
+/* Feedback */
+.word-correct {
+    -fx-text-fill: #00F5FF;
+    -fx-effect: dropshadow(gaussian, #00F5FF, 14, 0.6, 0, 0);
+}
+
+.word-wrong {
+    -fx-text-fill: #ff4d6d;
+    -fx-effect: dropshadow(gaussian, rgba(255, 77, 109, 0.6), 10, 0.5, 0, 0);
+}
+
+.game-timer-box {
+    -fx-background-color: transparent;
+    -fx-border-color: #00F5FF;
+    -fx-border-width: 2;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-alignment: CENTER;
+}
+
+.game-timer-label {
+    -fx-text-fill: #00F5FF;
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+.game-over-label {
+    -fx-font-size: 96px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #ff4d6d;
+    -fx-effect: dropshadow(gaussian, rgba(255, 77, 109, 0.7), 20, 0.5, 0, 0);
+}
+
+.icon-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.icon-button:hover {
+    -fx-effect: dropshadow(gaussian, #00F5FF, 6, 0.8, 0, 0);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+
+.play-icon,
+.restart-icon {
+    -fx-fill: #00F5FF;
+    /* neon color */
+}

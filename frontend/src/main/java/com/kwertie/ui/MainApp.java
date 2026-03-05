@@ -41,7 +41,6 @@ public class MainApp extends Application {
         // Toon stage en configureer scene
         Scene scene = new Scene(root);
         stage.setTitle("Kwertie Typing Game");
-        scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
         stage.setScene(scene);
         stage.setWidth(1440);
         stage.setHeight(850);

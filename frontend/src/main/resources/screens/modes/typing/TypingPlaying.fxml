@@ -2,24 +2,150 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.*?>
 
-<VBox xmlns="http://javafx.com/javafx"
+<StackPane xmlns="http://javafx.com/javafx/17"
   xmlns:fx="http://javafx.com/fxml"
-  spacing="20"
-  alignment="CENTER"
-  stylesheets="/screens/modes/typing/TypingPlaying.css">
+  styleClass="app-background-radial game-container"
+  prefWidth="1440"
+  prefHeight="850"
+  minWidth="1440"
+  minHeight="850"
+  maxWidth="1440"
+  maxHeight="850">
 
-  <Label fx:id="timerLabel" text="60s" styleClass="timer-display" />
+  <!-- ================= MAIN CONTENT LAYER ================= -->
+  <VBox fx:id="topContainer"
+    alignment="TOP_CENTER"
+    spacing="20"
+    StackPane.alignment="TOP_CENTER">
 
-  <Label fx:id="wordsLabel" text="Woorden: 0" styleClass="stat-label" />
+    <padding>
+      <Insets top="250" />
+    </padding>
 
-  <Label fx:id="wordLabel" text="..." styleClass="word-label" />
+    <!-- Word label -->
+    <Label fx:id="wordLabel"
+      text="EXAMPLE"
+      styleClass="game-word-label"
+      prefWidth="800"
+      prefHeight="150"
+      alignment="CENTER" />
 
-  <TextField fx:id="inputField" promptText="Type het woord..." styleClass="input-field" />
+    <!-- Words counter -->
+    <Label fx:id="wordsLabel"
+      text="Words: 0"
+      styleClass="stat-label"
+      prefWidth="800"
+      prefHeight="50"
+      alignment="CENTER" />
 
-  <HBox spacing="12" alignment="CENTER">
-    <Button fx:id="startButton" text="Start" onAction="#startGame" styleClass="main-button" />
-    <Button fx:id="restartButton" text="Opnieuw" onAction="#restartGame" styleClass="secondary-button" />
+    <!-- Input panel -->
+    <HBox fx:id="inputPanel"
+      spacing="10"
+      alignment="CENTER_LEFT"
+      styleClass="word-panel"
+      prefWidth="300"
+      prefHeight="50"
+      minWidth="300"
+      minHeight="50"
+      maxWidth="300"
+      maxHeight="50">
+
+      <padding>
+        <Insets left="15" right="10" />
+      </padding>
+
+      <TextField fx:id="inputField"
+        promptText="Type the word..."
+        styleClass="app-textfield"
+        prefWidth="230"
+        prefHeight="50"
+        minWidth="230"
+        minHeight="50"
+        maxWidth="230"
+        maxHeight="50" />
+    </HBox>
+  </VBox>
+
+  <!-- ================= BOTTOM BUTTONS ================= -->
+  <HBox fx:id="buttonContainer"
+    spacing="50"
+    alignment="CENTER"
+    StackPane.alignment="BOTTOM_CENTER"
+    minWidth="210"
+    minHeight="80"
+    maxWidth="210"
+    maxHeight="80">
+
+    <StackPane.margin>
+      <Insets bottom="150" />
+    </StackPane.margin>
+
+    <!-- Start button -->
+    <Button fx:id="startButton"
+      onAction="#startGame"
+      styleClass="icon-button"
+      prefWidth="80"
+      prefHeight="80"
+      minWidth="80"
+      minHeight="80"
+      maxWidth="80"
+      maxHeight="80">
+
+      <graphic>
+        <SVGPath
+          content="M0 45V0L35 22.5L0 45ZM6.36364 33.2679L23.0682 22.5L6.36364 11.7321V33.2679Z"
+          styleClass="play-icon" />
+      </graphic>
+    </Button>
+
+    <!-- Restart button -->
+    <Button fx:id="restartButton"
+      onAction="#restartGame"
+      styleClass="icon-button"
+      prefWidth="80"
+      prefHeight="80"
+      minWidth="80"
+      minHeight="80"
+      maxWidth="80"
+      maxHeight="80">
+
+      <graphic>
+        <SVGPath
+          content="M8.88889 45L0 36L8.88889 27L12 30.2625L8.55556 33.75H31.1111V24.75H35.5556V38.25H8.55556L12 41.7375L8.88889 45ZM4.44444 20.25V6.75H31.4444L28 3.2625L31.1111 0L40 9L31.1111 18L28 14.7375L31.4444 11.25H8.88889V20.25H4.44444Z"
+          styleClass="restart-icon" />
+      </graphic>
+    </Button>
   </HBox>
 
-</VBox>
+  <!-- ================= TIMER (BOTTOM RIGHT) ================= -->
+  <StackPane fx:id="timerBox"
+    styleClass="game-timer-box"
+    prefWidth="100"
+    prefHeight="100"
+    minWidth="100"
+    minHeight="100"
+    maxWidth="100"
+    maxHeight="100"
+    StackPane.alignment="BOTTOM_RIGHT">
+
+    <StackPane.margin>
+      <Insets bottom="60" right="50" />
+    </StackPane.margin>
+
+    <Label fx:id="timerLabel"
+      text="60s"
+      styleClass="game-timer-label"
+      alignment="CENTER" />
+  </StackPane>
+
+  <!-- ================= GAME OVER OVERLAY ================= -->
+  <Label fx:id="gameOverLabel"
+    text="GAME OVER"
+    styleClass="game-over-label"
+    visible="false"
+    StackPane.alignment="CENTER" />
+
+</StackPane>

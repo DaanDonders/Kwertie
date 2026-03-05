@@ -11,6 +11,11 @@
 <StackPane xmlns:fx="http://javafx.com/fxml"
     fx:controller="com.kwertie.ui.controller.AppShellController"
     prefWidth="1440" prefHeight="850"
+    stylesheets="@/css/base.css,
+             @/css/components.css,
+             @/css/layout.css,
+             @/css/game.css,
+             @/css/result.css"
     styleClass="app-shell">
 
     <!-- Base backgrounds -->

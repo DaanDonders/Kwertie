@@ -74,6 +74,9 @@ public class NavigationManager {
 
     // Navigeer naar een AppScreen (bijv. MAIN of SETTINGS)
     public void goTo(AppScreen screen) {
+        if (currentController instanceof TypingController tc) {
+            tc.cleanup();
+        }
         loadView(screen.getViewPath(), screen != AppScreen.MAIN);
     }
 
