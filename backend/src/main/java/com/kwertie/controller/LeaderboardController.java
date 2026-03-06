@@ -3,51 +3,102 @@ package com.kwertie.controller;
 import java.util.List;
 
 import com.kwertie.api.dto.ApiResponse;
-import com.kwertie.api.dto.LeaderboardEntryResponse;
+import com.kwertie.api.dto.LeaderboardEntry;
 import com.kwertie.api.dto.LeaderboardResponse;
 import com.kwertie.api.dto.SubmitScoreRequest;
+import com.kwertie.database.DatabaseManager;
+import com.kwertie.repository.LeaderboardRepository;
 import com.kwertie.service.LeaderboardService;
 
 import io.javalin.Javalin;
 import io.javalin.http.Context;
 
+import java.sql.SQLException;
+
+/**
+ * LeaderboardController
+ *
+ * Controller-laag:
+ * - Verantwoordelijk voor HTTP endpoints / routes voor leaderboard
+ * - Roept de Service-laag aan voor leaderboard logica
+ * - Stuurt de leaderboard data terug naar de REST API (JSON)
+ *
+ * LET OP: Hier doen we géén database queries direct!
+ */
+
 public class LeaderboardController {
 
     private final LeaderboardService leaderboardService;
 
-    public LeaderboardController(LeaderboardService leaderboardService) {
-        this.leaderboardService = leaderboardService;
+    public LeaderboardController() {
+        this.leaderboardService = new LeaderboardService(
+                new LeaderboardRepository(DatabaseManager.getDataSource()));
     }
 
+    /**
+     * Registreert de HTTP routes bij Javalin
+     *
+     * @param app De Javalin server waarop routes worden toegevoegd
+     */
     public void registerRoutes(Javalin app) {
-        app.post("/api/leaderboard", this::submitScore);
-        app.get("/api/leaderboard", this::getLeaderboard);
+
+        // POST endpoint: score indienen en meteen top leaderboard + player rank
+        // teruggeven
+        app.post("/api/leaderboard/submit", this::submitScore);
+
+        // GET endpoint: top leaderboard ophalen voor een specifieke game mode
+        app.get("/api/leaderboard/{gameMode}", this::getTopLeaderboard);
     }
 
-    private void submitScore(Context ctx) {
+    /**
+     * Verwerkt een score submission
+     * - Ontvangt JSON body met username, gameMode, score, accuracy
+     * - Valideert username en converteert naar uppercase
+     * - Roept service aan om score toe te voegen en top leaderboard + player rank
+     * op te halen
+     */
+    public void submitScore(Context ctx) {
         SubmitScoreRequest request = ctx.bodyAsClass(SubmitScoreRequest.class);
+        System.out.println(request.getAccuracy() + request.getGameMode() + request.getScore() + request.getUsername());
 
-            System.out.println("POST /api/leaderboard username=" + request.getUsername()
-            + " points=" + request.getPoints());
+        // username naar uppercase + validatie
+        String username = request.getUsername().toUpperCase();
 
-        leaderboardService.addEntry(request.getUsername(), request.getPoints());
+        if (!username.matches("[A-Z0-9]{3}")) {
+            ctx.status(400).json(new ApiResponse<>(null, "Username must be exactly 3 characters (A-Z / 0-9)"));
+            return;
+        }
 
-        // frontend verwacht ApiResponse JSON body
-        ctx.json(new ApiResponse<>(null, "success"));
-        ctx.status(200);
+        try {
+            // submit via service
+            LeaderboardResponse response = leaderboardService.submitScore(
+                    username,
+                    request.getGameMode(),
+                    request.getScore(),
+                    request.getAccuracy());
+
+            // stuur terug naar frontend
+            ctx.status(200).json(new ApiResponse<>(response, "success"));
+
+        } catch (SQLException e) {
+            ctx.status(500).json(new ApiResponse<>(null, "Database error: " + e.getMessage()));
+        }
     }
 
-    private void getLeaderboard(Context ctx) {
-        List<LeaderboardEntryResponse> entries = leaderboardService.getLeaderboard().stream()
-                .map(e -> new LeaderboardEntryResponse(
-                        e.getUsername().getValue(),
-                        e.getPoints()))
-                .toList();
+    /**
+     * Haalt top leaderboard op voor een specifieke game mode
+     * - :gameMode path parameter bepaalt de mode
+     */
+    public void getTopLeaderboard(Context ctx) {
+        String gameMode = ctx.pathParam("gameMode");
 
-        // frontend verwacht data.entries
-        LeaderboardResponse data = new LeaderboardResponse(entries);
+        try {
+            List<LeaderboardEntry> topLeaderboard = leaderboardService.getTopLeaderboard(gameMode);
 
-        ctx.json(new ApiResponse<>(data, "success"));
-        ctx.status(200);
+            ctx.status(200).json(new ApiResponse<>(topLeaderboard, "success"));
+
+        } catch (SQLException e) {
+            ctx.status(500).json(new ApiResponse<>(null, "Database error: " + e.getMessage()));
+        }
     }
 }

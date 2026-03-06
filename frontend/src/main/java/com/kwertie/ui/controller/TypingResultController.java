@@ -1,7 +1,10 @@
 package com.kwertie.ui.controller;
 
-import com.kwertie.api.dto.LeaderboardEntryResponse;
+import java.util.List;
+
+import com.kwertie.api.dto.LeaderboardEntry;
 import com.kwertie.api.dto.ScoreCalculationResponse;
+import com.kwertie.api.dto.SubmitScoreRequest;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -83,7 +86,7 @@ public class TypingResultController extends BaseController {
                 : usernameField.getText().trim().toUpperCase();
 
         // Validatie: exact 3 letters
-        if (!username.matches("[a-zA-Z]{3}")) {
+        if (!username.matches("[A-Z0-9]{3}")) {
             if (usernameErrorLabel != null) {
                 usernameErrorLabel.setText("Username must be exactly 3 letters.");
                 usernameErrorLabel.setVisible(true);
@@ -96,7 +99,7 @@ public class TypingResultController extends BaseController {
         }
 
         // Score uit de response halen
-        int points = (scoreResponse != null) ? scoreResponse.getScore() : 0;
+        int score = (scoreResponse != null) ? scoreResponse.getScore() : 0;
 
         // Zorg dat backendService en navigation bestaan
         if (backendService == null || navigation == null) {
@@ -107,9 +110,35 @@ public class TypingResultController extends BaseController {
             return;
         }
 
-        // POST naar backend en pas daarna navigeren
-        backendService.submitScore(username, points)
-                .thenRun(() -> Platform.runLater(() -> {
+        SubmitScoreRequest request = new SubmitScoreRequest();
+        request.setUsername(username);
+        request.setScore(score);
+        request.setGameMode("TYPING");
+        request.setAccuracy(100.0); // Placeholder, je zou hier echte accuracy moeten berekenen
+
+        backendService.submitScore(request)
+                .thenAccept(response -> Platform.runLater(() -> {
+                    // response contains:
+                    // - List<LeaderboardEntry> top leaderboard
+                    // - player rank
+                    leaderboardList.getItems().clear();
+                    leaderboardList.getItems().add("HIGH SCORES");
+                    leaderboardList.getItems().add("RANK NAME SCORE");
+
+                    int playerRank = response.getPlayerRank(); // if your DTO has this
+                    List<LeaderboardEntry> entries = response.getLeaderboard();
+
+                    for (int i = 0; i < entries.size(); i++) {
+                        LeaderboardEntry e = entries.get(i);
+                        String entryUsername = e.getUsername() != null ? e.getUsername() : "???";
+
+                        leaderboardList.getItems().add(
+                                (i + 1) + ". " + e.getUsername() + " - " + e.getScore()
+                                        + (entryUsername.equals(username) ? " ← You" : ""));
+                    }
+                    leaderboardList.getItems().add(playerRank + ". " + username + " - " + score + " ← Your Score");
+
+                    leaderboardList.setVisible(true);
                 }))
                 .exceptionally(ex -> {
                     Platform.runLater(() -> {
@@ -124,27 +153,5 @@ public class TypingResultController extends BaseController {
 
         submitButton.setDisable(true);
         usernameField.setDisable(true);
-
-        loadLeaderboard();
-    }
-
-    private void loadLeaderboard() {
-        backendService.getLeaderboard().thenAccept(entries -> {
-            Platform.runLater(() -> {
-                leaderboardList.getItems().clear();
-
-                for (int i = 0; i < entries.size(); i++) {
-                    LeaderboardEntryResponse e = entries.get(i);
-
-                    leaderboardList.getItems().add(
-                            (i + 1) + ". " + e.getUsername() + " - " + e.getPoints());
-                }
-            });
-        }).exceptionally(ex -> {
-            ex.printStackTrace(); // ✅ zie errors in console
-            return null;
-        });
-
-        leaderboardList.setVisible(true);
     }
 }

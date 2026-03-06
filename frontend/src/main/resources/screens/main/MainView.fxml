@@ -100,7 +100,7 @@
 
     <!-- TextField -->
     <TextField fx:id="wordField"
-      promptText="Voeg woord toe..."
+      promptText="Add word..."
       HBox.hgrow="ALWAYS"
       prefHeight="40"
       maxHeight="40"
