@@ -1,61 +1,23 @@
 package com.kwertie.database;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
+import org.postgresql.ds.PGSimpleDataSource;
+import javax.sql.DataSource;
 
-/**
- * DatabaseManager
- *
- * Verantwoordelijkheid:
- * - Centrale plek voor het maken van een database connectie.
- * - Verbergt de JDBC-configuratie voor de rest van de applicatie.
- *
- * Andere onderdelen (bijv. repositories) vragen hier een Connection op
- * en hoeven zelf niet te weten hoe de verbinding wordt opgezet.
- */
 public class DatabaseManager {
 
-    // JDBC connectiestring:
-    // - localhost:1433 → SQL Server draait lokaal op poort 1433
-    // - databaseName → naam van de database
-    // - encrypt/trustServerCertificate → nodig voor lokale SQL Server configuratie
     private static final String URL = "jdbc:postgresql://localhost:5432/kwertie_db";
-
-    // Inloggegevens voor SQL Server
     private static final String USER = "admin";
     private static final String PASSWORD = "admin";
 
-    /**
-     * Maakt en returnt een actieve database connectie.
-     *
-     * Werking:
-     * - DriverManager gebruikt de URL + credentials om verbinding te maken.
-     * - Bij succes wordt een Connection object teruggegeven.
-     * - Bij falen wordt de applicatie direct gestopt.
-     *
-     * Waarom static?
-     * - We hoeven geen instantie van DatabaseManager te maken.
-     * - Deze class fungeert als utility/helper.
-     */
-    public static Connection getConnection() {
-        try {
-            // Probeert verbinding te maken met SQL Server
-            Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
+    private static final PGSimpleDataSource dataSource = new PGSimpleDataSource();
 
-            System.out.println("Connected to DB successfully!");
-            return conn;
+    static {
+        dataSource.setUrl(URL);
+        dataSource.setUser(USER);
+        dataSource.setPassword(PASSWORD);
+    }
 
-        } catch (SQLException e) {
-
-            // Als de database niet bereikbaar is, kan de backend niet functioneren
-            System.err.println("Cannot connect to database. Exiting.");
-            e.printStackTrace();
-
-            // Stop de applicatie volledig
-            System.exit(1);
-
-            return null; // Technisch verplicht, maar wordt nooit bereikt
-        }
+    public static DataSource getDataSource() {
+        return dataSource;
     }
 }

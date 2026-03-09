@@ -13,3 +13,28 @@ CREATE TABLE IF NOT EXISTS main_word_list (
 COPY main_word_list(word)
 FROM '/docker-entrypoint-initdb.d/word_list.csv'
 CSV HEADER;
+
+-- Create leaderboard table
+CREATE TABLE IF NOT EXISTS leaderboard_entries (
+    id SERIAL PRIMARY KEY,
+    username CHAR(3) NOT NULL CHECK (username ~ '^[A-Z0-9]{3}$'),
+    game_mode VARCHAR(50) NOT NULL,
+    score INTEGER NOT NULL,
+    accuracy NUMERIC(5,2),
+    wpm INTEGER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Index for faster retrieval of top scores per game mode
+CREATE INDEX idx_leaderboard_mode_score
+ON leaderboard_entries (game_mode, score DESC);
+
+-- Prevent negative scores
+ALTER TABLE leaderboard_entries
+ADD CONSTRAINT positive_score CHECK (score >= 0);
+
+COPY leaderboard_entries(username, game_mode, score, accuracy, wpm)
+FROM '/docker-entrypoint-initdb.d/leaderboard_seed.csv'
+DELIMITER ','
+CSV HEADER;
+

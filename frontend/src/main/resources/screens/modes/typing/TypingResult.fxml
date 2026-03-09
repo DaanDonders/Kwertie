@@ -99,14 +99,36 @@
         </Button>
     </HBox>
 
-    <ListView fx:id="leaderboardList"
-        styleClass="leaderboard-list"
+    <TableView fx:id="leaderboardTable"
+        styleClass="leaderboard-table"
         StackPane.alignment="BOTTOM_LEFT"
-        prefWidth="400"
-        prefHeight="600"
-        minWidth="400"
-        minHeight="600"
-        maxWidth="400"
-        maxHeight="600"
-        visible="false" />
+        prefWidth="350"
+        prefHeight="540"
+        minWidth="350"
+        minHeight="540"
+        maxWidth="350"
+        maxHeight="540"
+        visible="false">
+
+        <StackPane.margin>
+            <Insets left="50" bottom="57" />
+        </StackPane.margin>
+
+        <columns>
+            <TableColumn fx:id="rankColumn"
+                text="RANK"
+                prefWidth="80"
+                style="-fx-alignment: CENTER;" />
+
+            <TableColumn fx:id="usernameColumn"
+                text="USERNAME"
+                prefWidth="160"
+                style="-fx-alignment: CENTER;" />
+
+            <TableColumn fx:id="scoreColumn"
+                text="SCORE"
+                prefWidth="110"
+                style="-fx-alignment: CENTER-RIGHT;" />
+        </columns>
+    </TableView>
 </StackPane>

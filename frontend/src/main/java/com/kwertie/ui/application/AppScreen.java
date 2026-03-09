@@ -8,13 +8,9 @@ package com.kwertie.ui.application;
  * - Wordt gebruikt door NavigationManager voor navigatie
  */
 public enum AppScreen {
-
     MAIN("/screens/main/MainView.fxml"),
     SETTINGS("/screens/settings/SettingsView.fxml"),
-
-    RESULT("/screens/typing/TypingResult.fxml"),
-    LEADERBOARD("/screens/leaderboard/LeaderboardView.fxml");
-
+    RESULT("/screens/typing/TypingResult.fxml");
 
     private final String viewPath;
 

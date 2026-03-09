@@ -7,7 +7,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.kwertie.database.DatabaseManager;
+import javax.sql.DataSource;
 
 /**
  * WordListRepository
@@ -24,41 +24,34 @@ import com.kwertie.database.DatabaseManager;
  */
 public class WordListRepository {
 
-    public List<String> getAllWords() {
+    private final DataSource dataSource;
 
+    public WordListRepository(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+
+    public List<String> getAllWords() throws SQLException {
         String sql = "SELECT word FROM main_word_list";
         List<String> words = new ArrayList<>();
 
-        try (Connection conn = DatabaseManager.getConnection();
+        try (Connection conn = dataSource.getConnection();
                 PreparedStatement stmt = conn.prepareStatement(sql);
                 ResultSet rs = stmt.executeQuery()) {
 
             while (rs.next()) {
                 words.add(rs.getString("word"));
             }
-
-        } catch (SQLException e) {
-            // Databasefouten worden hier afgehandeld
-            e.printStackTrace();
-            words.add("Error fetching main_word_list from database");
         }
-
         return words;
     }
 
-    public void postWordDB(String word) {
+    public void postWordDB(String word) throws SQLException {
         String sql = "INSERT INTO main_word_list (word) VALUES (?)";
         // vult SQL query aan met op de positie ? als parameter index met waarde 1
-        try (Connection conn = DatabaseManager.getConnection();
+        try (Connection conn = dataSource.getConnection();
                 PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, word);
             stmt.executeUpdate();
-
-        } catch (SQLException e) {
-            // Databasefouten worden hier afgehandeld
-            e.printStackTrace();
         }
-
     }
-
 }
