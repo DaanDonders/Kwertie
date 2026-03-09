@@ -59,7 +59,6 @@ public class LeaderboardController {
      */
     public void submitScore(Context ctx) {
         SubmitScoreRequest request = ctx.bodyAsClass(SubmitScoreRequest.class);
-        System.out.println(request.getAccuracy() + request.getGameMode() + request.getScore() + request.getUsername());
 
         // username naar uppercase + validatie
         String username = request.getUsername().toUpperCase();

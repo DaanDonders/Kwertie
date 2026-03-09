@@ -16,6 +16,7 @@ public class ScoreCalculatorFactory {
         return switch (gameMode) {
             case TYPING -> new TypingScoreCalculator();
             case FALLING_WORDS -> new FallingWordsScoreCalculator();
+            case LETTER_HERO -> new TypingScoreCalculator(); // Placeholder
         };
     }
 }
