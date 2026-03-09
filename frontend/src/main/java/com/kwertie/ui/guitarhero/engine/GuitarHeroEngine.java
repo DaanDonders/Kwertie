@@ -62,6 +62,8 @@ public class GuitarHeroEngine {
                 if (newPos >= settings.getHitWindowEnd()) {
                     iter.remove();
                     misses++;
+
+                    System.out.println(misses);
                     if (misses >= settings.getMaxMisses()) {
                         gameOver = true;
                     }
@@ -106,6 +108,7 @@ public class GuitarHeroEngine {
             while (iter.hasNext()) {
                 FallingLetter note = iter.next();
                 double pos = note.getPosition();
+                System.out.println(pos);
                 if (pos >= settings.getHitWindowStart() && pos <= settings.getHitWindowEnd()) {
                     if (Character.toUpperCase(input) == note.getLetter()) {
                         iter.remove();
@@ -122,7 +125,7 @@ public class GuitarHeroEngine {
      * Returns a snapshot of the current game state.
      */
     public GameState getState() {
-        return new GameState(lanes, timeAlive, settings.getBaseSpeed(), gameOver);
+        return new GameState(lanes, timeAlive, settings.getBaseSpeed(), gameOver, misses);
     }
 
     public boolean isGameOver() {

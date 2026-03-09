@@ -3,27 +3,30 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 <?import javafx.scene.paint.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
 
-<StackPane xmlns:fx="http://javafx.com/fxml" fx:id="root" style="-fx-background-color: black;">
-
-    <!-- Lanes container -->
-    <HBox fx:id="lanesContainer" spacing="10" alignment="CENTER" StackPane.alignment="CENTER">
-
-        <Pane fx:id="lane0" style="-fx-background-color: transparent;" prefWidth="100"
-            prefHeight="600" />
-        <Pane fx:id="lane1" style="-fx-background-color: transparent;" prefWidth="100"
-            prefHeight="600" />
-        <Pane fx:id="lane2" style="-fx-background-color: transparent;" prefWidth="100"
-            prefHeight="600" />
-        <Pane fx:id="lane3" style="-fx-background-color: transparent;" prefWidth="100"
-            prefHeight="600" />
-
+<StackPane xmlns:fx="http://javafx.com/fxml">
+  <!-- Lanes container -->
+  <HBox fx:id="lanesContainer" spacing="10" alignment="CENTER" StackPane.alignment="CENTER">
+    <Pane fx:id="lane0" style="-fx-background-color: transparent;" prefWidth="100"
+                      prefHeight="600" styleClass="lane"/>
+    <Pane fx:id="lane1" style="-fx-background-color: transparent;" prefWidth="100"
+                      prefHeight="600" styleClass="lane"/>
+    <Pane fx:id="lane2" style="-fx-background-color: transparent;" prefWidth="100"
+                      prefHeight="600" styleClass="lane"/>
+    <Pane fx:id="lane3" style="-fx-background-color: transparent;" prefWidth="100"
+                      prefHeight="600" styleClass="lane"/>
+  </HBox>
+  <!-- Hit zone overlay at the bottom -->
+  <!-- <Pane fx:id="hitZone" styleClass="hit-zone"/>-->
+  <!-- <StackPane.margin>-->
+  <!--   <Insets bottom="100"/>-->
+  <!-- </StackPane.margin>-->
+  <VBox alignment="BOTTOM_LEFT" spacing="6" styleClass="lives-container">
+    <Label text="LIVES:" styleClass="lives-label"/>
+    <HBox fx:id="lifeBar" spacing="8" alignment="CENTER_LEFT" styleClass="lives-bar" maxWidth="160">
+      <!-- Life cells komen hier via controller -->
     </HBox>
-
-    <!-- Hit zone overlay at the bottom -->
-    <Rectangle fx:id="hitZone"
-        width="440" height="20"
-        fill="rgba(255,255,255,0.2)"
-        arcWidth="5" arcHeight="5"
-        StackPane.alignment="BOTTOM_CENTER" />
+  </VBox>
 </StackPane>

@@ -1,0 +1,116 @@
+/* gamemode.css */
+
+
+/* -----------------------------
+   Lanes styling
+-------------------------------*/
+
+
+/* -----------------------------
+   Falling letters styling
+-------------------------------*/
+.falling-letter {
+    -fx-text-fill: #00F5FF;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.7), 4, 0.3, 0, 0);
+    -fx-cursor: default;
+    -fx-transition: translate-y 0.1s linear;
+}
+
+/* -----------------------------
+   Hitbox / target area
+-------------------------------*/
+.hit-zone {
+    -fx-background-color: rgba(0, 245, 255, 0.15);
+    -fx-border-color: #00F5FF;
+    -fx-border-width: 2px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.4), 8, 0.3, 0, 0);
+}
+
+/* -----------------------------
+   Life bar
+-------------------------------*/
+/* Container voor lives HUD */
+.lives-container {
+    -fx-padding: 10;
+}
+
+/* LIVES label */
+.lives-label {
+    -fx-text-fill: #00F5FF;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.7), 6, 0.4, 0, 0);
+}
+
+/* Balk rondom de levens */
+.lives-bar {
+    -fx-padding: 8 12 8 12;
+    -fx-background-color: rgba(0, 245, 255, 0.05);
+
+    -fx-border-color: #00F5FF;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+
+    -fx-background-radius: 8px;
+
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.6), 12, 0.5, 0, 0);
+}
+
+/* Individuele levens */
+.life-cell {
+    -fx-pref-width: 20px;
+    -fx-pref-height: 20px;
+
+    -fx-background-color: #00F5FF;
+    -fx-background-radius: 4px;
+
+    -fx-border-color: #00F5FF;
+    -fx-border-width: 2px;
+    -fx-border-radius: 4px;
+
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.7), 6, 0.4, 0, 0);
+}
+
+/* Wanneer een leven verloren is */
+.life-cell.missed {
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(0, 245, 255, 0.3);
+    -fx-opacity: 0.3;
+}
+
+
+
+/* -----------------------------
+   HUD / score display
+-------------------------------*/
+.score-label {
+    -fx-text-fill: #00F5FF;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.7), 4, 0.3, 0, 0);
+}
+
+/* -----------------------------
+   Misc / small effects
+-------------------------------*/
+.neon-glow {
+    -fx-effect: dropshadow(gaussian, #00F5FF, 12, 0.5, 0, 0);
+}
+
+.neon-glow-small {
+    -fx-effect: dropshadow(gaussian, #00F5FF, 6, 0.3, 0, 0);
+}
+
+.lane {
+    -fx-background-color: rgba(0, 245, 255, 0.05);
+    /* subtiele blauwe lane */
+    -fx-border-color: #00F5FF;
+    -fx-border-width: 2px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.2), 6, 0.3, 0, 0);
+}
