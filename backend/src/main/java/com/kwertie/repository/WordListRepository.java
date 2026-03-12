@@ -1,13 +1,12 @@
 package com.kwertie.repository;
 
+import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-
-import javax.sql.DataSource;
 
 /**
  * WordListRepository
@@ -22,6 +21,7 @@ import javax.sql.DataSource;
  * - Deze class weet niets van Javalin of endpoints.
  * - Alleen database-interactie.
  */
+
 public class WordListRepository {
 
     private final DataSource dataSource;
@@ -30,8 +30,9 @@ public class WordListRepository {
         this.dataSource = dataSource;
     }
 
+    // Get all words (maintenance)
     public List<String> getAllWords() throws SQLException {
-        String sql = "SELECT word FROM main_word_list";
+        String sql = "SELECT word, difficulty FROM main_word_list";
         List<String> words = new ArrayList<>();
 
         try (Connection conn = dataSource.getConnection();
@@ -39,19 +40,54 @@ public class WordListRepository {
                 ResultSet rs = stmt.executeQuery()) {
 
             while (rs.next()) {
-                words.add(rs.getString("word"));
+                String word = rs.getString("word");
+                int difficulty = rs.getInt("difficulty");
+                words.add(word + " (difficulty " + difficulty + ")");
             }
         }
         return words;
     }
 
-    public void postWordDB(String word) throws SQLException {
-        String sql = "INSERT INTO main_word_list (word) VALUES (?)";
-        // vult SQL query aan met op de positie ? als parameter index met waarde 1
+    // Insert word with difficulty
+    public void postWordDB(String word, int difficulty) throws SQLException {
+        String sql = "INSERT INTO main_word_list (word, difficulty) VALUES (?, ?)";
         try (Connection conn = dataSource.getConnection();
                 PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, word);
+            stmt.setInt(2, difficulty);
             stmt.executeUpdate();
         }
+    }
+
+    // Fetch all words for a specific difficulty
+    public List<String> findByDifficulty(int difficulty) throws SQLException {
+        String sql = "SELECT word FROM main_word_list WHERE difficulty = ?";
+        List<String> words = new ArrayList<>();
+
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, difficulty);
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    words.add(rs.getString("word"));
+                }
+            }
+        }
+        return words;
+    }
+
+    // Fetch a single random word for a given difficulty (more efficient)
+    public String getRandomWordByDifficulty(int difficulty) throws SQLException {
+        String sql = "SELECT word FROM main_word_list WHERE difficulty = ? ORDER BY RANDOM() LIMIT 1";
+        try (Connection conn = dataSource.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, difficulty);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("word");
+                }
+            }
+        }
+        return null;
     }
 }
