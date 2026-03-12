@@ -5,9 +5,12 @@ import com.kwertie.ui.guitarhero.config.GuitarHeroSettings;
 import com.kwertie.ui.guitarhero.engine.GuitarHeroEngine;
 import com.kwertie.ui.guitarhero.model.FallingLetter;
 import com.kwertie.ui.guitarhero.model.GameState;
+import com.kwertie.ui.guitarhero.model.HitResult;
+import com.kwertie.ui.guitarhero.model.HitZone;
 import com.kwertie.ui.guitarhero.model.Lane;
 
 import javafx.animation.AnimationTimer;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
@@ -27,6 +30,8 @@ public class GuitarHeroController extends BaseController {
     @FXML
     private Pane lane3;
     @FXML
+    private HBox lanesContainer;
+    @FXML
     private HBox lifeBar;
 
     private Pane[] lanes;
@@ -36,25 +41,38 @@ public class GuitarHeroController extends BaseController {
 
     private long lastUpdate = 0;
     private GuitarHeroSettings settings;
+    private long feedbackEndTime = 0;
+    private static final long FEEDBACK_DURATION = 200; // milliseconds
+    private HitZone hitZoneModel;
 
     @FXML
     public void initialize() {
+
+        Platform.runLater(() -> {
+            updateHitZone();
+        });
 
         hitZone.setFocusTraversable(true);
 
         hitZone.setOnKeyTyped(event -> {
             char typed = event.getCharacter().charAt(0);
-            engine.handleInput(typed);
+            HitResult result = engine.handleInput(typed);
+            applyFeedback(result);
             System.out.println(typed);
         });
 
         lanes = new Pane[] { lane0, lane1, lane2, lane3 };
 
         // Initialize engine with default settings
-        engine = new GuitarHeroEngine(GuitarHeroSettings.defaultSettings());
+        settings = GuitarHeroSettings.defaultSettings();
+        engine = new GuitarHeroEngine(settings);
+
+        // Create HitZone model object
+        hitZoneModel = new HitZone(0, 0, 0, 0, settings.getHitWindowStart(), settings.getHitWindowEnd());
+        System.out.println("HitZone initialized with boundaries - Start: " + settings.getHitWindowStart() + ", End: "
+                + settings.getHitWindowEnd());
 
         // Setup levensbalk
-
         setupLifeBar(settings.getMaxMisses());
 
         // Setup animation timer
@@ -83,8 +101,30 @@ public class GuitarHeroController extends BaseController {
         for (Pane lane : lanes) {
             lane.getChildren().clear();
         }
-        // updateHitZone();
+
         updateMisses(state.getMisses());
+
+        // Check if any notes are passing through hitzone
+        boolean noteInHitZone = false;
+        for (Lane lane : state.getLanes()) {
+            for (FallingLetter note : lane.getLetters()) {
+                double pos = note.getPosition();
+                if (pos >= settings.getHitWindowStart() && pos <= settings.getHitWindowEnd()) {
+                    noteInHitZone = true;
+                    break;
+                }
+            }
+            if (noteInHitZone)
+                break;
+        }
+
+        // Apply glow if note in hitzone
+        if (noteInHitZone && !hitZone.getStyleClass().contains("glow")) {
+            hitZone.getStyleClass().add("glow");
+        } else if (!noteInHitZone && hitZone.getStyleClass().contains("glow")) {
+            hitZone.getStyleClass().remove("glow");
+        }
+
         // Render each note as a simple label
         for (Lane lane : state.getLanes()) {
             Pane lanePane = lanes[lane.getIndex()];
@@ -97,6 +137,11 @@ public class GuitarHeroController extends BaseController {
                 label.setLayoutX((lanePane.getWidth() - 24) / 2); // center horizontally
                 lanePane.getChildren().add(label);
             }
+        }
+
+        // Clear feedback after duration
+        if (feedbackEndTime > 0 && System.currentTimeMillis() >= feedbackEndTime) {
+            clearFeedback();
         }
 
     }
@@ -126,17 +171,86 @@ public class GuitarHeroController extends BaseController {
         }
     }
 
-    // private void updateHitZone() {
+    private void updateHitZone() {
 
-    // double laneHeight = lane0.getHeight();
-    // double start = settings.getHitWindowStart();
-    // double end = settings.getHitWindowEnd();
+        double laneHeight = lane0.getHeight();
+        double laneWidth = lane0.getWidth();
 
-    // double y = laneHeight * start;
-    // double height = laneHeight * (end - start);
+        double startNorm = settings.getHitWindowStart();
+        double endNorm = settings.getHitWindowEnd();
 
-    // hitZone.setLayoutY(y);
-    // hitZone.setPrefHeight(height);
-    // }
+        double yTop = laneHeight * startNorm;
+        double height = laneHeight * (endNorm - startNorm);
+
+        double totalWidth = laneWidth * lanes.length +
+                lanesContainer.getSpacing() * (lanes.length - 1);
+
+        hitZone.setLayoutY(yTop);
+        hitZone.resize(totalWidth, height);
+
+        // private void updateHitZone() {
+
+        // double laneHeight = lane0.getHeight();
+        // double laneWidth = lane0.getWidth();
+
+        // double startNorm = settings.getHitWindowStart();
+        // double endNorm = settings.getHitWindowEnd();
+
+        // double yTop = lanesContainer.getLayoutY() + laneHeight * startNorm;
+        // double height = laneHeight * (endNorm - startNorm);
+
+        // double totalWidth = laneWidth * 4 + 10 * 3;
+
+        // double rootWidth = ((Pane) lane0.getScene().getRoot()).getWidth();
+        // double lanesContainerX = (rootWidth - totalWidth) / 2;
+
+        // lanesContainer.setLayoutX(lanesContainerX);
+
+        // hitZone.setLayoutX(lanesContainerX);
+        // hitZone.setLayoutY(yTop);
+        // hitZone.resize(totalWidth, height);
+        // // Apply to Pane - position in absolute coordinate space
+        // hitZone.setPrefWidth(totalWidth);
+        // hitZone.setPrefHeight(height);
+        // hitZone.setMinWidth(totalWidth);
+        // hitZone.setMinHeight(height);
+        // hitZone.setMaxWidth(totalWidth);
+        // hitZone.setMaxHeight(height);
+
+        // Debug output
+        System.out.println("=== HitZone Calculation (Absolute Positioning) ===");
+        // System.out.println("Root Width: " + rootWidth);
+        System.out.println("Lane Height: " + laneHeight);
+        System.out.println("Lane Width: " + laneWidth);
+        // System.out.println("Lanes Container X: " + lanesContainerX);
+        System.out.println("Start Norm: " + startNorm + " → Y: " + yTop);
+        System.out.println("End Norm: " + endNorm + " → Y: " + (laneHeight * endNorm));
+        System.out.println("Hitzone Height: " + height);
+        System.out.println("Total Width: " + totalWidth);
+        // System.out.println("Hitzone layoutX: " + lanesContainerX);
+        System.out.println("Hitzone layoutY: " + yTop);
+        System.out.println("=== Note Position Tests ===");
+        System.out.println("pos=0.80 renders at y=" + (laneHeight * 0.80) + " → should match hitzone top");
+        System.out.println("pos=0.85 renders at y=" + (laneHeight * 0.85) + " → should be in middle");
+        System.out.println("pos=0.90 renders at y=" + (laneHeight * 0.90) + " → should match hitzone bottom");
+        System.out.println("================================================");
+    }
+
+    private void applyFeedback(HitResult result) {
+        if (result == HitResult.HIT) {
+            clearFeedback();
+            hitZone.getStyleClass().add("hit");
+            feedbackEndTime = System.currentTimeMillis() + FEEDBACK_DURATION;
+        } else if (result == HitResult.MISS) {
+            clearFeedback();
+            hitZone.getStyleClass().add("miss");
+            feedbackEndTime = System.currentTimeMillis() + FEEDBACK_DURATION;
+        }
+    }
+
+    private void clearFeedback() {
+        hitZone.getStyleClass().removeAll("hit", "miss");
+        feedbackEndTime = 0;
+    }
 
 }

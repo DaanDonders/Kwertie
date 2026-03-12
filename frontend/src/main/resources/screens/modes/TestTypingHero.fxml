@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Label?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:id="root"
+           style="-fx-background-color: #1a1a2e;">
+  <!-- Game layer -->
+  <StackPane fx:id="gameLayer">
+    <!-- Lanes -->
+    <HBox fx:id="lanesContainer"
+                  spacing="10"
+                  alignment="CENTER">
+      <Pane fx:id="lane0" prefWidth="100" prefHeight="800" styleClass="lane"/>
+      <Pane fx:id="lane1" prefWidth="100" prefHeight="800" styleClass="lane"/>
+      <Pane fx:id="lane2" prefWidth="100" prefHeight="800" styleClass="lane"/>
+      <Pane fx:id="lane3" prefWidth="100" prefHeight="800" styleClass="lane"/>
+    </HBox>
+    <!-- Hit zone overlay -->
+    <Pane fx:id="hitZone"
+                  mouseTransparent="true"
+                  styleClass="hit-zone"/>
+  </StackPane>
+  <!-- HUD -->
+  <VBox alignment="TOP_LEFT"
+            spacing="6"
+            StackPane.alignment="TOP_LEFT"
+            styleClass="lives-container"
+            style="-fx-padding: 15;">
+    <Label text="LIVES:" styleClass="lives-label"/>
+    <HBox fx:id="lifeBar"
+                  spacing="8"
+                  alignment="CENTER_LEFT"
+                  styleClass="lives-bar"/>
+  </VBox>
+</StackPane>
