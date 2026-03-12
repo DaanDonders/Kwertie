@@ -4,13 +4,15 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.kwertie</groupId>
+    <parent>
+        <groupId>com.kwertie</groupId>
+        <artifactId>kwertie-parent</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
     <artifactId>backend</artifactId>
     <version>1.0-SNAPSHOT</version>
-
-    <properties>
-        <maven.compiler.release>21</maven.compiler.release>
-    </properties>
+    <packaging>jar</packaging>
 
     <dependencies>
         <!-- Javalin for backend runtime and in-memory testing -->
@@ -74,16 +76,6 @@
 
     <build>
         <plugins>
-            <!-- Compiler plugin -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.11.0</version>
-                <configuration>
-                    <release>25</release>
-                </configuration>
-            </plugin>
-
             <!-- Exec plugin to run Application.java -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>

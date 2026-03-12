@@ -10,7 +10,8 @@
     <packaging>pom</packaging>
 
     <properties>
-        <maven.compiler.release>21</maven.compiler.release>
+        <!-- Use Java 25 for all modules -->
+        <maven.compiler.release>25</maven.compiler.release>
     </properties>
 
     <build>
@@ -21,7 +22,7 @@
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>3.11.0</version>
                     <configuration>
-                        <release>21</release>
+                        <release>${maven.compiler.release}</release>
                     </configuration>
                 </plugin>
             </plugins>
@@ -35,4 +36,3 @@
     </modules>
 
 </project>
- 

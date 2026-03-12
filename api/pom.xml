@@ -13,4 +13,6 @@
     <artifactId>api</artifactId>
     <packaging>jar</packaging>
 
+    <!-- No need to specify compiler settings here; inherits from parent -->
+
 </project>
