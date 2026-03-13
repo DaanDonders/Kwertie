@@ -1,5 +1,6 @@
 package com.kwertie.ui.controller;
 
+import javafx.util.Duration;
 import java.util.UUID;
 
 import com.kwertie.api.dto.game.GameStartRequest;
@@ -10,6 +11,7 @@ import com.kwertie.ui.application.NavigationManager;
 import com.kwertie.ui.domain.GameModeConfig;
 
 import javafx.animation.AnimationTimer;
+import javafx.animation.PauseTransition;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -20,7 +22,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.scene.paint.Color;
 
 /**
  * TypingController
@@ -132,23 +133,34 @@ public class TypingController extends BaseController {
 
         backendService.submitWord(request).thenAccept(update -> {
             runOnFxThread(() -> {
+                // Store the update for later
                 currentGameState = (TypingGameState) update.getGameState();
 
-                // Update counters based on correctness
+                // Flash feedback on the current word BEFORE updating it
+                wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
+
                 if (update.isCorrect()) {
                     succesfulWords++;
                     wordsTypedProperty.set(succesfulWords);
-                    wordLabel.getStyleClass().remove("word-wrong");
-                    wordLabel.setTextFill(update.isCorrect() ? Color.LIME : Color.RED);
+                    wordLabel.getStyleClass().add("word-correct");
                 } else {
                     missedWords++;
-                    wordLabel.getStyleClass().remove("word-correct");
                     wordLabel.getStyleClass().add("word-wrong");
                 }
 
-                updateUIFromGameState();
-                startUITimer();
                 inputField.clear();
+
+                // Pause briefly to show the flash
+                PauseTransition flash = new PauseTransition(Duration.millis(300));
+                flash.setOnFinished(evt -> {
+                    // After flash, load the next word and remove the glow
+                    wordLabel.setText(currentGameState.currentWord());
+                    wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
+                    inputField.requestFocus();
+                });
+                flash.play();
+
+                startUITimer();
 
                 // Game over?
                 if (update.isGameOver()) {
