@@ -107,8 +107,8 @@ public class GuitarHeroEngine {
             Iterator<FallingLetter> iter = lane.getLetters().iterator();
             while (iter.hasNext()) {
                 FallingLetter note = iter.next();
-                double pos = note.getPosition();
-                System.out.println(pos);
+                double pos = note.getPosition(); // normalized 0.0 - 1.0
+
                 if (pos >= settings.getHitWindowStart() && pos <= settings.getHitWindowEnd()) {
                     if (Character.toUpperCase(input) == note.getLetter()) {
                         iter.remove();
@@ -118,7 +118,7 @@ public class GuitarHeroEngine {
             }
         }
 
-        return HitResult.MISS; // no note matched input in hit window
+        return HitResult.MISS;
     }
 
     /**

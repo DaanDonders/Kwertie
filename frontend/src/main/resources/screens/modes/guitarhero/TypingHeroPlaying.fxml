@@ -4,19 +4,21 @@
 <?import javafx.scene.control.Label?>
 <!-- Root Pane with absolute positioning for all children -->
 
-<Pane xmlns:fx="http://javafx.com/fxml" style="-fx-background-color: #1a1a2e;">
+<Pane xmlns:fx="http://javafx.com/fxml" style="-fx-background-color: transparent;">
   <!-- Lanes container - positioned at top-left, NOT managed by layout -->
-  <HBox fx:id="lanesContainer" spacing="10" alignment="CENTER" style="-fx-background-color: transparent;" managed="false" layoutX="0" layoutY="0">
-    <Pane fx:id="lane0" style="-fx-background-color: transparent;" prefWidth="100" prefHeight="600" styleClass="lane"/>
-    <Pane fx:id="lane1" style="-fx-background-color: transparent;" prefWidth="100" prefHeight="600" styleClass="lane"/>
-    <Pane fx:id="lane2" style="-fx-background-color: transparent;" prefWidth="100" prefHeight="600" styleClass="lane"/>
-    <Pane fx:id="lane3" style="-fx-background-color: transparent;" prefWidth="100" prefHeight="600" styleClass="lane"/>
+  <HBox fx:id="lanesContainer" spacing="10" alignment="CENTER"
+    style="-fx-background-color: transparent;">
+    <Pane fx:id="lane0" HBox.hgrow="ALWAYS" prefWidth="100" prefHeight="600" styleClass="lane" />
+    <Pane fx:id="lane1" HBox.hgrow="ALWAYS" prefWidth="100" prefHeight="600" styleClass="lane" />
+    <Pane fx:id="lane2" HBox.hgrow="ALWAYS" prefWidth="100" prefHeight="600" styleClass="lane" />
+    <Pane fx:id="lane3" HBox.hgrow="ALWAYS" prefWidth="100" prefHeight="600" styleClass="lane" />
   </HBox>
   <!-- Hit zone - absolutely positioned -->
-  <Pane fx:id="hitZone" styleClass="hit-zone" managed="false" pickOnBounds="false"/>
+  <Pane fx:id="hitZone" styleClass="hit-zone" pickOnBounds="false" />
   <!-- Lives overlay - absolutely positioned at top-left -->
-  <VBox alignment="TOP_LEFT" spacing="6" styleClass="lives-container" style="-fx-padding: 15;" managed="false" layoutX="0" layoutY="0">
-    <Label text="LIVES:" styleClass="lives-label"/>
-    <HBox fx:id="lifeBar" spacing="8" alignment="CENTER_LEFT" styleClass="lives-bar"/>
+  <VBox alignment="TOP_LEFT" spacing="6" styleClass="lives-container" style="-fx-padding: 15;"
+    managed="false" layoutX="0" layoutY="0">
+    <Label text="LIVES:" styleClass="lives-label" />
+    <HBox fx:id="lifeBar" spacing="8" alignment="CENTER_LEFT" styleClass="lives-bar" />
   </VBox>
 </Pane>

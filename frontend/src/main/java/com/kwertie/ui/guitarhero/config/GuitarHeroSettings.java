@@ -35,8 +35,8 @@ public class GuitarHeroSettings {
                 0.02,
                 1.2,
                 0.01,
-                0.80,
-                0.90,
+                0.75,
+                0.92,
                 5);
     }
 

@@ -124,10 +124,10 @@ public class NavigationManager {
             Parent view = loader.load();
 
             Object controller = loader.getController();
-if (controller instanceof BaseController baseController) {
-    baseController.setNavigation(this);
-    baseController.setBackendService(backendService);
-}
+            if (controller instanceof BaseController baseController) {
+                baseController.setNavigation(this);
+                baseController.setBackendService(backendService);
+            }
             currentController = controller;
             appShellController.setContent(view, showHome);
 
