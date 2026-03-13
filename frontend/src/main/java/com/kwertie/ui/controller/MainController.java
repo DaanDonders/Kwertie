@@ -82,12 +82,7 @@ public class MainController extends BaseController {
 
     // Converteer geselecteerde string naar Difficulty enum
     private Difficulty getSelectedDifficulty() {
-        return switch (difficultyComboBox.getValue().toLowerCase()) {
-            case "Easy" -> Difficulty.EASY;
-            case "Medium" -> Difficulty.MEDIUM;
-            case "Hard" -> Difficulty.HARD;
-            default -> Difficulty.EASY;
-        };
+        return Difficulty.valueOf(difficultyComboBox.getValue().toUpperCase());
     }
 
     @FXML

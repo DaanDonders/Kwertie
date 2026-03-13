@@ -37,4 +37,9 @@ public class FallingWordsSession implements GameSession {
     public boolean submitWord(String typedWord) {
         return false;
     }
+
+    @Override
+    public boolean isGameOver() {
+        return false;
+    }
 }

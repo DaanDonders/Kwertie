@@ -41,7 +41,7 @@ public class GameService {
         return new GameUpdate(session.getSessionId(),
                 true,
                 session.getGameState(),
-                0);
+                0, session.isGameOver());
     }
 
     public GameUpdate submitWord(UUID sessionId, String typedWord) throws SQLException {
@@ -59,7 +59,7 @@ public class GameService {
         return new GameUpdate(sessionId,
                 correct,
                 session.getGameState(),
-                score);
+                score, session.isGameOver());
     }
 
     public Score endSession(UUID sessionId) {

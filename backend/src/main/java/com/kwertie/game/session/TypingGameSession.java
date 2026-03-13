@@ -17,8 +17,8 @@ public class TypingGameSession implements GameSession {
     private final GameMode gameMode = GameMode.TYPING;
 
     private String currentWord;
-    private long startTimeMillis;
-    private int timeModifier;
+    private long endTimeMillis;
+
     private final GameStats stats = new GameStats();
 
     public TypingGameSession(UUID sessionId,
@@ -29,31 +29,47 @@ public class TypingGameSession implements GameSession {
         this.config = config;
         this.wordProvider = wordProvider;
 
-        this.startTimeMillis = System.currentTimeMillis();
-        this.timeModifier = config.startTimeSeconds();
+        // Start timer
+        this.endTimeMillis = System.currentTimeMillis()
+                + config.startTimeSeconds() * 1000L;
 
-        this.nextWord();
-
-        System.out.println("Start time: " + config.startTimeSeconds());
+        nextWord();
     }
 
     @Override
     public boolean submitWord(String typedWord) throws SQLException {
+
         if (getRemainingTime() <= 0) {
             return false;
         }
+
         boolean correct = typedWord.equalsIgnoreCase(currentWord);
 
         if (correct) {
             stats.recordSuccess();
-            timeModifier += config.correctWordTimeBonus();
+            addTime(config.correctWordTimeBonus());
         } else {
             stats.recordMiss();
-            timeModifier -= config.wrongWordTimePenalty();
+            subtractTime(config.wrongWordTimePenalty());
         }
 
         nextWord();
         return correct;
+    }
+
+    private void addTime(int seconds) {
+        endTimeMillis += seconds * 1000L;
+    }
+
+    private void subtractTime(int seconds) {
+
+        endTimeMillis -= seconds * 1000L;
+
+        // Prevent timer from going into the past
+        long now = System.currentTimeMillis();
+        if (endTimeMillis < now) {
+            endTimeMillis = now;
+        }
     }
 
     private void nextWord() throws SQLException {
@@ -61,18 +77,24 @@ public class TypingGameSession implements GameSession {
     }
 
     // --- Public getters ---
+
     @Override
     public GameState getGameState() {
         return new TypingGameState(
                 currentWord,
-                getRemainingTime());
+                getRemainingTime(),
+                getGameEndsAt());
     }
 
     public int getRemainingTime() {
 
-        long elapsedSeconds = (System.currentTimeMillis() - startTimeMillis) / 1000;
+        long remainingMillis = endTimeMillis - System.currentTimeMillis();
 
-        return Math.max(0, timeModifier - (int) elapsedSeconds);
+        return (int) Math.max(0, remainingMillis / 1000);
+    }
+
+    public long getGameEndsAt() {
+        return endTimeMillis;
     }
 
     public GameStats getStats() {
@@ -85,5 +107,10 @@ public class TypingGameSession implements GameSession {
 
     public UUID getSessionId() {
         return sessionId;
+    }
+
+    @Override
+    public boolean isGameOver() {
+        return getRemainingTime() <= 0;
     }
 }

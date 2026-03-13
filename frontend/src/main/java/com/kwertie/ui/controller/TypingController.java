@@ -1,17 +1,15 @@
 package com.kwertie.ui.controller;
 
-import java.util.List;
+import java.util.UUID;
 
-import com.kwertie.api.dto.ScoreCalculationRequest;
+import com.kwertie.api.dto.game.GameStartRequest;
+import com.kwertie.api.dto.game.WordSubmitRequest;
+import com.kwertie.api.gamestate.TypingGameState;
 import com.kwertie.ui.application.GameEndListener;
 import com.kwertie.ui.application.NavigationManager;
-import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameModeConfig;
 
-import com.kwertie.ui.game.GameTimer;
-import com.kwertie.ui.game.GameTimerConfig;
-
-import javafx.animation.PauseTransition;
+import javafx.animation.AnimationTimer;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -22,7 +20,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
-import javafx.util.Duration;
+import javafx.scene.paint.Color;
 
 /**
  * TypingController
@@ -37,15 +35,14 @@ public class TypingController extends BaseController {
     private GameEndListener gameEndListener;
     private EventHandler<KeyEvent> enterListener;
     private final GameModeConfig config;
-    private GameTimer gameTimer;
-    private final GameTimerConfig timerConfig = GameTimerConfig.defaultConfig();
 
-    private List<String> wordList;
-    private int counter = 0;
-    private String currentWord;
+    private UUID sessionId; // Stores backend session
+    private TypingGameState currentGameState; // Latest game state from backend
+    private final IntegerProperty wordsTypedProperty = new SimpleIntegerProperty();
     private int succesfulWords = 0;
     private int missedWords = 0;
-    private final IntegerProperty wordsTypedProperty = new SimpleIntegerProperty();
+
+    private AnimationTimer uiTimer;
 
     @FXML
     private Label wordLabel;
@@ -60,13 +57,10 @@ public class TypingController extends BaseController {
     @FXML
     private Button restartButton;
     @FXML
-    private Button testResultButton;
-    @FXML
     private Label gameOverLabel;
     @FXML
     private Label pressEnterLabel;
 
-    // Constructor: ontvang GameModeConfig van NavigationManager
     public TypingController(GameModeConfig config) {
         this.config = config;
     }
@@ -78,194 +72,194 @@ public class TypingController extends BaseController {
 
     @FXML
     public void initialize() {
-        if (wordLabel == null || inputField == null) {
-            return;
-        }
-
-        Difficulty difficulty = config.getDifficulty();
-        wordList = backendService.getWords(config.getGameMode(), difficulty);
-        gameTimer = new GameTimer(timerConfig);
-
+        // Set up bindings to properties
         setupBindings();
 
-        if (wordList == null || wordList.isEmpty()) {
-            wordLabel.setText("Geen woorden beschikbaar");
-            inputField.setDisable(true);
-            if (startButton != null)
-                startButton.setDisable(true);
-            if (restartButton != null)
-                restartButton.setDisable(true);
-            return;
-        }
-        inputField.setOnAction(e -> checkWord());
-        resetToStart();
+        // Disable input initially
+        inputField.setDisable(true);
+
+        // Enter key triggers word submission
+        inputField.setOnAction(e -> submitWord());
     }
 
-    // Controleer user input en update styling
-    private void checkWord() {
-        if (gameTimer.timeLeftProperty().get() <= 0)
-            return;
-
-        String typed = inputField.getText().trim();
-        wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
-
-        if (typed.equals(currentWord)) {
-            succesfulWords++;
-            wordsTypedProperty.set(succesfulWords);
-            wordLabel.getStyleClass().add("word-correct");
-
-            // Korte pauze en laad nieuw woord
-            PauseTransition pause = new PauseTransition(Duration.millis(300));
-            pause.setOnFinished(evt -> loadNewWord());
-            pause.play();
-        } else {
-            missedWords++;
-            wordLabel.getStyleClass().add("word-wrong");
-            gameTimer.applyTimePenalty();
-        }
-
-        inputField.clear();
-    }
-
-    // Laad het volgende woord en reset styling/focus
-    private void loadNewWord() {
-        if (wordList == null || wordList.isEmpty())
-            return;
-
-        counter++;
-        if (counter >= wordList.size())
-            counter = 0;
-
-        currentWord = wordList.get(counter).trim();
-        wordLabel.setText(currentWord);
-        wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
-        inputField.requestFocus();
-    }
+    // ==========================
+    // Game flow methods
+    // ==========================
 
     @FXML
     private void startGame() {
         gameOverLabel.setVisible(false);
+        pressEnterLabel.setVisible(false);
+        succesfulWords = 0;
+        missedWords = 0;
+        wordsTypedProperty.set(0);
 
-        if (wordList == null || wordList.isEmpty())
-            return;
-        startNewGame();
+        // Build request for backend
+        GameStartRequest request = new GameStartRequest();
+        request.setGameMode(config.getGameMode().name());
+        request.setDifficulty(config.getDifficulty().name());
+        System.out.println(config.getDifficulty().name());
+
+        backendService.startGame(request).thenAccept(update -> {
+            runOnFxThread(() -> {
+                // Store sessionId from backend
+                sessionId = update.getSessionId();
+
+                // Update UI with first word and timer
+                currentGameState = (TypingGameState) update.getGameState();
+                updateUIFromGameState();
+                startUITimer();
+
+                inputField.setDisable(false);
+                inputField.requestFocus();
+                startButton.setDisable(true);
+                restartButton.setDisable(false);
+            });
+        });
     }
 
-    // Herstart de game en reset timer/voortgang
+    private void submitWord() {
+        if (currentGameState == null || sessionId == null)
+            return;
+
+        String typedWord = inputField.getText().trim();
+        if (typedWord.isEmpty())
+            return;
+
+        WordSubmitRequest request = new WordSubmitRequest();
+        request.setSessionId(sessionId.toString());
+        request.setTypedWord(typedWord);
+
+        backendService.submitWord(request).thenAccept(update -> {
+            runOnFxThread(() -> {
+                currentGameState = (TypingGameState) update.getGameState();
+
+                // Update counters based on correctness
+                if (update.isCorrect()) {
+                    succesfulWords++;
+                    wordsTypedProperty.set(succesfulWords);
+                    wordLabel.getStyleClass().remove("word-wrong");
+                    wordLabel.setTextFill(update.isCorrect() ? Color.LIME : Color.RED);
+                } else {
+                    missedWords++;
+                    wordLabel.getStyleClass().remove("word-correct");
+                    wordLabel.getStyleClass().add("word-wrong");
+                }
+
+                updateUIFromGameState();
+                startUITimer();
+                inputField.clear();
+
+                // Game over?
+                if (update.isGameOver()) {
+                    triggerGameOver();
+                }
+            });
+        });
+    }
+
+    private void triggerGameOver() {
+        inputField.setDisable(true);
+        gameOverLabel.setVisible(true);
+        pressEnterLabel.setVisible(true);
+
+        startButton.setDisable(false);
+        restartButton.setDisable(false);
+
+        // Create Enter listener to proceed to result screen
+        enterListener = event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                inputField.getScene().removeEventFilter(KeyEvent.KEY_PRESSED, enterListener);
+                enterListener = null;
+
+                onTestResult(); // Keep your existing score calculation here for now
+            }
+        };
+        inputField.getScene().addEventFilter(KeyEvent.KEY_PRESSED, enterListener);
+    }
+
     @FXML
     private void restartGame() {
         gameOverLabel.setVisible(false);
+
         // Remove the Enter listener if it exists
-        if (enterListener != null) {
+        if (enterListener != null && inputField.getScene() != null) {
             inputField.getScene().removeEventFilter(KeyEvent.KEY_PRESSED, enterListener);
             enterListener = null;
         }
 
-        if (wordList == null || wordList.isEmpty())
+        // End the old session if it exists
+        if (sessionId != null) {
+            backendService.endGame(sessionId)
+                    .thenAccept(response -> {
+                        // we can ignore the response here since we're restarting
+                        runOnFxThread(this::startGame);
+                    });
+        } else {
+            // no active session, just start a new game
+            startGame();
+        }
+    }
+
+    // ==========================
+    // UI helpers
+    // ==========================
+
+    private void updateUIFromGameState() {
+        if (currentGameState == null)
             return;
-        startNewGame();
-    }
 
-    private void startNewGame() {
-        succesfulWords = 0;
-        missedWords = 0;
-        wordsTypedProperty.set(0);
-        counter = 0;
+        wordLabel.setText(currentGameState.currentWord());
 
-        currentWord = wordList.get(counter).trim();
-        wordLabel.setText(currentWord);
         wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
-
-        gameTimer.startTimer();
-
-        inputField.setDisable(false);
         inputField.requestFocus();
-        if (startButton != null)
-            startButton.setDisable(true);
-        if (restartButton != null)
-            restartButton.setDisable(false);
-        // Remove the Enter listener if it exists
-        if (enterListener != null) {
-            inputField.getScene().removeEventFilter(KeyEvent.KEY_PRESSED, enterListener);
-            enterListener = null;
-        }
     }
 
-    private void resetToStart() {
-        gameTimer.reset();
-        succesfulWords = 0;
-        missedWords = 0;
-        wordsTypedProperty.set(0);
-        counter = 0;
+    private void startUITimer() {
+        if (currentGameState == null)
+            return;
 
-        currentWord = wordList.get(counter);
-        wordLabel.setText(currentWord);
-        wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
+        uiTimer = new AnimationTimer() {
+            @Override
+            public void handle(long now) {
+                long millisLeft = currentGameState.gameEndsAt() - System.currentTimeMillis();
+                long seconds = Math.max(0, millisLeft / 1000);
+                timerLabel.setText(seconds + "s");
 
-        inputField.setDisable(true);
-        if (startButton != null)
-            startButton.setDisable(false);
-        if (restartButton != null)
-            restartButton.setDisable(true);
+                if (millisLeft <= 0) {
+                    stop();
+                    triggerGameOver();
+                }
+            }
+        };
+        uiTimer.start();
     }
 
     private void setupBindings() {
-        if (timerLabel != null) {
-            timerLabel.textProperty().bind(Bindings.format("%ds", gameTimer.timeLeftProperty()));
-        }
-        gameTimer.setOnExpired(this::timerExpired);
-
         if (wordsLabel != null) {
             wordsLabel.textProperty().bind(Bindings.concat("Words: ", wordsTypedProperty));
         }
     }
 
-    private void timerExpired() {
-        inputField.setDisable(true);
-        gameTimer.stop();
-        gameOverLabel.setVisible(true);
-        pressEnterLabel.setVisible(true);
-
-        if (startButton != null) {
-            startButton.setDisable(false);
-        }
-
-        // Create listener and store it in the field
-        enterListener = event -> {
-            if (event.getCode() == KeyCode.ENTER) {
-                // Remove listener
-                inputField.getScene().removeEventFilter(KeyEvent.KEY_PRESSED, enterListener);
-                enterListener = null;
-
-                // Proceed to results
-                onTestResult();
-            }
-        };
-
-        inputField.getScene().addEventFilter(KeyEvent.KEY_PRESSED, enterListener);
-    }
-
-    // Setter voor GameEndListener
+    // Setter for GameEndListener
     public void setGameEndListener(GameEndListener listener) {
         this.gameEndListener = listener;
     }
 
-    // Verstuur score naar backend en navigeer naar resultaatscherm
+    // Trigger end-of-game, send end request to backend, notify listener
     @FXML
     private void onTestResult() {
-        ScoreCalculationRequest request = new ScoreCalculationRequest();
-        request.setGameMode("TYPING");
-        request.setSuccessfulWords(succesfulWords);
-        request.setMissedWords(missedWords);
-        request.setSurvivalTime(timerConfig.getDefaultTime());
+        if (sessionId == null)
+            return; // safety check
 
-        backendService.calculateScore(request).thenAccept(response -> {
+        backendService.endGame(sessionId).thenAccept(response -> {
             if (response != null && gameEndListener != null) {
                 runOnFxThread(() -> gameEndListener.onGameEnd(response));
             }
         });
     }
 
+    // Cleanup any remaining event listeners (Enter key)
     public void cleanup() {
         if (enterListener != null && inputField.getScene() != null) {
             inputField.getScene().removeEventFilter(KeyEvent.KEY_PRESSED, enterListener);

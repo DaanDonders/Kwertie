@@ -1,12 +1,14 @@
 package com.kwertie.controller;
 
 import com.kwertie.api.dto.ApiResponse;
+import com.kwertie.api.dto.ScoreCalculationResponse;
 import com.kwertie.api.dto.game.GameStartRequest;
 import com.kwertie.api.dto.game.GameUpdate;
 import com.kwertie.api.dto.game.WordSubmitRequest;
 import com.kwertie.game.Enums.Difficulty;
 import com.kwertie.game.Enums.GameMode;
 import com.kwertie.game.session.GameSession;
+import com.kwertie.score.Score;
 import com.kwertie.service.GameService;
 
 import io.javalin.Javalin;
@@ -25,9 +27,9 @@ public class GameController {
 
     public void registerRoutes(Javalin app) {
 
-        app.post("/game/start", startGame);
-        app.post("/game/submit", submitWord);
-        app.post("/game/end", endGame);
+        app.post("/api/game/start", startGame);
+        app.post("/api/game/submit", submitWord);
+        app.post("/api/game/end", endGame);
     }
 
     private final Handler startGame = ctx -> {
@@ -41,7 +43,7 @@ public class GameController {
             return;
         }
 
-        var response = gameService.startGame(mode, Difficulty.valueOf(request.getDifficulty()));
+        GameUpdate response = gameService.startGame(mode, Difficulty.valueOf(request.getDifficulty()));
 
         ctx.json(new ApiResponse<>(response, "Game started"));
     };
@@ -58,7 +60,7 @@ public class GameController {
             GameUpdate response = gameService.submitWord(sessionId, request.getTypedWord());
 
             // If time is up, indicate game over
-            if (session.getRemainingTime() <= 0) {
+            if (session.isGameOver()) {
                 ctx.json(new ApiResponse<>(response, "Game over"));
                 return;
             }
@@ -78,8 +80,12 @@ public class GameController {
 
         UUID sessionId = UUID.fromString(sessionIdParam);
 
-        var result = gameService.endSession(sessionId);
+        Score score = gameService.endSession(sessionId);
 
-        ctx.json(new ApiResponse<>(result, "Game finished"));
+        ScoreCalculationResponse response = new ScoreCalculationResponse(
+                score.getValue(),
+                score.getBreakdown());
+
+        ctx.json(new ApiResponse<>(response, "Game finished"));
     };
 }

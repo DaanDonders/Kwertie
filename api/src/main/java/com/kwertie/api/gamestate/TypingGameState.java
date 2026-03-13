@@ -1,4 +1,10 @@
 package com.kwertie.api.gamestate;
 
-public record TypingGameState(String currentWord, int remainingTime) implements GameState {
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+public record TypingGameState(
+                @JsonProperty("currentWord") String currentWord,
+                @JsonProperty("remainingTime") int remainingTime,
+                @JsonProperty("gameEndsAt") long gameEndsAt) implements GameState {
+        // record automatically provides getters
 }

@@ -6,6 +6,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -17,6 +18,9 @@ import com.kwertie.api.dto.ScoreCalculationRequest;
 import com.kwertie.api.dto.ScoreCalculationResponse;
 import com.kwertie.api.dto.SubmitScoreRequest;
 import com.kwertie.api.dto.WordListResponse;
+import com.kwertie.api.dto.game.GameStartRequest;
+import com.kwertie.api.dto.game.GameUpdate;
+import com.kwertie.api.dto.game.WordSubmitRequest;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameMode;
 
@@ -75,6 +79,30 @@ public class BackendService {
                 });
     }
 
+    // ========================
+    // Typing Game
+    // ========================
+
+    public CompletableFuture<GameUpdate> startGame(GameStartRequest request) {
+        return post("/game/start", request,
+                new TypeReference<ApiResponse<GameUpdate>>() {
+                });
+    }
+
+    public CompletableFuture<GameUpdate> submitWord(WordSubmitRequest request) {
+        return post("/game/submit", request,
+                new TypeReference<ApiResponse<GameUpdate>>() {
+                });
+    }
+
+    public CompletableFuture<ScoreCalculationResponse> endGame(UUID sessionId) {
+
+        String endpoint = "/game/end?sessionId=" + sessionId;
+
+        return post(endpoint, null,
+                new TypeReference<ApiResponse<ScoreCalculationResponse>>() {
+                });
+    }
     // ========================
     // Leaderboard
     // ========================

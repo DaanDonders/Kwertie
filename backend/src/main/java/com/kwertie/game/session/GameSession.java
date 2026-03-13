@@ -17,4 +17,6 @@ public interface GameSession {
     GameStats getStats();
 
     boolean submitWord(String typedWord) throws SQLException;
+
+    boolean isGameOver();
 }

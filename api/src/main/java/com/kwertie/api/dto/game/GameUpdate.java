@@ -10,16 +10,21 @@ public class GameUpdate {
     private boolean correct;
     private GameState gameState;
     private int score;
+    private boolean gameOver;
+
+    public GameUpdate() {
+    }
 
     public GameUpdate(UUID sessionId,
             boolean correct,
             GameState gameState,
-            int score) {
+            int score, boolean gameOver) {
 
         this.sessionId = sessionId;
         this.correct = correct;
         this.gameState = gameState;
         this.score = score;
+        this.gameOver = gameOver;
     }
 
     public UUID getSessionId() {
@@ -36,5 +41,9 @@ public class GameUpdate {
 
     public int getScore() {
         return score;
+    }
+
+    public boolean isGameOver() {
+        return gameOver;
     }
 }
