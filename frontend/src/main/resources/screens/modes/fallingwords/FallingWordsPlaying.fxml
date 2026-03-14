@@ -6,5 +6,10 @@
 <VBox xmlns:fx="http://javafx.com/fxml"
   spacing="20" alignment="CENTER">
 
-  <Label fx:id="placeholderLabel" text="" />
+  <Label 
+  fx:id="placeholderLabel" 
+  text=""
+  wrapText="true"
+  maxWidth="1000"
+  styleClass="app-text-wrap" />
 </VBox>
