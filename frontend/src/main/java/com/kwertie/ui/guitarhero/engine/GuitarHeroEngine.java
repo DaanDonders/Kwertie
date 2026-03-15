@@ -88,8 +88,6 @@ public class GuitarHeroEngine {
     private void spawnRandomLetter() {
         int laneIndex = random.nextInt(4); // 0-3
         char letter = (char) ('A' + random.nextInt(26)); // A-Z
-
-        System.out.println(letter);
         FallingLetter note = new FallingLetter(letter, laneIndex, 0.0);
         lanes.get(laneIndex).getLetters().add(note);
     }
