@@ -86,6 +86,7 @@ public class GuitarHeroController extends BaseController {
         hitZone.setOnKeyTyped(event -> {
             char typed = event.getCharacter().charAt(0);
             HitResult result = engine.handleInput(typed);
+            updateMisses(engine.getState().getMisses());
             applyFeedback(result);
         });
     }

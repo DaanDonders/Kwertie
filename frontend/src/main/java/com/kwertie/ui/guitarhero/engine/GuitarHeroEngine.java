@@ -110,7 +110,6 @@ public class GuitarHeroEngine {
             while (iter.hasNext()) {
                 FallingLetter note = iter.next();
                 double pos = note.getPosition(); // normalized 0.0 - 1.0
-
                 if (pos >= settings.getHitWindowStart() && pos <= settings.getHitWindowEnd()) {
                     if (Character.toUpperCase(input) == note.getLetter()) {
                         iter.remove();
@@ -119,7 +118,7 @@ public class GuitarHeroEngine {
                 }
             }
         }
-
+        misses = misses + 1;
         return HitResult.MISS;
     }
 
