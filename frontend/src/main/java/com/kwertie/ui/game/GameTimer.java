@@ -49,10 +49,12 @@ public class GameTimer {
 
     public void applyTimeReward() {
         timeLeft.set(Math.max(0, timeLeft.get() + config.getCorrectInputAddition()));
+        System.out.println("time left apply reward time: " + timeLeft);
     }
 
     public void applyTimePenalty() {
         timeLeft.set(Math.max(0, timeLeft.get() - config.getWrongInputDeduction()));
+        System.out.println("time left penalty time: " + timeLeft);
     }
 
     public IntegerProperty timeLeftProperty() {
