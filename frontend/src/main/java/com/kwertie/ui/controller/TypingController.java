@@ -113,6 +113,7 @@ public class TypingController extends BaseController {
             succesfulWords++;
             wordsTypedProperty.set(succesfulWords);
             wordLabel.getStyleClass().add("word-correct");
+            gameTimer.applyTimeReward();
 
             // Korte pauze en laad nieuw woord
             PauseTransition pause = new PauseTransition(Duration.millis(300));

@@ -47,6 +47,10 @@ public class GameTimer {
         timeLeft.set(config.getDefaultTime());
     }
 
+    public void applyTimeReward() {
+        timeLeft.set(Math.max(0, timeLeft.get() + config.getCorrectInputAddition()));
+    }
+
     public void applyTimePenalty() {
         timeLeft.set(Math.max(0, timeLeft.get() - config.getWrongInputDeduction()));
     }
