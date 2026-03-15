@@ -57,18 +57,13 @@ public class GuitarHeroEngine {
                 FallingLetter note = iter.next();
                 double newPos = note.getPosition() + settings.getBaseSpeed() * deltaTime;
                 note.setPosition(newPos);
-                // miss detecnetion if note is typed before window start
-                // moet nog gemaakt worden
 
                 // Miss detection if note passes hit window end
                 if (newPos >= settings.getHitWindowEnd()) {
                     iter.remove();
                     misses++;
+                    checkGameEnd(misses);
 
-                    System.out.println(misses);
-                    if (misses >= settings.getMaxMisses()) {
-                        gameOver = true;
-                    }
                 }
 
                 // Also fail if note reaches bottom
@@ -93,6 +88,8 @@ public class GuitarHeroEngine {
     private void spawnRandomLetter() {
         int laneIndex = random.nextInt(4); // 0-3
         char letter = (char) ('A' + random.nextInt(26)); // A-Z
+
+        System.out.println(letter);
         FallingLetter note = new FallingLetter(letter, laneIndex, 0.0);
         lanes.get(laneIndex).getLetters().add(note);
     }
@@ -118,7 +115,8 @@ public class GuitarHeroEngine {
                 }
             }
         }
-        misses = misses + 1;
+        misses++;
+        checkGameEnd(misses);
         return HitResult.MISS;
     }
 
@@ -132,4 +130,12 @@ public class GuitarHeroEngine {
     public boolean isGameOver() {
         return gameOver;
     }
+
+    private void checkGameEnd(int misses) {
+        if (misses >= settings.getMaxMisses()) {
+            gameOver = true;
+            System.out.println("game over!");
+        }
+    }
+
 }

@@ -10,6 +10,7 @@
    Falling letters styling
 -------------------------------*/
 .falling-letter {
+    -fx-font-family: "Exo 2";
     -fx-text-fill: #00F5FF;
     -fx-font-size: 28px;
     -fx-font-weight: bold;

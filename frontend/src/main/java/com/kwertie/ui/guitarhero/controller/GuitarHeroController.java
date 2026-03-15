@@ -10,7 +10,6 @@ import com.kwertie.ui.guitarhero.model.FallingLetter;
 import com.kwertie.ui.guitarhero.model.GameState;
 import com.kwertie.ui.guitarhero.model.HitResult;
 import com.kwertie.ui.guitarhero.model.Lane;
-
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -45,7 +44,6 @@ public class GuitarHeroController extends BaseController {
     private GuitarHeroSettings settings;
     private AnimationTimer gameLoop;
     private List<Label>[] laneLabels;
-    private int initialMisses = 0;
     // ---------- Timing ----------
 
     private long lastUpdate = 0;
@@ -111,7 +109,7 @@ public class GuitarHeroController extends BaseController {
 
             for (int j = 0; j < 10; j++) { // max 10 letters visible per lane, adjust as needed
                 Label label = new Label();
-                label.setStyle("-fx-text-fill: white; -fx-font-size: 24;");
+                label.getStyleClass().add("falling-letter");
                 label.setVisible(false);
                 lanePane.getChildren().add(label);
                 laneLabels[i].add(label);
@@ -185,6 +183,7 @@ public class GuitarHeroController extends BaseController {
 
     private void render(GameState state) {
         updateMisses(state.getMisses());
+        System.out.println(state.getMisses());
         updateHitZoneGlow(state);
         renderLetters(state);
 
