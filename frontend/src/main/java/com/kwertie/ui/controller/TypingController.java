@@ -155,6 +155,8 @@ public class TypingController extends BaseController {
                 flash.setOnFinished(evt -> {
                     // After flash, load the next word and remove the glow
                     wordLabel.setText(currentGameState.currentWord());
+                    updateWordLabelStyle(wordLabel.getText());
+
                     wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
                     inputField.requestFocus();
                 });
@@ -222,6 +224,7 @@ public class TypingController extends BaseController {
             return;
 
         wordLabel.setText(currentGameState.currentWord());
+        updateWordLabelStyle(wordLabel.getText());
 
         wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
         inputField.requestFocus();
@@ -269,6 +272,32 @@ public class TypingController extends BaseController {
                 runOnFxThread(() -> gameEndListener.onGameEnd(response));
             }
         });
+    }
+
+    private void updateWordLabelStyle(String word) {
+        wordLabel.getStyleClass().remove("game-word-label-small");
+
+        if (word != null && word.length() > 10) {
+            wordLabel.getStyleClass().add("game-word-label-small");
+            wordLabel.setWrapText(true);
+            wordLabel.setMaxWidth(1000);
+        } else {
+            wordLabel.setWrapText(false);
+            wordLabel.setMaxWidth(Double.MAX_VALUE);
+        }
+    }
+
+    private void updateWordLabelStyle(String word) {
+        wordLabel.getStyleClass().remove("game-word-label-small");
+
+        if (word != null && word.length() > 10) {
+            wordLabel.getStyleClass().add("game-word-label-small");
+            wordLabel.setWrapText(true);
+            wordLabel.setMaxWidth(1000);
+        } else {
+            wordLabel.setWrapText(false);
+            wordLabel.setMaxWidth(Double.MAX_VALUE);
+        }
     }
 
     // Cleanup any remaining event listeners (Enter key)
