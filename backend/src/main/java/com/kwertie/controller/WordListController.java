@@ -2,10 +2,10 @@ package com.kwertie.controller;
 
 import java.util.List;
 
-import com.kwertie.api.dto.AddWordRequest;
-import com.kwertie.api.dto.AddWordResponse;
 import com.kwertie.api.dto.ApiResponse;
-import com.kwertie.api.dto.WordListResponse;
+import com.kwertie.api.dto.wordlist.AddWordRequest;
+import com.kwertie.api.dto.wordlist.AddWordResponse;
+import com.kwertie.api.dto.wordlist.WordListResponse;
 import com.kwertie.database.DatabaseManager;
 import com.kwertie.repository.WordListRepository;
 import com.kwertie.service.WordListService;

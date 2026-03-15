@@ -4,11 +4,11 @@ import java.util.List;
 import java.util.UUID;
 
 import com.kwertie.api.dto.ApiResponse;
-import com.kwertie.api.dto.LeaderboardEntry;
-import com.kwertie.api.dto.LeaderboardResponse;
-import com.kwertie.api.dto.SubmitScoreRequest;
+import com.kwertie.api.dto.leaderboard.LeaderboardEntry;
+import com.kwertie.api.dto.leaderboard.LeaderboardResponse;
+import com.kwertie.api.dto.leaderboard.SubmitScoreRequest;
 import com.kwertie.database.DatabaseManager;
-import com.kwertie.game.Enums.Difficulty;
+import com.kwertie.game.enums.Difficulty;
 import com.kwertie.game.session.GameSession;
 import com.kwertie.repository.LeaderboardRepository;
 import com.kwertie.service.GameService;

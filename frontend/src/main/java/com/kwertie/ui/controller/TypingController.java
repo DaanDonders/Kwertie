@@ -5,7 +5,7 @@ import java.util.UUID;
 
 import com.kwertie.api.dto.game.GameStartRequest;
 import com.kwertie.api.dto.game.WordSubmitRequest;
-import com.kwertie.api.gamestate.TypingGameState;
+import com.kwertie.api.gamestate.typing.TypingGameState;
 import com.kwertie.ui.application.GameEndListener;
 import com.kwertie.ui.application.NavigationManager;
 import com.kwertie.ui.domain.GameModeConfig;
@@ -272,19 +272,6 @@ public class TypingController extends BaseController {
                 runOnFxThread(() -> gameEndListener.onGameEnd(response));
             }
         });
-    }
-
-    private void updateWordLabelStyle(String word) {
-        wordLabel.getStyleClass().remove("game-word-label-small");
-
-        if (word != null && word.length() > 10) {
-            wordLabel.getStyleClass().add("game-word-label-small");
-            wordLabel.setWrapText(true);
-            wordLabel.setMaxWidth(1000);
-        } else {
-            wordLabel.setWrapText(false);
-            wordLabel.setMaxWidth(Double.MAX_VALUE);
-        }
     }
 
     private void updateWordLabelStyle(String word) {

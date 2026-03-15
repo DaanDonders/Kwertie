@@ -3,10 +3,10 @@ package com.kwertie.ui.controller;
 import java.util.List;
 import java.util.UUID;
 
-import com.kwertie.api.dto.LeaderboardEntry;
-import com.kwertie.api.dto.LeaderboardResponse;
-import com.kwertie.api.dto.ScoreCalculationResponse;
-import com.kwertie.api.dto.SubmitScoreRequest;
+import com.kwertie.api.dto.leaderboard.LeaderboardEntry;
+import com.kwertie.api.dto.leaderboard.LeaderboardResponse;
+import com.kwertie.api.dto.leaderboard.SubmitScoreRequest;
+import com.kwertie.api.dto.score.ScoreCalculationResponse;
 import com.kwertie.ui.LeaderboardRow;
 
 import javafx.application.Platform;

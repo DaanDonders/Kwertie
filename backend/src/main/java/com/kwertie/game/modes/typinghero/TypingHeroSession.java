@@ -1,16 +1,18 @@
-package com.kwertie.game.session;
+package com.kwertie.game.modes.typinghero;
 
 import java.util.UUID;
 
 import com.kwertie.api.gamestate.GameState;
-import com.kwertie.game.Enums.Difficulty;
-import com.kwertie.game.Enums.GameMode;
+import com.kwertie.game.enums.Difficulty;
+import com.kwertie.game.enums.GameMode;
+import com.kwertie.game.session.GameSession;
+import com.kwertie.game.session.GameStats;
 
-public class LetterHeroSession implements GameSession {
+public class TypingHeroSession implements GameSession {
 
     private final UUID sessionId;
 
-    public LetterHeroSession(UUID sessionId) {
+    public TypingHeroSession(UUID sessionId) {
         this.sessionId = sessionId;
     }
 

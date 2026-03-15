@@ -1,5 +1,6 @@
 package com.kwertie.ui.controller;
 
+import com.kwertie.api.dto.wordlist.AddWordRequest;
 import com.kwertie.ui.application.NavigationManager;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameMode;
@@ -8,8 +9,6 @@ import com.kwertie.ui.infrastructure.BackendService;
 import javafx.util.Duration;
 
 import java.util.Arrays;
-
-import com.kwertie.api.dto.AddWordRequest;
 
 import javafx.animation.ScaleTransition;
 import javafx.collections.FXCollections;

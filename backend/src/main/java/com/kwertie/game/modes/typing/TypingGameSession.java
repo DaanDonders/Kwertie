@@ -1,13 +1,15 @@
-package com.kwertie.game.session;
+package com.kwertie.game.modes.typing;
 
 import java.sql.SQLException;
 import java.util.UUID;
 
 import com.kwertie.api.gamestate.GameState;
-import com.kwertie.api.gamestate.TypingGameState;
-import com.kwertie.game.Enums.Difficulty;
-import com.kwertie.game.Enums.GameMode;
-import com.kwertie.game.config.TypingConfig;
+import com.kwertie.api.gamestate.typing.TypingGameState;
+import com.kwertie.game.enums.Difficulty;
+import com.kwertie.game.enums.GameMode;
+import com.kwertie.game.config.typing.TypingConfig;
+import com.kwertie.game.session.GameSession;
+import com.kwertie.game.session.GameStats;
 import com.kwertie.game.word.WordProvider;
 
 public class TypingGameSession implements GameSession {

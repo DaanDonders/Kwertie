@@ -3,9 +3,9 @@ package com.kwertie.service;
 import java.sql.SQLException;
 import java.util.List;
 
-import com.kwertie.api.dto.LeaderboardEntry;
-import com.kwertie.api.dto.LeaderboardResponse;
-import com.kwertie.game.Enums.Difficulty;
+import com.kwertie.api.dto.leaderboard.LeaderboardEntry;
+import com.kwertie.api.dto.leaderboard.LeaderboardResponse;
+import com.kwertie.game.enums.Difficulty;
 import com.kwertie.repository.LeaderboardRepository;
 
 public class LeaderboardService {

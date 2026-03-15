@@ -1,8 +1,8 @@
 package com.kwertie.service;
 
 import com.kwertie.api.dto.game.GameUpdate;
-import com.kwertie.game.Enums.Difficulty;
-import com.kwertie.game.Enums.GameMode;
+import com.kwertie.game.enums.Difficulty;
+import com.kwertie.game.enums.GameMode;
 import com.kwertie.game.session.GameSession;
 import com.kwertie.game.session.GameSessionFactory;
 import com.kwertie.game.word.WordProvider;

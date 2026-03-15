@@ -1,8 +1,8 @@
-package com.kwertie.game.Enums;
+package com.kwertie.game.enums;
 
 import java.util.Map;
 
-import com.kwertie.game.config.TypingConfig;
+import com.kwertie.game.config.typing.TypingConfig;
 
 public enum TypingDifficultyPreset {
     EASY(60,

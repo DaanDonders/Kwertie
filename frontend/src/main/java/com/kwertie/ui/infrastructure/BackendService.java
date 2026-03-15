@@ -10,17 +10,17 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.kwertie.api.dto.AddWordRequest;
-import com.kwertie.api.dto.AddWordResponse;
 import com.kwertie.api.dto.ApiResponse;
-import com.kwertie.api.dto.LeaderboardResponse;
-import com.kwertie.api.dto.ScoreCalculationRequest;
-import com.kwertie.api.dto.ScoreCalculationResponse;
-import com.kwertie.api.dto.SubmitScoreRequest;
-import com.kwertie.api.dto.WordListResponse;
 import com.kwertie.api.dto.game.GameStartRequest;
 import com.kwertie.api.dto.game.GameUpdate;
 import com.kwertie.api.dto.game.WordSubmitRequest;
+import com.kwertie.api.dto.leaderboard.LeaderboardResponse;
+import com.kwertie.api.dto.leaderboard.SubmitScoreRequest;
+import com.kwertie.api.dto.score.ScoreCalculationRequest;
+import com.kwertie.api.dto.score.ScoreCalculationResponse;
+import com.kwertie.api.dto.wordlist.AddWordRequest;
+import com.kwertie.api.dto.wordlist.AddWordResponse;
+import com.kwertie.api.dto.wordlist.WordListResponse;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameMode;
 

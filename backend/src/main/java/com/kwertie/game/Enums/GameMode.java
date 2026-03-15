@@ -1,4 +1,4 @@
-package com.kwertie.game.Enums;
+package com.kwertie.game.enums;
 
 public enum GameMode {
     TYPING,

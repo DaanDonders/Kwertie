@@ -1,6 +1,6 @@
 package com.kwertie.game.word;
 
-import com.kwertie.game.config.TypingConfig;
+import com.kwertie.game.config.typing.TypingConfig;
 import com.kwertie.repository.WordListRepository;
 
 import java.sql.SQLException;

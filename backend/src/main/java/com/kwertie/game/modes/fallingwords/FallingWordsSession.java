@@ -1,10 +1,12 @@
-package com.kwertie.game.session;
+package com.kwertie.game.modes.fallingwords;
 
 import java.util.UUID;
 
 import com.kwertie.api.gamestate.GameState;
-import com.kwertie.game.Enums.Difficulty;
-import com.kwertie.game.Enums.GameMode;
+import com.kwertie.game.enums.Difficulty;
+import com.kwertie.game.enums.GameMode;
+import com.kwertie.game.session.GameSession;
+import com.kwertie.game.session.GameStats;
 
 public class FallingWordsSession implements GameSession {
 

@@ -1,4 +1,4 @@
-package com.kwertie.api.dto;
+package com.kwertie.api.dto.leaderboard;
 
 import java.util.List;
 

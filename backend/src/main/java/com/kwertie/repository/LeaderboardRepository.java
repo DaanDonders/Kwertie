@@ -4,8 +4,8 @@ import java.sql.*;
 import java.util.*;
 import javax.sql.DataSource;
 
-import com.kwertie.api.dto.LeaderboardEntry;
-import com.kwertie.game.Enums.Difficulty;
+import com.kwertie.api.dto.leaderboard.LeaderboardEntry;
+import com.kwertie.game.enums.Difficulty;
 
 public class LeaderboardRepository {
 

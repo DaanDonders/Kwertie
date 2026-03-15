@@ -4,8 +4,8 @@ import java.sql.SQLException;
 import java.util.UUID;
 
 import com.kwertie.api.gamestate.GameState;
-import com.kwertie.game.Enums.Difficulty;
-import com.kwertie.game.Enums.GameMode;
+import com.kwertie.game.enums.Difficulty;
+import com.kwertie.game.enums.GameMode;
 
 public interface GameSession {
 

@@ -1,12 +1,12 @@
 package com.kwertie.controller;
 
 import com.kwertie.api.dto.ApiResponse;
-import com.kwertie.api.dto.ScoreCalculationResponse;
 import com.kwertie.api.dto.game.GameStartRequest;
 import com.kwertie.api.dto.game.GameUpdate;
 import com.kwertie.api.dto.game.WordSubmitRequest;
-import com.kwertie.game.Enums.Difficulty;
-import com.kwertie.game.Enums.GameMode;
+import com.kwertie.api.dto.score.ScoreCalculationResponse;
+import com.kwertie.game.enums.Difficulty;
+import com.kwertie.game.enums.GameMode;
 import com.kwertie.game.session.GameSession;
 import com.kwertie.score.Score;
 import com.kwertie.service.GameService;

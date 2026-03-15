@@ -1,6 +1,7 @@
-package com.kwertie.api.gamestate;
+package com.kwertie.api.gamestate.typing;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.kwertie.api.gamestate.GameState;
 
 public record TypingGameState(
                 @JsonProperty("currentWord") String currentWord,

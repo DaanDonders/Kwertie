@@ -1,6 +1,6 @@
 package com.kwertie.ui.application;
 
-import com.kwertie.api.dto.ScoreCalculationResponse;
+import com.kwertie.api.dto.score.ScoreCalculationResponse;
 
 /**
  * GameEndListener

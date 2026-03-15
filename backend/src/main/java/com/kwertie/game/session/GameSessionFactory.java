@@ -3,11 +3,14 @@ package com.kwertie.game.session;
 import java.sql.SQLException;
 import java.util.UUID;
 
-import com.kwertie.game.Enums.Difficulty;
-import com.kwertie.game.Enums.GameMode;
+import com.kwertie.game.enums.Difficulty;
+import com.kwertie.game.enums.GameMode;
 import com.kwertie.game.config.GameConfig;
 import com.kwertie.game.config.GameConfigFactory;
-import com.kwertie.game.config.TypingConfig;
+import com.kwertie.game.config.typing.TypingConfig;
+import com.kwertie.game.modes.fallingwords.FallingWordsSession;
+import com.kwertie.game.modes.typing.TypingGameSession;
+import com.kwertie.game.modes.typinghero.TypingHeroSession;
 import com.kwertie.game.word.WordProvider;
 
 public class GameSessionFactory {
@@ -36,7 +39,7 @@ public class GameSessionFactory {
                 new FallingWordsSession(sessionId);
 
             case LETTER_HERO ->
-                new LetterHeroSession(sessionId);
+                new TypingHeroSession(sessionId);
         };
     }
 }
