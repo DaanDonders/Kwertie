@@ -7,7 +7,6 @@ import com.kwertie.ui.application.GameEndListener;
 import com.kwertie.ui.application.NavigationManager;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameModeConfig;
-
 import com.kwertie.ui.game.GameTimer;
 import com.kwertie.ui.game.GameTimerConfig;
 
@@ -138,6 +137,7 @@ public class TypingController extends BaseController {
 
         currentWord = wordList.get(counter).trim();
         wordLabel.setText(currentWord);
+        updateWordLabelStyle(currentWord);
         wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
         inputField.requestFocus();
     }
@@ -174,6 +174,7 @@ public class TypingController extends BaseController {
 
         currentWord = wordList.get(counter).trim();
         wordLabel.setText(currentWord);
+        updateWordLabelStyle(currentWord);
         wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
 
         gameTimer.startTimer();
@@ -200,6 +201,7 @@ public class TypingController extends BaseController {
 
         currentWord = wordList.get(counter);
         wordLabel.setText(currentWord);
+        updateWordLabelStyle(currentWord);
         wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
 
         inputField.setDisable(true);
@@ -266,6 +268,20 @@ public class TypingController extends BaseController {
         });
     }
 
+    private void updateWordLabelStyle(String word) {
+        wordLabel.getStyleClass().remove("game-word-label-small");
+
+        if (word != null && word.length() > 10) {
+            wordLabel.getStyleClass().add("game-word-label-small");
+            wordLabel.setWrapText(true);
+            wordLabel.setMaxWidth(1000);
+        } else {
+            wordLabel.setWrapText(false);
+            wordLabel.setMaxWidth(Double.MAX_VALUE);
+        }
+    }
+
+
     public void cleanup() {
         if (enterListener != null && inputField.getScene() != null) {
             inputField.getScene().removeEventFilter(KeyEvent.KEY_PRESSED, enterListener);
@@ -273,3 +289,5 @@ public class TypingController extends BaseController {
         }
     }
 }
+
+

@@ -1,42 +1,63 @@
 package com.kwertie.service;
 
-import com.kwertie.service.WordListService;
 import com.kwertie.repository.WordListRepository;
 
-import java.util.Comparator;
-import java.util.List;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 
-//Class die zorgt voor logica voor sorteren van lijst
-//Uitbreidingen mogelijk in aparte module, voor nu in service gelaten.
+/**
+ * WordListService
+ *
+ * Service-laag:
+ * - Beheert de logica rondom woordenlijsten
+ * - Roept de repository aan voor database operaties
+ * - Kan woorden sorteren of randomiseren
+ */
 public class WordListService {
 
-    WordListRepository wordListRepository = new WordListRepository();
-    private final List<String> wordList = wordListRepository.getAllWords();
+    private final WordListRepository wordListRepository;
 
-    public List<String> getAllWordsAscending() {
-        List<String> wordsSmallBig = new ArrayList<>(wordList);
-        wordsSmallBig.sort(Comparator.comparingInt(String::length));
-
-        return wordsSmallBig;
+    public WordListService(WordListRepository wordListRepository) {
+        this.wordListRepository = wordListRepository;
     }
 
-    // method sorteert lijst van moeilijk naar makkelijk
-    public List<String> getAllWordsDescending() {
-        List<String> wordsBigSmall = new ArrayList<>(wordList);
-        wordsBigSmall.sort(Comparator.comparingInt(String::length).reversed());
-
-        return wordsBigSmall;
+    /**
+     * Haalt alle woorden op uit de database en sorteert van kort naar lang
+     */
+    public List<String> getAllWordsAscending() throws SQLException {
+        List<String> wordList = wordListRepository.getAllWords();
+        List<String> sorted = new ArrayList<>(wordList);
+        sorted.sort(Comparator.comparingInt(String::length));
+        return sorted;
     }
 
-    public List<String> getAllWordsRandom() {
-        List<String> wordsRandom = new ArrayList<>(wordList);
-        Collections.shuffle(wordsRandom);
-        return wordsRandom;
+    /**
+     * Haalt alle woorden op uit de database en sorteert van lang naar kort
+     */
+    public List<String> getAllWordsDescending() throws SQLException {
+        List<String> wordList = wordListRepository.getAllWords();
+        List<String> sorted = new ArrayList<>(wordList);
+        sorted.sort(Comparator.comparingInt(String::length).reversed());
+        return sorted;
     }
 
-    public void postWordService(String word){
+    /**
+     * Haalt alle woorden op uit de database en geeft een willekeurige volgorde
+     */
+    public List<String> getAllWordsRandom() throws SQLException {
+        List<String> wordList = wordListRepository.getAllWords();
+        List<String> shuffled = new ArrayList<>(wordList);
+        Collections.shuffle(shuffled);
+        return shuffled;
+    }
+
+    /**
+     * Voegt een nieuw woord toe aan de database
+     */
+    public void postWord(String word) throws SQLException {
         wordListRepository.postWordDB(word);
     }
 }

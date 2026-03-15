@@ -3,21 +3,30 @@ package com.kwertie.api.dto;
 import java.util.List;
 
 public class LeaderboardResponse {
-
-    private List<LeaderboardEntryResponse> entries;
+    private int playerRank;
+    private List<LeaderboardEntry> leaderboard;
 
     public LeaderboardResponse() {
     }
 
-    public LeaderboardResponse(List<LeaderboardEntryResponse> entries) {
-        this.entries = entries;
+    public LeaderboardResponse(int playerRank, List<LeaderboardEntry> leaderboard) {
+        this.playerRank = playerRank;
+        this.leaderboard = leaderboard;
     }
 
-    public List<LeaderboardEntryResponse> getEntries() {
-        return entries;
+    public int getPlayerRank() {
+        return playerRank;
     }
 
-    public void setEntries(List<LeaderboardEntryResponse> entries) {
-        this.entries = entries;
+    public List<LeaderboardEntry> getLeaderboard() {
+        return leaderboard;
+    }
+
+    public void setPlayerRank(int playerRank) {
+        this.playerRank = playerRank;
+    }
+
+    public void setLeaderboard(List<LeaderboardEntry> leaderboard) {
+        this.leaderboard = leaderboard;
     }
 }

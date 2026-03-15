@@ -15,6 +15,9 @@
     -fx-text-fill: #d1faff;
     -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.5), 10, 0.4, 0, 0);
 }
+.game-word-label-small {
+    -fx-font-size: 31px;
+}
 
 /* Game input */
 .game-input {
@@ -84,3 +87,4 @@
     -fx-font-size: 24px;
     -fx-text-fill: #9bfcff;
 }
+

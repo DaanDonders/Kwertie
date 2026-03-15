@@ -42,66 +42,74 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 240, 255, 0.35), 30, 0.2, 0, 0);
 }
 
-/* LISTVIEW CONTAINER */
-.leaderboard-list {
+/* TABLE CONTAINER */
+.leaderboard-table {
     -fx-background-color: rgba(0, 10, 20, 0.35);
     -fx-border-color: #00f6ff;
     -fx-border-width: 2;
     -fx-border-radius: 8;
     -fx-background-radius: 8;
 
-    /* neon glow */
+    -fx-table-cell-border-color: transparent;
+
     -fx-effect: dropshadow(gaussian, rgba(0, 255, 255, 0.6), 20, 0.4, 0, 0);
 }
 
 
-/* REMOVE DEFAULT WHITE BACKGROUND */
-.leaderboard-list .viewport {
+/* REMOVE INTERNAL BACKGROUNDS */
+.leaderboard-table .virtual-flow,
+.leaderboard-table .clipped-container,
+.leaderboard-table .viewport {
     -fx-background-color: transparent;
 }
 
 
-/* LIST ITEMS */
-.leaderboard-list .list-cell {
-    -fx-background-color: transparent;
-    -fx-text-fill: #b8fdff;
+/* HEADER */
+.leaderboard-table .column-header-background,
+.leaderboard-table .column-header {
+    -fx-background-color: null;
+}
 
+.leaderboard-table .column-header .label {
+    -fx-text-fill: #00f6ff;
+    -fx-font-family: "Orbitron";
+    -fx-font-size: 14px;
+}
+
+
+/* ROWS */
+.leaderboard-table .table-row-cell {
+    -fx-background-color: transparent;
+}
+
+
+/* CELLS */
+.leaderboard-table .table-cell {
+    -fx-background-color: transparent;
+
+    -fx-text-fill: #b8fdff;
     -fx-font-family: "Orbitron";
     -fx-font-size: 16px;
 
-    -fx-padding: 12 20 12 20;
-
-    /* subtle divider */
-    -fx-border-color: rgba(0, 255, 255, 0.15);
-    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 20;
 }
 
 
-/* HOVER EFFECT */
-.leaderboard-list .list-cell:hover {
-    -fx-background-color: rgba(0, 255, 255, 0.08);
+/* REMOVE SCROLLBARS */
+.leaderboard-table .virtual-flow .scroll-bar {
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+    -fx-opacity: 0;
 }
 
 
-/* SELECTED ITEM */
-.leaderboard-list .list-cell:selected {
-    -fx-background-color: rgba(0, 255, 255, 0.18);
+/* PLAYER ROW */
+.player-row {
+    -fx-background-color: rgba(0, 255, 255, 0.15);
+    -fx-effect: dropshadow(gaussian, #00f6ff, 18, 0.7, 0, 0);
+}
+
+.player-row .table-cell {
     -fx-text-fill: white;
-
-    -fx-effect: dropshadow(gaussian, #00f6ff, 12, 0.6, 0, 0);
-}
-
-
-/* SCROLLBAR (TRON STYLE) */
-.leaderboard-list .scroll-bar:vertical {
-    -fx-background-color: transparent;
-}
-
-.leaderboard-list .scroll-bar .thumb {
-    -fx-background-color: rgba(0, 255, 255, 0.5);
-    -fx-background-radius: 6;
-}
-
-.leaderboard-list .scroll-bar .track {
-    -fx-background-color: rgba(0, 255, 255, 0.05);
+    -fx-font-weight: bold;
 }

@@ -1,14 +1,23 @@
 package com.kwertie.ui.controller;
 
-import com.kwertie.api.dto.LeaderboardEntryResponse;
+import java.util.List;
+
+import com.kwertie.api.dto.LeaderboardEntry;
+import com.kwertie.api.dto.LeaderboardResponse;
 import com.kwertie.api.dto.ScoreCalculationResponse;
+import com.kwertie.api.dto.SubmitScoreRequest;
+import com.kwertie.ui.LeaderboardRow;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.KeyCode;
 
 /**
@@ -33,6 +42,14 @@ public class TypingResultController extends BaseController {
     private Label usernameErrorLabel;
     @FXML
     private ListView<String> leaderboardList;
+    @FXML
+    private TableView<LeaderboardRow> leaderboardTable;
+    @FXML
+    private TableColumn<LeaderboardRow, Integer> rankColumn;
+    @FXML
+    private TableColumn<LeaderboardRow, String> usernameColumn;
+    @FXML
+    private TableColumn<LeaderboardRow, Integer> scoreColumn;
 
     private ScoreCalculationResponse scoreResponse;
 
@@ -42,18 +59,9 @@ public class TypingResultController extends BaseController {
 
     @FXML
     public void initialize() {
-        // Update UI bij FXML-load
+        setupLeaderboardTable();
+        setupUsernameEnterKey();
         updateUI();
-
-        // Enter = submit
-        if (usernameField != null) {
-            usernameField.setOnKeyPressed(e -> {
-                if (e.getCode() == KeyCode.ENTER) {
-                    submitUsername();
-                }
-            });
-
-        }
     }
 
     // Injecteer backend response en update UI
@@ -78,39 +86,15 @@ public class TypingResultController extends BaseController {
 
     @FXML
     public void submitUsername() {
-        String username = (usernameField == null || usernameField.getText() == null)
-                ? ""
-                : usernameField.getText().trim().toUpperCase();
-
-        // Validatie: exact 3 letters
-        if (!username.matches("[a-zA-Z]{3}")) {
-            if (usernameErrorLabel != null) {
-                usernameErrorLabel.setText("Username must be exactly 3 letters.");
-                usernameErrorLabel.setVisible(true);
-            }
+        String username = usernameField.getText().trim().toUpperCase();
+        if (!validateUsername(username))
             return;
-        }
 
-        if (usernameErrorLabel != null) {
-            usernameErrorLabel.setVisible(false);
-        }
+        int score = (scoreResponse != null) ? scoreResponse.getScore() : 0;
 
-        // Score uit de response halen
-        int points = (scoreResponse != null) ? scoreResponse.getScore() : 0;
-
-        // Zorg dat backendService en navigation bestaan
-        if (backendService == null || navigation == null) {
-            if (usernameErrorLabel != null) {
-                usernameErrorLabel.setText("Internal error: backend/navigation not set.");
-                usernameErrorLabel.setVisible(true);
-            }
-            return;
-        }
-
-        // POST naar backend en pas daarna navigeren
-        backendService.submitScore(username, points)
-                .thenRun(() -> Platform.runLater(() -> {
-                }))
+        SubmitScoreRequest request = buildRequest(username, score);
+        backendService.submitScore(request)
+                .thenAccept(response -> Platform.runLater(() -> renderLeaderboard(response, username, score)))
                 .exceptionally(ex -> {
                     Platform.runLater(() -> {
                         if (usernameErrorLabel != null) {
@@ -124,27 +108,75 @@ public class TypingResultController extends BaseController {
 
         submitButton.setDisable(true);
         usernameField.setDisable(true);
-
-        loadLeaderboard();
     }
 
-    private void loadLeaderboard() {
-        backendService.getLeaderboard().thenAccept(entries -> {
-            Platform.runLater(() -> {
-                leaderboardList.getItems().clear();
+    private void setupLeaderboardTable() {
+        rankColumn.setCellValueFactory(new PropertyValueFactory<>("rank"));
+        usernameColumn.setCellValueFactory(new PropertyValueFactory<>("username"));
+        scoreColumn.setCellValueFactory(new PropertyValueFactory<>("score"));
 
-                for (int i = 0; i < entries.size(); i++) {
-                    LeaderboardEntryResponse e = entries.get(i);
+        leaderboardTable.setRowFactory(table -> new TableRow<>() {
+            @Override
+            protected void updateItem(LeaderboardRow row, boolean empty) {
+                super.updateItem(row, empty);
 
-                    leaderboardList.getItems().add(
-                            (i + 1) + ". " + e.getUsername() + " - " + e.getPoints());
+                if (row == null || empty || !row.isPlayer()) {
+                    getStyleClass().remove("player-row");
+                } else if (!getStyleClass().contains("player-row")) {
+                    getStyleClass().add("player-row");
                 }
-            });
-        }).exceptionally(ex -> {
-            ex.printStackTrace(); // ✅ zie errors in console
-            return null;
+            }
         });
+    }
 
-        leaderboardList.setVisible(true);
+    private void setupUsernameEnterKey() {
+        usernameField.setOnKeyPressed(e -> {
+            if (e.getCode() == KeyCode.ENTER) {
+                submitUsername();
+            }
+        });
+    }
+
+    private boolean validateUsername(String username) {
+        if (!username.matches("[A-Z0-9]{3}")) {
+            usernameErrorLabel.setText("Username must be exactly 3 letters or numbers.");
+            usernameErrorLabel.setVisible(true);
+            return false;
+        }
+
+        usernameErrorLabel.setVisible(false);
+        return true;
+    }
+
+    private SubmitScoreRequest buildRequest(String username, int score) {
+        SubmitScoreRequest request = new SubmitScoreRequest();
+        request.setUsername(username);
+        request.setScore(score);
+        request.setGameMode("TYPING");
+        request.setAccuracy(100.0);
+        return request;
+    }
+
+    private void renderLeaderboard(LeaderboardResponse response, String username, int score) {
+        leaderboardTable.getItems().clear();
+
+        int playerRank = response.getPlayerRank();
+        List<LeaderboardEntry> entries = response.getLeaderboard();
+
+        for (int i = 0; i < entries.size(); i++) {
+            LeaderboardEntry e = entries.get(i);
+            leaderboardTable.getItems().add(
+                    new LeaderboardRow(
+                            i + 1,
+                            e.getUsername() != null ? e.getUsername() : "???",
+                            e.getScore(),
+                            (i + 1) == playerRank));
+        }
+        if (playerRank > entries.size()) {
+            leaderboardTable.getItems().add(
+                    new LeaderboardRow(playerRank, username, score, true));
+        }
+
+        leaderboardTable.setVisible(true);
     }
 }
