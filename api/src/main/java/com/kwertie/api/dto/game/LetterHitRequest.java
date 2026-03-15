@@ -1,6 +1,6 @@
 package com.kwertie.api.dto.game;
 
 public record LetterHitRequest(
-        String sessionId,
-        char letter) {
+                String sessionId,
+                String letter) {
 }

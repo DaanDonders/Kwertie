@@ -183,7 +183,6 @@ public class GuitarHeroController extends BaseController {
 
     private void render(GameState state) {
         updateMisses(state.getMisses());
-        System.out.println(state.getMisses());
         updateHitZoneGlow(state);
         renderLetters(state);
 

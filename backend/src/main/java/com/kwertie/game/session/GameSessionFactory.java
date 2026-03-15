@@ -8,6 +8,7 @@ import com.kwertie.game.enums.GameMode;
 import com.kwertie.game.config.GameConfig;
 import com.kwertie.game.config.GameConfigFactory;
 import com.kwertie.game.config.typing.TypingConfig;
+import com.kwertie.game.config.typinghero.TypingHeroConfig;
 import com.kwertie.game.modes.fallingwords.FallingWordsSession;
 import com.kwertie.game.modes.typing.TypingGameSession;
 import com.kwertie.game.modes.typinghero.TypingHeroSession;
@@ -39,7 +40,10 @@ public class GameSessionFactory {
                 new FallingWordsSession(sessionId);
 
             case TYPING_HERO ->
-                new TypingHeroSession(sessionId);
+                new TypingHeroSession(
+                        sessionId,
+                        difficulty,
+                        (TypingHeroConfig) config);
         };
     }
 }

@@ -42,7 +42,7 @@ public class FallingWordsSession implements GameSession {
     }
 
     @Override
-    public boolean submitWord(String typedWord) {
+    public boolean processInput(String typedWord) {
         return false;
     }
 

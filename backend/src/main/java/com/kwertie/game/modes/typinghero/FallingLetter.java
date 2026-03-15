@@ -1,15 +1,25 @@
 package com.kwertie.game.modes.typinghero;
 
+import java.util.UUID;
+
 public class FallingLetter {
 
+    private UUID id;
     private char letter;
     private int laneIndex;
-    private double position;
+    private long spawnTime;
+    private double speed;
 
-    public FallingLetter(char letter, int laneIndex, double position) {
+    public FallingLetter(UUID id, char letter, int laneIndex, long spawnTime, double speed) {
+        this.id = id;
         this.letter = letter;
         this.laneIndex = laneIndex;
-        this.position = position;
+        this.spawnTime = spawnTime;
+        this.speed = speed;
+    }
+
+    public UUID getId() {
+        return id;
     }
 
     public char getLetter() {
@@ -20,11 +30,20 @@ public class FallingLetter {
         return laneIndex;
     }
 
-    public double getPosition() {
-        return position;
+    public long getSpawnTime() {
+        return spawnTime;
     }
 
-    public void setPosition(double position) {
-        this.position = position;
+    public double getSpeed() {
+        return speed;
     }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public void setSpawnTime(long position) {
+        this.spawnTime = position;
+    }
+
 }

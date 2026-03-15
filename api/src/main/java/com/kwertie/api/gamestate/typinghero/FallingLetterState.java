@@ -1,11 +1,14 @@
 package com.kwertie.api.gamestate.typinghero;
 
+import java.util.UUID;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public record FallingLetterState(
 
-                @JsonProperty("letter") char letter,
-                @JsonProperty("laneIndex") int laneIndex,
-                @JsonProperty("position") double position) {
-
+        @JsonProperty("id") UUID id,
+        @JsonProperty("character") char character,
+        @JsonProperty("laneIndex") int laneIndex,
+        @JsonProperty("spawnTime") long spawnTime,
+        @JsonProperty("speed") double speed) {
 }

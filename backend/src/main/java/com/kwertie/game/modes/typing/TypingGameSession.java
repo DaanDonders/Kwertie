@@ -43,7 +43,7 @@ public class TypingGameSession implements GameSession {
     }
 
     @Override
-    public boolean submitWord(String typedWord) throws SQLException {
+    public boolean processInput(String typedWord) throws SQLException {
 
         if (getRemainingTime() <= 0) {
             return false;

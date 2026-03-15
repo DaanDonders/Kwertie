@@ -64,18 +64,24 @@ public class GameController {
 
             GameSession session = gameService.getSession(sessionId);
 
+            // Null check immediately
+            if (session == null) {
+                ctx.status(404).json(new ApiResponse<>(null, "Session not found"));
+                return;
+            }
+
             GameUpdate response;
 
             switch (session.getGameMode()) {
 
                 case TYPING -> {
                     WordSubmitRequest request = ctx.bodyAsClass(WordSubmitRequest.class);
-                    response = gameService.submitWord(sessionId, request.getTypedWord());
+                    response = gameService.submitInput(sessionId, request.getTypedWord());
                 }
 
                 case TYPING_HERO -> {
                     LetterHitRequest request = ctx.bodyAsClass(LetterHitRequest.class);
-                    response = gameService.hitLetter(sessionId, request.letter());
+                    response = gameService.submitInput(sessionId, request.letter());
                 }
 
                 default -> {
@@ -84,7 +90,6 @@ public class GameController {
                 }
             }
 
-            // Your existing logic stays intact
             if (session.isGameOver()) {
                 ctx.json(new ApiResponse<>(response, "Game over"));
                 return;
@@ -92,8 +97,6 @@ public class GameController {
 
             ctx.json(new ApiResponse<>(response, "Input processed"));
 
-        } catch (IllegalArgumentException e) {
-            ctx.status(404).json(new ApiResponse<>(null, "Session not found"));
         } catch (SQLException e) {
             ctx.status(500).json(new ApiResponse<>(null, "Database error"));
         }
