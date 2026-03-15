@@ -62,9 +62,8 @@ public class GuitarHeroEngine {
                 if (newPos >= settings.getHitWindowEnd()) {
                     iter.remove();
                     misses++;
-                    if (misses >= settings.getMaxMisses()) {
-                        gameOver = true;
-                    }
+                    checkGameEnd(misses);
+
                 }
 
                 // Also fail if note reaches bottom
@@ -89,6 +88,8 @@ public class GuitarHeroEngine {
     private void spawnRandomLetter() {
         int laneIndex = random.nextInt(4); // 0-3
         char letter = (char) ('A' + random.nextInt(26)); // A-Z
+
+        System.out.println(letter);
         FallingLetter note = new FallingLetter(letter, laneIndex, 0.0);
         lanes.get(laneIndex).getLetters().add(note);
     }
@@ -105,7 +106,7 @@ public class GuitarHeroEngine {
             Iterator<FallingLetter> iter = lane.getLetters().iterator();
             while (iter.hasNext()) {
                 FallingLetter note = iter.next();
-                double pos = note.getPosition();
+                double pos = note.getPosition(); // normalized 0.0 - 1.0
                 if (pos >= settings.getHitWindowStart() && pos <= settings.getHitWindowEnd()) {
                     if (Character.toUpperCase(input) == note.getLetter()) {
                         iter.remove();
@@ -114,18 +115,27 @@ public class GuitarHeroEngine {
                 }
             }
         }
-
-        return HitResult.MISS; // no note matched input in hit window
+        misses++;
+        checkGameEnd(misses);
+        return HitResult.MISS;
     }
 
     /**
      * Returns a snapshot of the current game state.
      */
     public GameState getState() {
-        return new GameState(lanes, timeAlive, settings.getBaseSpeed(), gameOver);
+        return new GameState(lanes, timeAlive, settings.getBaseSpeed(), gameOver, misses);
     }
 
     public boolean isGameOver() {
         return gameOver;
     }
+
+    private void checkGameEnd(int misses) {
+        if (misses >= settings.getMaxMisses()) {
+            gameOver = true;
+            System.out.println("game over!");
+        }
+    }
+
 }
