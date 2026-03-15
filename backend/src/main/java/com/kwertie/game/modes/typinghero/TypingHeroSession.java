@@ -2,6 +2,7 @@ package com.kwertie.game.modes.typinghero;
 
 import java.util.UUID;
 
+import com.kwertie.api.dto.game.GameUpdate;
 import com.kwertie.api.gamestate.GameState;
 import com.kwertie.game.enums.Difficulty;
 import com.kwertie.game.enums.GameMode;
@@ -49,5 +50,10 @@ public class TypingHeroSession implements GameSession {
     @Override
     public boolean isGameOver() {
         return false;
+    }
+
+    public GameUpdate handleLetter(char letter) {
+
+        throw new UnsupportedOperationException("Not implemented yet");
     }
 }

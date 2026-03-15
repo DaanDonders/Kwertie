@@ -3,6 +3,7 @@ package com.kwertie.service;
 import com.kwertie.api.dto.game.GameUpdate;
 import com.kwertie.game.enums.Difficulty;
 import com.kwertie.game.enums.GameMode;
+import com.kwertie.game.modes.typinghero.TypingHeroSession;
 import com.kwertie.game.session.GameSession;
 import com.kwertie.game.session.GameSessionFactory;
 import com.kwertie.game.word.WordProvider;
@@ -44,6 +45,17 @@ public class GameService {
                 0, session.isGameOver());
     }
 
+    public Score endSession(UUID sessionId) {
+
+        GameSession session = getSession(sessionId);
+
+        if (session == null) {
+            throw new IllegalArgumentException("Session not found");
+        }
+
+        return scoreService.calculateScore(session);
+    }
+
     public GameUpdate submitWord(UUID sessionId, String typedWord) throws SQLException {
 
         GameSession session = sessions.get(sessionId);
@@ -64,14 +76,12 @@ public class GameService {
                 score, session.isGameOver());
     }
 
-    public Score endSession(UUID sessionId) {
+    public GameUpdate hitLetter(UUID sessionId, char letter) {
 
         GameSession session = getSession(sessionId);
 
-        if (session == null) {
-            throw new IllegalArgumentException("Session not found");
-        }
+        TypingHeroSession heroSession = (TypingHeroSession) session;
 
-        return scoreService.calculateScore(session);
+        return heroSession.handleLetter(letter);
     }
 }

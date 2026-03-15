@@ -11,7 +11,7 @@ public class GameConfigFactory {
         return switch (mode) {
             case TYPING -> TypingDifficultyPreset.of(difficulty);
             case FALLING_WORDS -> new FallingWordsConfig();
-            case LETTER_HERO -> new TypingHeroConfig();
+            case TYPING_HERO -> new TypingHeroConfig();
         };
     }
 }

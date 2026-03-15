@@ -90,7 +90,8 @@ public class BackendService {
     }
 
     public CompletableFuture<GameUpdate> submitWord(WordSubmitRequest request) {
-        return post("/game/submit", request,
+        String endpoint = "/game/input?sessionId=" + request.getSessionId();
+        return post(endpoint, request,
                 new TypeReference<ApiResponse<GameUpdate>>() {
                 });
     }

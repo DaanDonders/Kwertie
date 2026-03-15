@@ -38,7 +38,7 @@ public class GameSessionFactory {
             case FALLING_WORDS ->
                 new FallingWordsSession(sessionId);
 
-            case LETTER_HERO ->
+            case TYPING_HERO ->
                 new TypingHeroSession(sessionId);
         };
     }

@@ -3,6 +3,7 @@ package com.kwertie.controller;
 import com.kwertie.api.dto.ApiResponse;
 import com.kwertie.api.dto.game.GameStartRequest;
 import com.kwertie.api.dto.game.GameUpdate;
+import com.kwertie.api.dto.game.LetterHitRequest;
 import com.kwertie.api.dto.game.WordSubmitRequest;
 import com.kwertie.api.dto.score.ScoreCalculationResponse;
 import com.kwertie.game.enums.Difficulty;
@@ -28,7 +29,7 @@ public class GameController {
     public void registerRoutes(Javalin app) {
 
         app.post("/api/game/start", startGame);
-        app.post("/api/game/submit", submitWord);
+        app.post("/api/game/input", processInput);
         app.post("/api/game/end", endGame);
     }
 
@@ -48,24 +49,48 @@ public class GameController {
         ctx.json(new ApiResponse<>(response, "Game started"));
     };
 
-    private final Handler submitWord = ctx -> {
+    private final Handler processInput = ctx -> {
 
-        WordSubmitRequest request = ctx.bodyAsClass(WordSubmitRequest.class);
+        String sessionIdParam = ctx.queryParam("sessionId");
 
-        UUID sessionId = UUID.fromString(request.getSessionId());
+        if (sessionIdParam == null) {
+            ctx.status(400).json(new ApiResponse<>(null, "Session ID required"));
+            return;
+        }
+
+        UUID sessionId = UUID.fromString(sessionIdParam);
 
         try {
+
             GameSession session = gameService.getSession(sessionId);
 
-            GameUpdate response = gameService.submitWord(sessionId, request.getTypedWord());
+            GameUpdate response;
 
-            // If time is up, indicate game over
+            switch (session.getGameMode()) {
+
+                case TYPING -> {
+                    WordSubmitRequest request = ctx.bodyAsClass(WordSubmitRequest.class);
+                    response = gameService.submitWord(sessionId, request.getTypedWord());
+                }
+
+                case TYPING_HERO -> {
+                    LetterHitRequest request = ctx.bodyAsClass(LetterHitRequest.class);
+                    response = gameService.hitLetter(sessionId, request.letter());
+                }
+
+                default -> {
+                    ctx.status(400).json(new ApiResponse<>(null, "Unsupported game mode"));
+                    return;
+                }
+            }
+
+            // Your existing logic stays intact
             if (session.isGameOver()) {
                 ctx.json(new ApiResponse<>(response, "Game over"));
                 return;
             }
 
-            ctx.json(new ApiResponse<>(response, "Word processed"));
+            ctx.json(new ApiResponse<>(response, "Input processed"));
 
         } catch (IllegalArgumentException e) {
             ctx.status(404).json(new ApiResponse<>(null, "Session not found"));
