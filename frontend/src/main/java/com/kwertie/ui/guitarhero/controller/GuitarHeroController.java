@@ -45,7 +45,7 @@ public class GuitarHeroController extends BaseController {
     private GuitarHeroSettings settings;
     private AnimationTimer gameLoop;
     private List<Label>[] laneLabels;
-
+    private int initialMisses = 0;
     // ---------- Timing ----------
 
     private long lastUpdate = 0;
@@ -91,7 +91,7 @@ public class GuitarHeroController extends BaseController {
     }
 
     private void setupLayout() {
-
+        System.out.println("setuplayout wordt uitgevoerd");
         Platform.runLater(() -> {
             updateLayout();
             updateHitZone();
@@ -183,9 +183,7 @@ public class GuitarHeroController extends BaseController {
     // ---------- Rendering ----------
 
     private void render(GameState state) {
-
         updateMisses(state.getMisses());
-
         updateHitZoneGlow(state);
         renderLetters(state);
 
@@ -246,6 +244,7 @@ public class GuitarHeroController extends BaseController {
                     noteInHitZone = true;
                     break outer; // exit both loops immediately
                 }
+
             }
         }
 
@@ -280,7 +279,6 @@ public class GuitarHeroController extends BaseController {
         for (int i = 0; i < lifeBar.getChildren().size(); i++) {
             Pane life = (Pane) lifeBar.getChildren().get(i);
             boolean shouldBeMissed = i >= visibleLives;
-
             if (shouldBeMissed) {
                 if (!life.getStyleClass().contains("missed")) {
                     life.getStyleClass().add("missed");
@@ -305,6 +303,7 @@ public class GuitarHeroController extends BaseController {
         }
 
         feedbackEndTime = System.currentTimeMillis() + FEEDBACK_DURATION;
+
     }
 
     private void clearFeedback() {

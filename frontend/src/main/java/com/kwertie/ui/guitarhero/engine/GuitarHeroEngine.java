@@ -57,6 +57,8 @@ public class GuitarHeroEngine {
                 FallingLetter note = iter.next();
                 double newPos = note.getPosition() + settings.getBaseSpeed() * deltaTime;
                 note.setPosition(newPos);
+                // miss detecnetion if note is typed before window start
+                // moet nog gemaakt worden
 
                 // Miss detection if note passes hit window end
                 if (newPos >= settings.getHitWindowEnd()) {
