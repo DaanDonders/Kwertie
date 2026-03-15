@@ -56,6 +56,8 @@ public class GameService {
 
         int score = scoreService.calculateScore(session).getValue();
 
+        session.getStats().setScore(score);
+
         return new GameUpdate(sessionId,
                 correct,
                 session.getGameState(),
@@ -64,7 +66,7 @@ public class GameService {
 
     public Score endSession(UUID sessionId) {
 
-        GameSession session = sessions.remove(sessionId);
+        GameSession session = getSession(sessionId);
 
         if (session == null) {
             throw new IllegalArgumentException("Session not found");

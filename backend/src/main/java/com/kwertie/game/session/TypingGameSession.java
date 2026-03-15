@@ -5,6 +5,7 @@ import java.util.UUID;
 
 import com.kwertie.api.gamestate.GameState;
 import com.kwertie.api.gamestate.TypingGameState;
+import com.kwertie.game.Enums.Difficulty;
 import com.kwertie.game.Enums.GameMode;
 import com.kwertie.game.config.TypingConfig;
 import com.kwertie.game.word.WordProvider;
@@ -15,6 +16,7 @@ public class TypingGameSession implements GameSession {
     private final TypingConfig config;
     private final WordProvider wordProvider;
     private final GameMode gameMode = GameMode.TYPING;
+    private final Difficulty difficulty;
 
     private String currentWord;
     private long endTimeMillis;
@@ -22,10 +24,12 @@ public class TypingGameSession implements GameSession {
     private final GameStats stats = new GameStats();
 
     public TypingGameSession(UUID sessionId,
+            Difficulty difficulty,
             TypingConfig config,
             WordProvider wordProvider) throws SQLException {
 
         this.sessionId = sessionId;
+        this.difficulty = difficulty;
         this.config = config;
         this.wordProvider = wordProvider;
 
@@ -103,6 +107,10 @@ public class TypingGameSession implements GameSession {
 
     public GameMode getGameMode() {
         return gameMode;
+    }
+
+    public Difficulty getDifficulty() {
+        return difficulty;
     }
 
     public UUID getSessionId() {

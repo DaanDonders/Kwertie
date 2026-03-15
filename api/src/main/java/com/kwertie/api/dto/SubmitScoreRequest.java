@@ -1,10 +1,13 @@
 package com.kwertie.api.dto;
 
+import java.util.UUID;
+
 public class SubmitScoreRequest {
     private String username;
     private String gameMode;
     private int score;
     private double accuracy;
+    private UUID sessionId;
 
     // Getters and setters
     public String getUsername() {
@@ -37,5 +40,13 @@ public class SubmitScoreRequest {
 
     public void setAccuracy(double accuracy) {
         this.accuracy = accuracy;
+    }
+
+    public UUID getSessionId() {
+        return sessionId;
+    }
+
+    public void setSessionId(UUID sessionId) {
+        this.sessionId = sessionId;
     }
 }

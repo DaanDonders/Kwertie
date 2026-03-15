@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.kwertie.api.dto.LeaderboardEntry;
 import com.kwertie.api.dto.LeaderboardResponse;
+import com.kwertie.game.Enums.Difficulty;
 import com.kwertie.repository.LeaderboardRepository;
 
 public class LeaderboardService {
@@ -18,16 +19,17 @@ public class LeaderboardService {
     /**
      * Submit a new score for a player and return their rank + top leaderboard.
      */
-    public LeaderboardResponse submitScore(String username, String gameMode, int score, double accuracy)
+    public LeaderboardResponse submitScore(String username, String gameMode, Difficulty difficulty, int score,
+            double accuracy)
             throws SQLException {
         // Insert the new score (WPM not used yet, pass 0)
-        repository.insertScore(username, gameMode, score, accuracy, 0);
+        repository.insertScore(username, gameMode, difficulty, score, accuracy, 0);
 
         // Get player's rank
-        int playerRank = repository.getPlayerRank(gameMode, score);
+        int playerRank = repository.getPlayerRank(gameMode, difficulty, score);
 
         // Get top 10 leaderboard entries
-        List<LeaderboardEntry> topLeaderboard = repository.getTopLeaderboard(gameMode, 10);
+        List<LeaderboardEntry> topLeaderboard = repository.getTopLeaderboard(gameMode, difficulty, 10);
 
         return new LeaderboardResponse(playerRank, topLeaderboard);
     }
@@ -35,7 +37,7 @@ public class LeaderboardService {
     /**
      * Retrieve the top leaderboard for a specific game mode.
      */
-    public List<LeaderboardEntry> getTopLeaderboard(String gameMode) throws SQLException {
-        return repository.getTopLeaderboard(gameMode, 10);
+    public List<LeaderboardEntry> getTopLeaderboard(String gameMode, Difficulty difficulty) throws SQLException {
+        return repository.getTopLeaderboard(gameMode, difficulty, 10);
     }
 }

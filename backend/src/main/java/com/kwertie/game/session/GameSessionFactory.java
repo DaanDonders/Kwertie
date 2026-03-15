@@ -26,7 +26,11 @@ public class GameSessionFactory {
         return switch (mode) {
 
             case TYPING ->
-                new TypingGameSession(sessionId, (TypingConfig) config, wordProvider);
+                new TypingGameSession(
+                        sessionId,
+                        difficulty,
+                        (TypingConfig) config,
+                        wordProvider);
 
             case FALLING_WORDS ->
                 new FallingWordsSession(sessionId);

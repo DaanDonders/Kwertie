@@ -3,6 +3,7 @@ package com.kwertie.game.session;
 import java.util.UUID;
 
 import com.kwertie.api.gamestate.GameState;
+import com.kwertie.game.Enums.Difficulty;
 import com.kwertie.game.Enums.GameMode;
 
 public class LetterHeroSession implements GameSession {
@@ -30,6 +31,11 @@ public class LetterHeroSession implements GameSession {
 
     @Override
     public GameMode getGameMode() {
+        return null;
+    }
+
+    @Override
+    public Difficulty getDifficulty() {
         return null;
     }
 

@@ -31,7 +31,7 @@ public class Application {
         // Registreer controller routes
         new GameController(gameService).registerRoutes(app);
         new WordListController().registerRoutes(app);
-        new LeaderboardController().registerRoutes(app);
+        new LeaderboardController(gameService).registerRoutes(app);
 
         // Console output dat backend draait
         System.out.println("Backend running on http://localhost:7001");
@@ -49,7 +49,7 @@ public class Application {
         // Registreer controllers
         new GameController(gameService).registerRoutes(app);
         new WordListController().registerRoutes(app);
-        new LeaderboardController().registerRoutes(app);
+        new LeaderboardController(gameService).registerRoutes(app);
 
         // Zet default response type JSON
         app.before(ctx -> ctx.contentType("application/json"));

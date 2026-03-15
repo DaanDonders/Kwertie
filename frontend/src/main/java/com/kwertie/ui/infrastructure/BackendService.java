@@ -142,7 +142,7 @@ public class BackendService {
                     .thenApply(body -> {
                         try {
                             // Debug: raw JSON
-                            // System.out.println("RAW GET " + endpoint + ": " + body);
+                            System.out.println("RAW GET " + endpoint + ": " + body);
 
                             ApiResponse<TResponse> apiResponse = JsonParser.parse(body, typeRef);
                             return apiResponse != null ? apiResponse.getData() : null;

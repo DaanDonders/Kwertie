@@ -84,7 +84,8 @@ public class GameController {
 
         ScoreCalculationResponse response = new ScoreCalculationResponse(
                 score.getValue(),
-                score.getBreakdown());
+                score.getBreakdown(),
+                sessionId);
 
         ctx.json(new ApiResponse<>(response, "Game finished"));
     };

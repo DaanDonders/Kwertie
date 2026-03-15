@@ -1,5 +1,7 @@
 package com.kwertie.api.dto;
 
+import java.util.UUID;
+
 /**
  * Data Transfer Object (DTO) voor het terugsturen van een berekende score.
  * Bevat de uiteindelijke score en een optionele toelichting of breakdown.
@@ -9,13 +11,15 @@ public class ScoreCalculationResponse {
 
     private int score;
     private String breakdown;
+    private UUID sessionId;
 
     public ScoreCalculationResponse() {
     }
 
-    public ScoreCalculationResponse(int score, String breakdown) {
+    public ScoreCalculationResponse(int score, String breakdown, UUID sessionId) {
         this.score = score;
         this.breakdown = breakdown;
+        this.sessionId = sessionId;
     }
 
     public int getScore() {
@@ -24,5 +28,9 @@ public class ScoreCalculationResponse {
 
     public String getBreakdown() {
         return breakdown;
+    }
+
+    public UUID getSessionId() {
+        return sessionId;
     }
 }

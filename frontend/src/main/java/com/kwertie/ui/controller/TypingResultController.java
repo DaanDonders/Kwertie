@@ -1,6 +1,7 @@
 package com.kwertie.ui.controller;
 
 import java.util.List;
+import java.util.UUID;
 
 import com.kwertie.api.dto.LeaderboardEntry;
 import com.kwertie.api.dto.LeaderboardResponse;
@@ -92,7 +93,7 @@ public class TypingResultController extends BaseController {
 
         int score = (scoreResponse != null) ? scoreResponse.getScore() : 0;
 
-        SubmitScoreRequest request = buildRequest(username, score);
+        SubmitScoreRequest request = buildRequest(username, scoreResponse.getSessionId());
         backendService.submitScore(request)
                 .thenAccept(response -> Platform.runLater(() -> renderLeaderboard(response, username, score)))
                 .exceptionally(ex -> {
@@ -148,12 +149,10 @@ public class TypingResultController extends BaseController {
         return true;
     }
 
-    private SubmitScoreRequest buildRequest(String username, int score) {
+    private SubmitScoreRequest buildRequest(String username, UUID sessionId) {
         SubmitScoreRequest request = new SubmitScoreRequest();
         request.setUsername(username);
-        request.setScore(score);
-        request.setGameMode("TYPING");
-        request.setAccuracy(100.0);
+        request.setSessionId(sessionId);
         return request;
     }
 
