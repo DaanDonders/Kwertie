@@ -18,9 +18,9 @@ public enum GameMode {
     FALLING_WORDS(
             "FALLING WORDS",
             "/screens/modes/fallingwords/FallingWordsPlaying.fxml"),
-    GUITAR_HERO(
-            "LETTER HERO",
-            "/screens/modes/guitarhero/TypingHeroPlaying.fxml");
+    TYPING_HERO(
+            "TYPING HERO",
+            "/screens/modes/typinghero/TypingHeroPlaying.fxml");
 
     private final String displayName;
     private final String playingViewPath;

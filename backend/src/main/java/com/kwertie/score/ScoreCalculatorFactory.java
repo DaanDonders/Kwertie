@@ -1,8 +1,7 @@
 package com.kwertie.score;
 
-import com.kwertie.configuration.GameMode;
+import com.kwertie.game.enums.GameMode;
 import com.kwertie.score.impl.FallingWordsScoreCalculator;
-import com.kwertie.score.impl.LetterHeroScoreCalculator;
 import com.kwertie.score.impl.TypingScoreCalculator;
 
 /**
@@ -12,12 +11,13 @@ import com.kwertie.score.impl.TypingScoreCalculator;
  * service geen concrete klassen hoeft te kennen.
  */
 public class ScoreCalculatorFactory {
-    public ScoreCalculator getCalculator(GameMode gameMode) {
 
-        return switch (gameMode) {
+    public ScoreCalculator getCalculator(GameMode mode) {
+
+        return switch (mode) {
             case TYPING -> new TypingScoreCalculator();
             case FALLING_WORDS -> new FallingWordsScoreCalculator();
-            case LETTER_HERO -> new LetterHeroScoreCalculator(); 
+            case TYPING_HERO -> new TypingScoreCalculator();
         };
     }
 }

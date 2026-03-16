@@ -6,17 +6,22 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.kwertie.api.dto.AddWordRequest;
-import com.kwertie.api.dto.AddWordResponse;
 import com.kwertie.api.dto.ApiResponse;
-import com.kwertie.api.dto.LeaderboardResponse;
-import com.kwertie.api.dto.ScoreCalculationRequest;
-import com.kwertie.api.dto.ScoreCalculationResponse;
-import com.kwertie.api.dto.SubmitScoreRequest;
-import com.kwertie.api.dto.WordListResponse;
+import com.kwertie.api.dto.game.GameStartRequest;
+import com.kwertie.api.dto.game.GameUpdate;
+import com.kwertie.api.dto.game.LetterHitRequest;
+import com.kwertie.api.dto.game.WordSubmitRequest;
+import com.kwertie.api.dto.leaderboard.LeaderboardResponse;
+import com.kwertie.api.dto.leaderboard.SubmitScoreRequest;
+import com.kwertie.api.dto.score.ScoreCalculationRequest;
+import com.kwertie.api.dto.score.ScoreCalculationResponse;
+import com.kwertie.api.dto.wordlist.AddWordRequest;
+import com.kwertie.api.dto.wordlist.AddWordResponse;
+import com.kwertie.api.dto.wordlist.WordListResponse;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameMode;
 
@@ -73,6 +78,47 @@ public class BackendService {
         return post("/scores/calculate", request,
                 new TypeReference<ApiResponse<ScoreCalculationResponse>>() {
                 });
+    }
+
+    // ========================
+    // Typing Game
+    // ========================
+
+    public CompletableFuture<GameUpdate> startGame(GameStartRequest request) {
+        return post("/game/start", request,
+                new TypeReference<ApiResponse<GameUpdate>>() {
+                });
+    }
+
+    public CompletableFuture<GameUpdate> submitWord(WordSubmitRequest request) {
+        String endpoint = "/game/input?sessionId=" + request.getSessionId();
+        return post(endpoint, request,
+                new TypeReference<ApiResponse<GameUpdate>>() {
+                });
+    }
+
+    public CompletableFuture<ScoreCalculationResponse> endGame(UUID sessionId) {
+
+        String endpoint = "/game/end?sessionId=" + sessionId;
+
+        return post(endpoint, null,
+                new TypeReference<ApiResponse<ScoreCalculationResponse>>() {
+                });
+    }
+
+    // ------------------------
+    // TypingHero / Letter Hero
+    // ------------------------
+    public CompletableFuture<GameUpdate> submitLetter(LetterHitRequest request) {
+        String endpoint = "/game/input?sessionId=" + request.sessionId();
+        return post(endpoint, request, new TypeReference<ApiResponse<GameUpdate>>() {
+        });
+    }
+
+    public CompletableFuture<GameUpdate> getGameState(UUID sessionId) {
+        String endpoint = "/game/state?sessionId=" + sessionId;
+        return get(endpoint, new TypeReference<ApiResponse<GameUpdate>>() {
+        });
     }
 
     // ========================
@@ -148,7 +194,8 @@ public class BackendService {
                     .thenApply(HttpResponse::body)
                     .thenApply(body -> {
                         try {
-                            System.out.println("RAW POST " + endpoint + ": " + body);
+                            // Debug: raw JSON
+                            // System.out.println("RAW POST " + endpoint + ": " + body);
 
                             ApiResponse<TResponse> apiResponse = JsonParser.parse(body, typeRef);
                             return apiResponse != null ? apiResponse.getData() : null;

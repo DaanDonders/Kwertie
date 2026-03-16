@@ -1,5 +1,6 @@
 package com.kwertie.service;
 
+import com.kwertie.game.session.GameSession;
 import com.kwertie.score.*;
 
 /**

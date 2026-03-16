@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import com.google.gson.Gson;
 import com.kwertie.Application;
 import com.kwertie.api.dto.ApiResponse;
-import com.kwertie.api.dto.ScoreCalculationRequest;
+import com.kwertie.api.dto.score.ScoreCalculationRequest;
 
 import io.javalin.Javalin;
 

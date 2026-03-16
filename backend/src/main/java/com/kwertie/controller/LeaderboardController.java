@@ -1,13 +1,17 @@
 package com.kwertie.controller;
 
 import java.util.List;
+import java.util.UUID;
 
 import com.kwertie.api.dto.ApiResponse;
-import com.kwertie.api.dto.LeaderboardEntry;
-import com.kwertie.api.dto.LeaderboardResponse;
-import com.kwertie.api.dto.SubmitScoreRequest;
+import com.kwertie.api.dto.leaderboard.LeaderboardEntry;
+import com.kwertie.api.dto.leaderboard.LeaderboardResponse;
+import com.kwertie.api.dto.leaderboard.SubmitScoreRequest;
 import com.kwertie.database.DatabaseManager;
+import com.kwertie.game.enums.Difficulty;
+import com.kwertie.game.session.GameSession;
 import com.kwertie.repository.LeaderboardRepository;
+import com.kwertie.service.GameService;
 import com.kwertie.service.LeaderboardService;
 
 import io.javalin.Javalin;
@@ -29,10 +33,12 @@ import java.sql.SQLException;
 public class LeaderboardController {
 
     private final LeaderboardService leaderboardService;
+    private final GameService gameService;
 
-    public LeaderboardController() {
+    public LeaderboardController(GameService gameService) {
         this.leaderboardService = new LeaderboardService(
                 new LeaderboardRepository(DatabaseManager.getDataSource()));
+        this.gameService = gameService;
     }
 
     /**
@@ -60,6 +66,9 @@ public class LeaderboardController {
     public void submitScore(Context ctx) {
         SubmitScoreRequest request = ctx.bodyAsClass(SubmitScoreRequest.class);
 
+        UUID sessionId = request.getSessionId();
+        GameSession session = gameService.getSession(sessionId);
+
         // username naar uppercase + validatie
         String username = request.getUsername().toUpperCase();
 
@@ -72,10 +81,10 @@ public class LeaderboardController {
             // submit via service
             LeaderboardResponse response = leaderboardService.submitScore(
                     username,
-                    request.getGameMode(),
-                    request.getScore(),
-                    request.getAccuracy());
-
+                    session.getGameMode().toString(),
+                    session.getDifficulty(),
+                    session.getStats().getScore(),
+                    95);
             // stuur terug naar frontend
             ctx.status(200).json(new ApiResponse<>(response, "success"));
 
@@ -90,9 +99,10 @@ public class LeaderboardController {
      */
     public void getTopLeaderboard(Context ctx) {
         String gameMode = ctx.pathParam("gameMode");
+        Difficulty difficulty = Difficulty.valueOf(ctx.pathParam("difficulty").toUpperCase());
 
         try {
-            List<LeaderboardEntry> topLeaderboard = leaderboardService.getTopLeaderboard(gameMode);
+            List<LeaderboardEntry> topLeaderboard = leaderboardService.getTopLeaderboard(gameMode, difficulty);
 
             ctx.status(200).json(new ApiResponse<>(topLeaderboard, "success"));
 

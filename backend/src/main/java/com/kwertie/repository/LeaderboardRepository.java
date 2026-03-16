@@ -4,7 +4,8 @@ import java.sql.*;
 import java.util.*;
 import javax.sql.DataSource;
 
-import com.kwertie.api.dto.LeaderboardEntry;
+import com.kwertie.api.dto.leaderboard.LeaderboardEntry;
+import com.kwertie.game.enums.Difficulty;
 
 public class LeaderboardRepository {
 
@@ -15,29 +16,33 @@ public class LeaderboardRepository {
     }
 
     // 1. Insert a new score
-    public void insertScore(String username, String gameMode, int score, double accuracy, int wpm) throws SQLException {
+    public void insertScore(String username, String gameMode, Difficulty difficulty, int score, double accuracy,
+            int wpm) throws SQLException {
         String sql = """
-                    INSERT INTO leaderboard_entries (username, game_mode, score, accuracy, wpm)
-                    VALUES (?, ?, ?, ?, ?)
+                    INSERT INTO leaderboard_entries (username, game_mode, difficulty, score, accuracy, wpm)
+                    VALUES (?, ?, ?, ?, ?, ?)
                 """;
 
         try (Connection conn = dataSource.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, username);
             ps.setString(2, gameMode);
-            ps.setInt(3, score);
-            ps.setDouble(4, accuracy);
-            ps.setInt(5, wpm);
+            ps.setString(3, difficulty.name());
+            ps.setInt(4, score);
+            ps.setDouble(5, accuracy);
+            ps.setInt(6, wpm);
             ps.executeUpdate();
         }
     }
 
     // 2. Get top N leaderboard entries for a game mode
-    public List<LeaderboardEntry> getTopLeaderboard(String gameMode, int limit) throws SQLException {
+    public List<LeaderboardEntry> getTopLeaderboard(String gameMode, Difficulty difficulty, int limit)
+            throws SQLException {
         String sql = """
                     SELECT username, score, accuracy, wpm
                     FROM leaderboard_entries
                     WHERE game_mode = ?
+                    AND difficulty = ?
                     ORDER BY score DESC
                     LIMIT ?
                 """;
@@ -46,7 +51,8 @@ public class LeaderboardRepository {
         try (Connection conn = dataSource.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, gameMode);
-            ps.setInt(2, limit);
+            ps.setString(2, difficulty.name());
+            ps.setInt(3, limit);
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
@@ -62,13 +68,15 @@ public class LeaderboardRepository {
         return entries;
     }
 
-    // 3. Get rank for a specific score in a game mode
-    public int getPlayerRank(String gameMode, int score) throws SQLException {
+    // 3. Get rank for a specific score in a game mode and difficulty
+    public int getPlayerRank(String gameMode, Difficulty difficulty, int score) throws SQLException {
+
         String sql = """
                     SELECT rank FROM (
                         SELECT score, RANK() OVER (ORDER BY score DESC) AS rank
                         FROM leaderboard_entries
                         WHERE game_mode = ?
+                        AND difficulty = ?
                     ) ranked
                     WHERE score = ?
                     LIMIT 1
@@ -76,14 +84,15 @@ public class LeaderboardRepository {
 
         try (Connection conn = dataSource.getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
+
             ps.setString(1, gameMode);
-            ps.setInt(2, score);
+            ps.setString(2, difficulty.name()); // ← add difficulty
+            ps.setInt(3, score);
 
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     return rs.getInt("rank");
                 } else {
-                    // If not found (very low score), assume rank after last
                     return -1;
                 }
             }

@@ -58,6 +58,6 @@ public class WordListService {
      * Voegt een nieuw woord toe aan de database
      */
     public void postWord(String word) throws SQLException {
-        wordListRepository.postWordDB(word);
+        wordListRepository.postWordDB(word, 1); // standaard moeilijkheid 1, kan later uitgebreid worden
     }
 }
