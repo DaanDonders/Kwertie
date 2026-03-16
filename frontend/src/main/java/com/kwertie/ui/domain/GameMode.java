@@ -20,7 +20,7 @@ public enum GameMode {
             "/screens/modes/fallingwords/FallingWordsPlaying.fxml"),
     TYPING_HERO(
             "TYPING HERO",
-            "/screens/modes/guitarhero/TypingHeroPlaying.fxml");
+            "/screens/modes/typinghero/TypingHeroPlaying.fxml");
 
     private final String displayName;
     private final String playingViewPath;
