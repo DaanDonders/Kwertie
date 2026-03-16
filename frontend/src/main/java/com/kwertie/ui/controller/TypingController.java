@@ -112,6 +112,8 @@ public class TypingController extends BaseController {
             succesfulWords++;
             wordsTypedProperty.set(succesfulWords);
             wordLabel.getStyleClass().add("word-correct");
+            gameTimer.applyTimeReward();
+            System.out.println();
 
             // Korte pauze en laad nieuw woord
             PauseTransition pause = new PauseTransition(Duration.millis(300));
@@ -176,7 +178,7 @@ public class TypingController extends BaseController {
         wordLabel.setText(currentWord);
         updateWordLabelStyle(currentWord);
         wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
-
+        gameTimer.reset();
         gameTimer.startTimer();
 
         inputField.setDisable(false);
@@ -209,6 +211,7 @@ public class TypingController extends BaseController {
             startButton.setDisable(false);
         if (restartButton != null)
             restartButton.setDisable(true);
+
     }
 
     private void setupBindings() {
