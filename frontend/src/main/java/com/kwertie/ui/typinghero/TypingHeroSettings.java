@@ -1,5 +1,7 @@
 package com.kwertie.ui.typinghero;
 
+import com.kwertie.ui.domain.Difficulty;
+
 public class TypingHeroSettings {
 
     private final double baseSpeed;
@@ -29,7 +31,7 @@ public class TypingHeroSettings {
         this.maxMisses = maxMisses;
     }
 
-    public static TypingHeroSettings defaultSettings() {
+    public static TypingHeroSettings easy() {
         return new TypingHeroSettings(
                 0.25,
                 0.02,
@@ -38,6 +40,38 @@ public class TypingHeroSettings {
                 0.75,
                 0.92,
                 5);
+    }
+
+    public static TypingHeroSettings medium() {
+        return new TypingHeroSettings(
+                0.40,
+                0.03,
+                0.9,
+                0.02,
+                0.82,
+                0.90,
+                7);
+    }
+
+    public static TypingHeroSettings hard() {
+        return new TypingHeroSettings(
+                0.55,
+                0.04,
+                0.7,
+                0.03,
+                0.84,
+                0.88,
+                4);
+    }
+
+    public static TypingHeroSettings forDifficulty(Difficulty difficulty) {
+        return switch (difficulty) {
+            case EASY -> easy();
+            case MEDIUM -> medium();
+            case HARD -> hard();
+            default -> throw new IllegalArgumentException("Unknown difficulty: " + difficulty);
+        };
+
     }
 
     public double getBaseSpeed() {
