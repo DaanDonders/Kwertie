@@ -1,18 +1,19 @@
 package com.kwertie.controller;
 
-import com.kwertie.Application;
-import com.kwertie.api.dto.ApiResponse;
-import com.kwertie.api.dto.ScoreCalculationRequest;
-import com.google.gson.Gson;
-import io.javalin.Javalin;
-import org.junit.jupiter.api.Test;
-
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Scanner;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+
+import com.google.gson.Gson;
+import com.kwertie.Application;
+import com.kwertie.api.dto.ApiResponse;
+import com.kwertie.api.dto.ScoreCalculationRequest;
+
+import io.javalin.Javalin;
 
 public class ScoreControllerTest {
 

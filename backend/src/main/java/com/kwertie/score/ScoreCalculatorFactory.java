@@ -2,6 +2,7 @@ package com.kwertie.score;
 
 import com.kwertie.configuration.GameMode;
 import com.kwertie.score.impl.FallingWordsScoreCalculator;
+import com.kwertie.score.impl.LetterHeroScoreCalculator;
 import com.kwertie.score.impl.TypingScoreCalculator;
 
 /**
@@ -16,7 +17,7 @@ public class ScoreCalculatorFactory {
         return switch (gameMode) {
             case TYPING -> new TypingScoreCalculator();
             case FALLING_WORDS -> new FallingWordsScoreCalculator();
-            case LETTER_HERO -> new TypingScoreCalculator(); // Placeholder
+            case LETTER_HERO -> new LetterHeroScoreCalculator(); 
         };
     }
 }
