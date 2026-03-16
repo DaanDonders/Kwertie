@@ -74,4 +74,22 @@ public class GameService {
 
         return scoreService.calculateScore(session);
     }
+
+    public GameUpdate getGameState(UUID sessionId) {
+
+        GameSession session = sessions.get(sessionId);
+
+        if (session == null) {
+            throw new IllegalArgumentException("Session not found");
+        }
+
+        int score = scoreService.calculateScore(session).getValue();
+
+        return new GameUpdate(
+                sessionId,
+                false, // no new input
+                session.getGameState(),
+                score,
+                session.isGameOver());
+    }
 }

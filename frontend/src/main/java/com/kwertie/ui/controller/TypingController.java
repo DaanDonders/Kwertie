@@ -40,6 +40,7 @@ public class TypingController extends BaseController {
     private UUID sessionId; // Stores backend session
     private TypingGameState currentGameState; // Latest game state from backend
     private final IntegerProperty wordsTypedProperty = new SimpleIntegerProperty();
+    private final IntegerProperty scoreProperty = new SimpleIntegerProperty();
     private int succesfulWords = 0;
     private int missedWords = 0;
 
@@ -51,6 +52,8 @@ public class TypingController extends BaseController {
     private TextField inputField;
     @FXML
     private Label timerLabel;
+    @FXML
+    private Label scoreLabel;
     @FXML
     private Label wordsLabel;
     @FXML
@@ -94,6 +97,7 @@ public class TypingController extends BaseController {
         succesfulWords = 0;
         missedWords = 0;
         wordsTypedProperty.set(0);
+        scoreProperty.set(0);
 
         // Build request for backend
         GameStartRequest request = new GameStartRequest();
@@ -155,6 +159,7 @@ public class TypingController extends BaseController {
                     // After flash, load the next word and remove the glow
                     wordLabel.setText(currentGameState.currentWord());
                     updateWordLabelStyle(wordLabel.getText());
+                    scoreProperty.set(update.getScore());
 
                     wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
                     inputField.requestFocus();
@@ -252,6 +257,10 @@ public class TypingController extends BaseController {
     private void setupBindings() {
         if (wordsLabel != null) {
             wordsLabel.textProperty().bind(Bindings.concat("Words: ", wordsTypedProperty));
+        }
+
+        if (scoreLabel != null) {
+            scoreLabel.textProperty().bind(Bindings.concat(scoreProperty));
         }
     }
 

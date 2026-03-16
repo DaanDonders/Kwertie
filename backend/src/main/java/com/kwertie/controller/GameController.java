@@ -120,6 +120,7 @@ public class GameController {
     };
 
     private final Handler getGameState = ctx -> {
+
         String sessionIdParam = ctx.queryParam("sessionId");
 
         if (sessionIdParam == null) {
@@ -128,20 +129,15 @@ public class GameController {
         }
 
         UUID sessionId = UUID.fromString(sessionIdParam);
-        GameSession session = gameService.getSession(sessionId);
 
-        if (session == null) {
+        try {
+
+            GameUpdate response = gameService.getGameState(sessionId);
+
+            ctx.json(new ApiResponse<>(response, "Game state snapshot"));
+
+        } catch (IllegalArgumentException e) {
             ctx.status(404).json(new ApiResponse<>(null, "Session not found"));
-            return;
         }
-
-        GameUpdate response = new GameUpdate(
-                sessionId,
-                false, // no new input
-                session.getGameState(),
-                0, // optional score
-                session.isGameOver());
-
-        ctx.json(new ApiResponse<>(response, "Game state snapshot"));
     };
 }

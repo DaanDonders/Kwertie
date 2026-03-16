@@ -14,6 +14,9 @@ import com.kwertie.ui.domain.GameModeConfig;
 
 import javafx.animation.AnimationTimer;
 import javafx.application.Platform;
+import javafx.beans.binding.Bindings;
+import javafx.beans.property.IntegerProperty;
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
@@ -37,6 +40,8 @@ public class TypingHeroController extends BaseController {
     private HBox lanesContainer;
     @FXML
     private HBox lifeBar;
+    @FXML
+    private Label scoreLabel;
 
     private final GameModeConfig config;
 
@@ -61,6 +66,8 @@ public class TypingHeroController extends BaseController {
     private double hitZoneTop;
     private double hitZoneBottom;
 
+    private final IntegerProperty scoreProperty = new SimpleIntegerProperty();
+
     // ---------- Render Efficiency Helpers ----------
 
     private static final long BACKEND_POLL_INTERVAL_MS = 25;
@@ -82,6 +89,7 @@ public class TypingHeroController extends BaseController {
 
         lanes = new Pane[] { lane0, lane1, lane2, lane3 };
 
+        setupBindings();
         setupSession();
         setupInput();
         setupLayout();
@@ -89,6 +97,14 @@ public class TypingHeroController extends BaseController {
         initializeLaneLabels();
 
         startGameLoop();
+    }
+
+    private void setupBindings() {
+        if (scoreLabel != null) {
+            scoreLabel.textProperty().bind(Bindings.concat(scoreProperty));
+        }
+        scoreProperty.set(0);
+
     }
 
     private void setupSession() {
@@ -135,6 +151,7 @@ public class TypingHeroController extends BaseController {
                 runOnFxThread(() -> {
                     currentState = (TypingHeroGameState) update.getGameState();
                     applyFeedback(update.isCorrect() ? HitResult.HIT : HitResult.MISS);
+                    scoreProperty.set(update.getScore());
                 });
             });
         });
