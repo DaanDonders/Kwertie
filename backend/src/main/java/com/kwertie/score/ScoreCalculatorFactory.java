@@ -2,7 +2,6 @@ package com.kwertie.score;
 
 import com.kwertie.game.enums.GameMode;
 import com.kwertie.score.impl.FallingWordsScoreCalculator;
-import com.kwertie.score.impl.TypingHeroScoreCalculator;
 import com.kwertie.score.impl.TypingScoreCalculator;
 
 /**

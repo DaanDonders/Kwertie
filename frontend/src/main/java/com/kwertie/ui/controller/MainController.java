@@ -17,7 +17,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
-import javafx.util.Duration;
 
 /**
  * MainController
@@ -65,7 +64,7 @@ public class MainController extends BaseController {
                         .toList());
         gameModeComboBox.getSelectionModel().selectFirst();
 
-        difficultyComboBox.setItems(FXCollections.observableArrayList("EASY", "MEDIUM", "HARD"));
+        difficultyComboBox.setItems(FXCollections.observableArrayList("EASY", "MEDIUM", "HARD", "DIABOLICAL"));
         difficultyComboBox.getSelectionModel().selectFirst();
     }
 

@@ -35,16 +35,11 @@ public enum TypingDifficultyPreset {
                     8, 0.20,
                     9, 0.15,
                     10, 0.05)),
-    DIABOLICAL(30,
-            1,
-            3,
+    DIABOLICAL(120,
+            2,
+            2,
             Map.of(
-                    5, 0.20,
-                    6, 0.20,
-                    7, 0.20,
-                    8, 0.20,
-                    9, 0.15,
-                    10, 0.05));
+                    11, 1.0));
 
     private final TypingConfig config;
 

@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS main_word_list (
     word VARCHAR(255) NOT NULL,
     difficulty INTEGER NOT NULL CHECK (
         difficulty BETWEEN 1
-        AND 10
+        AND 11
     ),
     CONSTRAINT unique_word UNIQUE (word) -- De 'safety bit' tegen duplicaten
 );

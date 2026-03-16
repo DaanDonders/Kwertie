@@ -5263,3 +5263,405 @@ youth-reinvigoration,10
 youth-rejuvenation,10
 zero-gravity-adapted,10
 zero-gravity-suitable,10
+@Override,11
+public static,11
+void main(args),11
+String.valueOf,11
+Integer.valueOf,11
+List<String>,11
+"Map<K,V>",11
+System.out,11
+new ArrayList<>(),11
+Optional.of(),11
+stream().map(),11
+stream().find(),11
+@RestController,11
+@Autowired,11
+@Service,11
+@Repository,11
+Long.parseLong,11
+Double.valueOf,11
+Boolean.TRUE,11
+Collections.sort,11
+Arrays.asList,11
+Objects.equals,11
+LocalDate.now,11
+LocalTime.of,11
+Duration.of,11
+TimeUnit.SECONDS,11
+Thread.sleep,11
+AtomicLong,11
+ConcurrentMap,11
+synchronized,11
+volatile,11
+transient,11
+instanceof,11
+getClass(),11
+hashCode(),11
+toString(),11
+equals(obj),11
+super(),11
+this.value,11
+throw new,11
+try-catch,11
+finally{},11
+enum Color{},11
+interface,11
+abstract class,11
+implements,11
+extends,11
+@Value("${}"),11
+@Builder,11
+@Data,11
+@Slf4j,11
+log.info(),11
+log.error(),11
+Assert.notNull,11
+ResponseEntity,11
+HttpStatus.OK,11
+"const {a,b}",11
+export default,11
+import {x},11
+console.log(),11
+JSON.stringify,11
+JSON.parse,11
+Array.from(),11
+map(()=>),11
+filter(x=>),11
+"reduce((a,b))",11
+async await,11
+Promise.all(),11
+setTimeout(),11
+setInterval(),11
+document.get,11
+window.event,11
+localStorage,11
+sessionStorage,11
+fetch('/api'),11
+axios.get(),11
+Object.keys(),11
+Object.assign,11
+...spread,11
+templateLiteral,11
+`backticks`,11
+undefined,11
+typeof x,11
+useQuery(),11
+useState(),11
+useEffect(),11
+useContext(),11
+useRef(),11
+useMemo(),11
+useCallback(),11
+<Component />,11
+className="x",11
+onClick={fn},11
+def __init__,11
+self.value,11
+print(f"{}"),11
+import os,11
+import sys,11
+list_comp=[x],11
+dict_comp={k:v},11
+lambda x: x,11
+with open(),11
+@decorator,11
+class MyClass:,11
+async def,11
+await task,11
+NoneType,11
+"range(0,10)",11
+enumerate(),11
+"zip(a,b)",11
+pip install,11
+venv/bin,11
+__name__==main,11
+os.path.join,11
+SELECT *,11
+FROM table,11
+WHERE id=1,11
+JOIN table ON,11
+GROUP BY x,11
+ORDER BY y,11
+HAVING count,11
+INSERT INTO,11
+UPDATE set,11
+DELETE FROM,11
+DROP TABLE,11
+TRUNCATE x,11
+ALTER TABLE,11
+CREATE INDEX,11
+FOREIGN KEY,11
+PRIMARY KEY,11
+INNER JOIN,11
+LEFT JOIN,11
+"COALESCE(x,y)",11
+CAST(x AS),11
+DISTINCT,11
+LIMIT 10,11
+OFFSET 5,11
+UNION ALL,11
+EXPLAIN ANALYZE,11
+VACUUM FULL,11
+docker-compose,11
+docker ps -a,11
+docker build,11
+docker exec,11
+image: node:14,11
+ports: [80:80],11
+volumes: [],11
+ENTRYPOINT,11
+CMD ["npm"],11
+WORKDIR /app,11
+COPY . .,11
+ENV PORT=3000,11
+git status,11
+git commit -m,11
+git push origin,11
+git pull --rebase,11
+git checkout -b,11
+git merge,11
+git stash,11
+git log --oneline,11
+npm install,11
+npm start,11
+npm run build,11
+yarn add,11
+yarn dev,11
+ls -la,11
+cd /var/www,11
+mkdir -p,11
+rm -rf,11
+sudo su,11
+chmod 755,11
+chown user:grp,11
+curl -X POST,11
+grep -r "x",11
+tail -f,11
+cat file.txt,11
+ssh user@host,11
+ping google.com,11
+top -u user,11
+df -h,11
+ps aux | grep,11
+vim .bashrc,11
+nano config,11
+apt-get update,11
+brew install,11
+history | grep,11
+<div id="x">,11
+<span class="y">,11
+<a href="#">,11
+<img src="x" />,11
+<ul><li></li></ul>,11
+<table><tr>,11
+<input type="x">,11
+<form action="">,11
+<footer></footer>,11
+<header></header>,11
+<nav></nav>,11
+<style></style>,11
+<script></script>,11
+margin: 0 auto,11
+padding: 10px,11
+display: flex,11
+justify-content,11
+align-items,11
+flex-direction,11
+grid-template,11
+border-radius,11
+box-shadow,11
+background-color,11
+font-family,11
+text-align,11
+position: fixed,11
+z-index: 999,11
+opacity: 0.5,11
+cursor: pointer,11
+overflow: hidden,11
+transition: 1s,11
+@media (max-),11
+!important,11
+calc(100% - x),11
+"rgb(0,0,0)",11
+#ffffff,11
+vh/vw/em/rem,11
+var(--main),11
+api/v1/users,11
+/auth/login,11
+/user/:id,11
+/product/all,11
+GET /posts,11
+POST /create,11
+PUT /update,11
+DELETE /delete,11
+Bearer <token>,11
+Basic <auth>,11
+x-api-key,11
+Content-Type,11
+application/json,11
+multipart/form,11
+Access-Control,11
+Cache-Control,11
+Strict-Transport,11
+Set-Cookie,11
+404 Not Found,11
+500 Server Error,11
+200 OK,11
+201 Created,11
+403 Forbidden,11
+401 Unauthorized,11
+{"id": 1},11
+[{"x": "y"}],11
+true/false/null,11
+snake_case_var,11
+camelCaseVar,11
+PascalCaseVar,11
+kebab-case-var,11
+SCREAMING_SNAKE,11
+_internalVar,11
+$jqueryVar,11
+this.handle(),11
+super.init(),11
+void 0,11
+null != x,11
+x === y,11
+x !== y,11
+x && y || z,11
+!!x,11
+Math.PI,11
+Math.floor(),11
+Math.ceil(),11
+Number.MAX_VALUE,11
+Date.toISOString,11
+RegExp(/x/),11
+new Date(),11
+Array(10).fill,11
+Object.create,11
+isNan(x),11
+isFinite(x),11
+parseFloat(),11
+"parseInt(x, 10)",11
+decodeURI(),11
+encodeURI(),11
+escape(),11
+unescape(),11
+eval("x"),11
+debugger;,11
+use strict;,11
+console.table,11
+console.warn,11
+console.error,11
+console.time,11
+console.group,11
+while(true){},11
+for(let i=0;),11
+do{}while(),11
+switch(case),11
+default: break;,11
+continue;,11
+return false;,11
+yield x;,11
+next(),11
+done: true,11
+async*,11
+await*,11
+import.meta,11
+module.exports,11
+require('fs'),11
+__dirname,11
+__filename,11
+process.env,11
+process.exit(1),11
+buffer.from(),11
+stream.pipe(),11
+event.emit(),11
+event.on('x'),11
+callback(err),11
+next(error),11
+middleware(req),11
+res.send(),11
+res.json(),11
+req.params,11
+req.query,11
+req.body,11
+"test('x', () =>)",11
+"describe('x', ())",11
+expect(x).toBe(),11
+it('should x'),11
+beforeEach(()),11
+afterAll(()),11
+fixture.detect,11
+componentInstance,11
+debugByCss,11
+@Input() x: any,11
+@Output() y =,11
+EventEmitter(),11
+Observable.of(),11
+subscribe(x =>),11
+pipe(take(1)),11
+Subject(),11
+BehaviorSubject,11
+ReplaySubject,11
+Store.dispatch(),11
+Store.select(),11
+Effect.pipe(),11
+ActionReducer,11
+Selector,11
+NgModule,11
+Directive,11
+PipeTransform,11
+ViewChild,11
+HostListener,11
+ElementRef,11
+Renderer2,11
+HttpClientModule,11
+RouterModule,11
+FormsModule,11
+ReactiveForms,11
+Validators.req,11
+formControlName,11
+formGroup,11
+ngSubmit,11
+ngModel,11
+ngIf / ngFor,11
+ngSwitch,11
+ngTemplate,11
+ngContainer,11
+ngContent,11
+ngClass,11
+ngStyle,11
+ActivatedRoute,11
+Router.navigate,11
+CanActivate,11
+Interceptor,11
+Resolve,11
+Provider,11
+InjectionToken,11
+ValueProvider,11
+ClassProvider,11
+FactoryProvider,11
+LazyLoading,11
+Preloading,11
+AOT/JIT,11
+Ivy Engine,11
+Zone.js,11
+ChangeDetector,11
+MarkForCheck,11
+Detached,11
+AsyncPipe,11
+DecimalPipe,11
+CurrencyPipe,11
+DatePipe,11
+SlicePipe,11
+JsonPipe,11
+KeyValuePipe,11
+I18nPlural,11
+I18nSelect,11
+DomSanitizer,11
+SafeHtml,11
+SafeUrl,11
+HammerJS,11
+Protractor,11
+Karma/Jasmine,11
+Cypress.io,11

@@ -16,21 +16,21 @@ public enum TypingHeroDifficultyPreset {
                         0.02,
                         0.75,
                         0.92,
-                        7),
+                        5),
         HARD(0.55,
                         0.04,
                         0.7,
                         0.03,
                         0.75,
                         0.92,
-                        4),
+                        5),
         DIABOLICAL(0.55,
                         0.04,
                         0.7,
                         0.03,
                         0.75,
                         0.92,
-                        4);
+                        5);
 
         private final TypingHeroConfig config;
 
