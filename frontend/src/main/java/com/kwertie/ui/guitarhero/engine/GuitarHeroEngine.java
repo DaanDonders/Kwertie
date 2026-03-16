@@ -1,15 +1,15 @@
 package com.kwertie.ui.guitarhero.engine;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Random;
+
 import com.kwertie.ui.guitarhero.config.GuitarHeroSettings;
 import com.kwertie.ui.guitarhero.model.FallingLetter;
 import com.kwertie.ui.guitarhero.model.GameState;
 import com.kwertie.ui.guitarhero.model.HitResult;
 import com.kwertie.ui.guitarhero.model.Lane;
-
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Random;
 
 public class GuitarHeroEngine {
 

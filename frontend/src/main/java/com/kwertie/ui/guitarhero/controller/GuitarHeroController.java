@@ -1,15 +1,17 @@
 package com.kwertie.ui.guitarhero.controller;
 
 import com.kwertie.ui.controller.BaseController;
+import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.guitarhero.config.GuitarHeroSettings;
 import com.kwertie.ui.guitarhero.engine.GuitarHeroEngine;
 import com.kwertie.ui.guitarhero.model.FallingLetter;
 import com.kwertie.ui.guitarhero.model.GameState;
 import com.kwertie.ui.guitarhero.model.Lane;
+
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
-import javafx.scene.layout.Pane;
 import javafx.scene.control.Label;
+import javafx.scene.layout.Pane;
 
 public class GuitarHeroController extends BaseController {
 
@@ -26,16 +28,18 @@ public class GuitarHeroController extends BaseController {
 
     private GuitarHeroEngine engine;
     private AnimationTimer gameLoop;
-
     private long lastUpdate = 0;
 
     @FXML
     public void initialize() {
         lanes = new Pane[] { lane0, lane1, lane2, lane3 };
+    }
 
-        // Initialize engine with default settings
-        engine = new GuitarHeroEngine(GuitarHeroSettings.defaultSettings());
+    public void startGame(Difficulty difficulty) {
+        GuitarHeroSettings settings = GuitarHeroSettings.forDifficulty(difficulty);
+        engine = new GuitarHeroEngine(settings);
 
+        lastUpdate = 0;
         // Setup animation timer
         gameLoop = new AnimationTimer() {
             @Override
@@ -68,6 +72,7 @@ public class GuitarHeroController extends BaseController {
             for (FallingLetter note : lane.getLetters()) {
                 Label label = new Label(String.valueOf(note.getLetter()));
                 label.setStyle("-fx-text-fill: white; -fx-font-size: 24;");
+
                 // Convert normalized position (0.0 - 1.0) to pixel position
                 double y = note.getPosition() * lanePane.getHeight();
                 label.setLayoutY(y);

@@ -1,15 +1,12 @@
 package com.kwertie.ui.controller;
 
+import java.util.Arrays;
+
+import com.kwertie.api.dto.AddWordRequest;
 import com.kwertie.ui.application.NavigationManager;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameMode;
 import com.kwertie.ui.infrastructure.BackendService;
-
-import javafx.util.Duration;
-
-import java.util.Arrays;
-
-import com.kwertie.api.dto.AddWordRequest;
 
 import javafx.animation.ScaleTransition;
 import javafx.collections.FXCollections;
@@ -18,6 +15,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
+import javafx.util.Duration;
 
 /**
  * MainController
@@ -83,9 +81,9 @@ public class MainController extends BaseController {
     // Converteer geselecteerde string naar Difficulty enum
     private Difficulty getSelectedDifficulty() {
         return switch (difficultyComboBox.getValue().toLowerCase()) {
-            case "Easy" -> Difficulty.EASY;
-            case "Medium" -> Difficulty.MEDIUM;
-            case "Hard" -> Difficulty.HARD;
+            case "easy" -> Difficulty.EASY;
+            case "medium" -> Difficulty.MEDIUM;
+            case "hard" -> Difficulty.HARD;
             default -> Difficulty.EASY;
         };
     }

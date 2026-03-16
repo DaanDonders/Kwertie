@@ -108,6 +108,10 @@ public class NavigationManager {
             // Toon view in AppShell
             appShellController.setContent(view, true);
 
+            // Start Guitar Hero met geselecteerde difficulty 
+        if (controller instanceof GuitarHeroController guitarHeroController) {
+            guitarHeroController.startGame(difficulty);
+        }
             currentController = controller;
             return controller;
 
