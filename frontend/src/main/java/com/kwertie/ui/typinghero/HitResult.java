@@ -1,4 +1,4 @@
-package com.kwertie.ui.guitarhero.model;
+package com.kwertie.ui.typinghero;
 
 public enum HitResult {
     HIT,

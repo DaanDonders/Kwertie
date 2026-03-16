@@ -99,7 +99,6 @@ public class TypingController extends BaseController {
         GameStartRequest request = new GameStartRequest();
         request.setGameMode(config.getGameMode().name());
         request.setDifficulty(config.getDifficulty().name());
-        System.out.println(config.getDifficulty().name());
 
         backendService.startGame(request).thenAccept(update -> {
             runOnFxThread(() -> {

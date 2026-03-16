@@ -12,8 +12,8 @@ import com.kwertie.ui.controller.TypingResultController;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameMode;
 import com.kwertie.ui.domain.GameModeConfig;
-import com.kwertie.ui.guitarhero.controller.GuitarHeroController;
 import com.kwertie.ui.infrastructure.BackendService;
+import com.kwertie.ui.typinghero.TypingHeroController;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -69,8 +69,8 @@ public class NavigationManager {
         });
 
         // Registreer factory voor Guitar Hero game mode Result
-        controllerFactories.put(GameMode.GUITAR_HERO, config -> {
-            GuitarHeroController controller = new GuitarHeroController();
+        controllerFactories.put(GameMode.TYPING_HERO, config -> {
+            TypingHeroController controller = new TypingHeroController(config);
             controller.setBackendService(backendService);
             return controller;
         });

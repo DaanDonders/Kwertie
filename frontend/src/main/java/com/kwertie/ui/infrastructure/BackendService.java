@@ -13,6 +13,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.kwertie.api.dto.ApiResponse;
 import com.kwertie.api.dto.game.GameStartRequest;
 import com.kwertie.api.dto.game.GameUpdate;
+import com.kwertie.api.dto.game.LetterHitRequest;
 import com.kwertie.api.dto.game.WordSubmitRequest;
 import com.kwertie.api.dto.leaderboard.LeaderboardResponse;
 import com.kwertie.api.dto.leaderboard.SubmitScoreRequest;
@@ -104,6 +105,22 @@ public class BackendService {
                 new TypeReference<ApiResponse<ScoreCalculationResponse>>() {
                 });
     }
+
+    // ------------------------
+    // TypingHero / Letter Hero
+    // ------------------------
+    public CompletableFuture<GameUpdate> submitLetter(LetterHitRequest request) {
+        String endpoint = "/game/input?sessionId=" + request.sessionId();
+        return post(endpoint, request, new TypeReference<ApiResponse<GameUpdate>>() {
+        });
+    }
+
+    public CompletableFuture<GameUpdate> getGameState(UUID sessionId) {
+        String endpoint = "/game/state?sessionId=" + sessionId;
+        return get(endpoint, new TypeReference<ApiResponse<GameUpdate>>() {
+        });
+    }
+
     // ========================
     // Leaderboard
     // ========================
@@ -143,7 +160,7 @@ public class BackendService {
                     .thenApply(body -> {
                         try {
                             // Debug: raw JSON
-                            System.out.println("RAW GET " + endpoint + ": " + body);
+                            // System.out.println("RAW GET " + endpoint + ": " + body);
 
                             ApiResponse<TResponse> apiResponse = JsonParser.parse(body, typeRef);
                             return apiResponse != null ? apiResponse.getData() : null;
@@ -177,7 +194,8 @@ public class BackendService {
                     .thenApply(HttpResponse::body)
                     .thenApply(body -> {
                         try {
-                            System.out.println("RAW POST " + endpoint + ": " + body);
+                            // Debug: raw JSON
+                            // System.out.println("RAW POST " + endpoint + ": " + body);
 
                             ApiResponse<TResponse> apiResponse = JsonParser.parse(body, typeRef);
                             return apiResponse != null ? apiResponse.getData() : null;

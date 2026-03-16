@@ -31,6 +31,7 @@ public class GameController {
         app.post("/api/game/start", startGame);
         app.post("/api/game/input", processInput);
         app.post("/api/game/end", endGame);
+        app.get("api/game/state", getGameState);
     }
 
     private final Handler startGame = ctx -> {
@@ -116,5 +117,31 @@ public class GameController {
                 sessionId);
 
         ctx.json(new ApiResponse<>(response, "Game finished"));
+    };
+
+    private final Handler getGameState = ctx -> {
+        String sessionIdParam = ctx.queryParam("sessionId");
+
+        if (sessionIdParam == null) {
+            ctx.status(400).json(new ApiResponse<>(null, "Session ID required"));
+            return;
+        }
+
+        UUID sessionId = UUID.fromString(sessionIdParam);
+        GameSession session = gameService.getSession(sessionId);
+
+        if (session == null) {
+            ctx.status(404).json(new ApiResponse<>(null, "Session not found"));
+            return;
+        }
+
+        GameUpdate response = new GameUpdate(
+                sessionId,
+                false, // no new input
+                session.getGameState(),
+                0, // optional score
+                session.isGameOver());
+
+        ctx.json(new ApiResponse<>(response, "Game state snapshot"));
     };
 }

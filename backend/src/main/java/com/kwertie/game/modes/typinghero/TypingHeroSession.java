@@ -68,15 +68,17 @@ public class TypingHeroSession implements GameSession {
     @Override
     public GameState getGameState() {
         handleSpawning();
+        cleanupMissedLetters();
 
         List<LaneState> laneStates = lanes.stream()
                 .map(lane -> new LaneState(
+                        lane.getLaneIndex(),
                         lane.getLetters().stream()
                                 .map(l -> new FallingLetterState(
                                         l.getId(),
                                         l.getLetter(),
                                         l.getLaneIndex(),
-                                        (long) (l.getSpawnTime() * 1000), // convert back to milliseconds if needed
+                                        l.getSpawnTime(),
                                         config.baseSpeed()))
                                 .toList()))
                 .toList();
@@ -182,5 +184,29 @@ public class TypingHeroSession implements GameSession {
         }
 
         return HitResult.MISS;
+    }
+
+    private void cleanupMissedLetters() {
+        for (Lane lane : lanes) {
+
+            Iterator<FallingLetter> iter = lane.getLetters().iterator();
+
+            while (iter.hasNext()) {
+                FallingLetter letter = iter.next();
+
+                double pos = calculateLetterPosition(letter);
+
+                if (pos >= config.hitWindowEnd()) {
+
+                    iter.remove();
+
+                    stats.recordMiss();
+
+                    if (stats.getMissedWords() >= config.maxMisses()) {
+                        gameOver = true;
+                    }
+                }
+            }
+        }
     }
 }

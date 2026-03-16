@@ -1,6 +1,6 @@
-package com.kwertie.ui.guitarhero.config;
+package com.kwertie.ui.typinghero;
 
-public class GuitarHeroSettings {
+public class TypingHeroSettings {
 
     private final double baseSpeed;
     private final double speedIncreasePerSecond;
@@ -13,7 +13,7 @@ public class GuitarHeroSettings {
 
     private final int maxMisses;
 
-    public GuitarHeroSettings(double baseSpeed,
+    public TypingHeroSettings(double baseSpeed,
             double speedIncreasePerSecond,
             double baseSpawnInterval,
             double spawnAccelerationPerSecond,
@@ -29,8 +29,8 @@ public class GuitarHeroSettings {
         this.maxMisses = maxMisses;
     }
 
-    public static GuitarHeroSettings defaultSettings() {
-        return new GuitarHeroSettings(
+    public static TypingHeroSettings defaultSettings() {
+        return new TypingHeroSettings(
                 0.25,
                 0.02,
                 1.2,

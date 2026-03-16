@@ -12,7 +12,7 @@ public class Lane {
         this.index = i;
     }
 
-    public int getIndex() {
+    public int getLaneIndex() {
         return index;
     }
 
