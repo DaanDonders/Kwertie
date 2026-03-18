@@ -17,6 +17,7 @@ import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -104,6 +105,8 @@ public class TypingController extends BaseController {
         request.setGameMode(config.getGameMode().name());
         request.setDifficulty(config.getDifficulty().name());
 
+        cleanup();
+
         backendService.startGame(request).thenAccept(update -> {
             runOnFxThread(() -> {
                 // Store sessionId from backend
@@ -184,16 +187,25 @@ public class TypingController extends BaseController {
         startButton.setDisable(false);
         restartButton.setDisable(false);
 
-        // Create Enter listener to proceed to result screen
+        Scene scene = inputField.getScene(); // ✅ capture once
+
+        if (scene == null) {
+            return; // safety guard (rare but clean)
+        }
+
+        // Remove old listener if somehow still present (extra safety)
+        if (enterListener != null) {
+            scene.removeEventFilter(KeyEvent.KEY_PRESSED, enterListener);
+        }
+
         enterListener = event -> {
             if (event.getCode() == KeyCode.ENTER) {
-                inputField.getScene().removeEventFilter(KeyEvent.KEY_PRESSED, enterListener);
-                enterListener = null;
-
-                onTestResult(); // Keep your existing score calculation here for now
+                cleanup();
+                onTestResult();
             }
         };
-        inputField.getScene().addEventFilter(KeyEvent.KEY_PRESSED, enterListener);
+
+        scene.addEventFilter(KeyEvent.KEY_PRESSED, enterListener);
     }
 
     @FXML
@@ -215,6 +227,7 @@ public class TypingController extends BaseController {
                     });
         } else {
             // no active session, just start a new game
+            cleanup();
             startGame();
         }
     }
@@ -297,8 +310,11 @@ public class TypingController extends BaseController {
 
     // Cleanup any remaining event listeners (Enter key)
     public void cleanup() {
-        if (enterListener != null && inputField.getScene() != null) {
-            inputField.getScene().removeEventFilter(KeyEvent.KEY_PRESSED, enterListener);
+        if (enterListener != null) {
+            Scene scene = inputField.getScene();
+            if (scene != null) {
+                scene.removeEventFilter(KeyEvent.KEY_PRESSED, enterListener);
+            }
             enterListener = null;
         }
     }

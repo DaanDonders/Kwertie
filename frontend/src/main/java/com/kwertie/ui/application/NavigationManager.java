@@ -68,7 +68,7 @@ public class NavigationManager {
             return controller;
         });
 
-        // Registreer factory voor Guitar Hero game mode Result
+        // Registreer factory voor Typing Hero game mode Result
         controllerFactories.put(GameMode.TYPING_HERO, config -> {
             TypingHeroController controller = new TypingHeroController(config);
             controller.setBackendService(backendService);
