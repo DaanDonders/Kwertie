@@ -1,4 +1,4 @@
-package com.kwertie.ui;
+package com.kwertie.ui.domain;
 
 public class LeaderboardRow {
 

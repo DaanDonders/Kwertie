@@ -2,6 +2,7 @@ package com.kwertie.ui.controller;
 
 import com.kwertie.ui.application.AppScreen;
 import com.kwertie.ui.application.NavigationManager;
+import com.kwertie.ui.audio.SoundManager;
 
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -45,6 +46,9 @@ public class AppShellController {
                 "-fx-fill: rgba(0,245,255,0.06);" +
                         "-fx-effect: dropshadow(gaussian, rgba(0,245,255,0.15), 40, 0.5, 0, 0);" +
                         "-fx-letter-spacing: 4%;");
+
+        SoundManager.playBackgroundMusic("main_background");
+
     }
 
     private NavigationManager navigation;
@@ -55,10 +59,14 @@ public class AppShellController {
 
         // Home-knop navigeert naar main screen
         homeButton.setOnAction(e -> {
+            SoundManager.playClick();
+
             if (this.navigation != null) {
                 this.navigation.goTo(AppScreen.MAIN);
             }
         });
+
+        homeButton.setOnMouseEntered(e -> SoundManager.playHover());
 
         // Settings-knop placeholder voor toekomstige functionaliteit
         settingsButton.setOnAction(e -> {

@@ -7,7 +7,7 @@ import com.kwertie.api.dto.leaderboard.LeaderboardEntry;
 import com.kwertie.api.dto.leaderboard.LeaderboardResponse;
 import com.kwertie.api.dto.leaderboard.SubmitScoreRequest;
 import com.kwertie.api.dto.score.ScoreCalculationResponse;
-import com.kwertie.ui.LeaderboardRow;
+import com.kwertie.ui.domain.LeaderboardRow;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
