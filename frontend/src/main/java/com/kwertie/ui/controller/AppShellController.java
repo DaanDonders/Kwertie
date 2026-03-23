@@ -48,7 +48,6 @@ public class AppShellController {
                         "-fx-letter-spacing: 4%;");
 
         SoundManager.playBackgroundMusic("main_background");
-
     }
 
     private NavigationManager navigation;
@@ -64,6 +63,7 @@ public class AppShellController {
             if (this.navigation != null) {
                 this.navigation.goTo(AppScreen.MAIN);
             }
+            SoundManager.playBackgroundMusic("main_background");
         });
 
         homeButton.setOnMouseEntered(e -> SoundManager.playHover());

@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.EnumMap;
 import java.util.function.Function;
 
+import com.kwertie.ui.audio.SoundManager;
 import com.kwertie.ui.controller.AppShellController;
 import com.kwertie.ui.controller.BaseController;
 import com.kwertie.ui.controller.FallingWordsController;
@@ -107,6 +108,8 @@ public class NavigationManager {
 
             // Toon view in AppShell
             appShellController.setContent(view, true);
+            if (mode == GameMode.TYPING_HERO)
+                SoundManager.playBackgroundMusic("typinghero_background");
 
             currentController = controller;
             return controller;

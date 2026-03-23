@@ -31,16 +31,19 @@ public class SoundManager {
     private void loadSounds() {
         // UI sounds
         sounds.put("click", loadMedia("/sounds/ui/ui_click_v1.wav"));
-        sounds.put("hover", loadMedia("/sounds/ui/ui_hover_v1.wav"));
+        sounds.put("hover", loadMedia("/sounds/ui/ui_hover_v3.wav"));
         sounds.put("open", loadMedia("/sounds/ui/ui_open_menu_v1.wav"));
         sounds.put("click_menu", loadMedia("/sounds/ui/ui_click_menu_v1.wav"));
-        sounds.put("success", loadMedia("/sounds/ui/ui_correct_v1.wav"));
+        sounds.put("success", loadMedia("/sounds/ui/ui_correct_v2.wav"));
         sounds.put("error", loadMedia("/sounds/ui/ui_incorrect_v1.wav"));
+        sounds.put("advance", loadMedia("/sounds/ui/ui_correct_v1.wav"));
+        sounds.put("show", loadMedia("/sounds/ui/ui_show_v1.wav"));
 
         // Gameplay sounds
         sounds.put("hit_correct", loadMedia("/sounds/gameplay/game_correct_letter_v1.wav"));
         sounds.put("hit_incorrect", loadMedia("/sounds/gameplay/game_incorrect_v1.wav"));
         sounds.put("missed", loadMedia("/sounds/gameplay/game_missed_letter_v1.wav"));
+        sounds.put("game_over", loadMedia("/sounds/gameplay/game_game_over_v1.wav"));
 
         // Background music
         sounds.put("typing_background", loadMedia("/music/typing_background.mp3"));
@@ -84,6 +87,14 @@ public class SoundManager {
         INSTANCE.playSound("error", UI_VOLUME);
     }
 
+    public static void playAdvance() {
+        INSTANCE.playSound("advance", UI_VOLUME);
+    }
+
+    public static void playShow() {
+        INSTANCE.playSound("show", UI_VOLUME);
+    }
+
     // --------------------------
     // Gameplay Sounds
     // --------------------------
@@ -99,21 +110,33 @@ public class SoundManager {
         INSTANCE.playSound("missed", GAMEPLAY_VOLUME);
     }
 
+    public static void playGameOver() {
+        INSTANCE.playSound("game_over", GAMEPLAY_VOLUME);
+    }
+
     // --------------------------
     // Background Music
     // --------------------------
     public static void playBackgroundMusic(String trackKey) {
-        if (INSTANCE.backgroundMusic != null) {
+        Media track = INSTANCE.sounds.get(trackKey);
+        if (track == null)
+            return;
+
+        // If same track already playing → do nothing
+        if (INSTANCE.backgroundMusic != null &&
+                INSTANCE.backgroundMusic.getMedia() == track) {
             return;
         }
 
-        Media track = INSTANCE.sounds.get(trackKey);
-        if (track != null) {
-            INSTANCE.backgroundMusic = new MediaPlayer(track);
-            INSTANCE.backgroundMusic.setCycleCount(MediaPlayer.INDEFINITE);
-            INSTANCE.backgroundMusic.setVolume(MUSIC_VOLUME);
-            INSTANCE.backgroundMusic.play();
+        // Stop current music if exists
+        if (INSTANCE.backgroundMusic != null) {
+            INSTANCE.backgroundMusic.stop();
         }
+
+        INSTANCE.backgroundMusic = new MediaPlayer(track);
+        INSTANCE.backgroundMusic.setCycleCount(MediaPlayer.INDEFINITE);
+        INSTANCE.backgroundMusic.setVolume(MUSIC_VOLUME);
+        INSTANCE.backgroundMusic.play();
     }
 
     public void stopBackgroundMusic() {

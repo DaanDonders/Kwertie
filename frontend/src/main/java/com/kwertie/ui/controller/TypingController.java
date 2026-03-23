@@ -8,6 +8,7 @@ import com.kwertie.api.dto.game.WordSubmitRequest;
 import com.kwertie.api.gamestate.typing.TypingGameState;
 import com.kwertie.ui.application.GameEndListener;
 import com.kwertie.ui.application.NavigationManager;
+import com.kwertie.ui.audio.SoundManager;
 import com.kwertie.ui.domain.GameModeConfig;
 
 import javafx.animation.AnimationTimer;
@@ -146,10 +147,12 @@ public class TypingController extends BaseController {
                 wordLabel.getStyleClass().removeAll("word-correct", "word-wrong");
 
                 if (update.isCorrect()) {
+                    SoundManager.playSuccess();
                     succesfulWords++;
                     wordsTypedProperty.set(succesfulWords);
                     wordLabel.getStyleClass().add("word-correct");
                 } else {
+                    SoundManager.playError();
                     missedWords++;
                     wordLabel.getStyleClass().add("word-wrong");
                 }
@@ -180,6 +183,7 @@ public class TypingController extends BaseController {
     }
 
     private void triggerGameOver() {
+        SoundManager.playGameOver();
         inputField.setDisable(true);
         gameOverLabel.setVisible(true);
         pressEnterLabel.setVisible(true);
@@ -200,6 +204,7 @@ public class TypingController extends BaseController {
 
         enterListener = event -> {
             if (event.getCode() == KeyCode.ENTER) {
+                SoundManager.playAdvance();
                 cleanup();
                 onTestResult();
             }
@@ -275,6 +280,19 @@ public class TypingController extends BaseController {
         if (scoreLabel != null) {
             scoreLabel.textProperty().bind(Bindings.concat(scoreProperty));
         }
+
+        startButton.setOnMouseEntered(e -> SoundManager.playHover());
+        startButton.setOnAction(e -> {
+            SoundManager.playClick();
+            startGame();
+        });
+
+        restartButton.setOnMouseEntered(e -> SoundManager.playHover());
+        restartButton.setOnAction(e -> {
+            SoundManager.playClick();
+            restartGame();
+        });
+
     }
 
     // Setter for GameEndListener
