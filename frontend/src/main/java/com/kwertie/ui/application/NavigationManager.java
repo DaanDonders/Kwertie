@@ -79,6 +79,7 @@ public class NavigationManager {
                         config.getDifficulty());
                 if (resultController != null)
                     resultController.setResponse(response);
+                SoundManager.playBackgroundMusic("main_background");
             });
             return controller;
         });
