@@ -9,6 +9,7 @@ import com.kwertie.api.dto.game.LetterHitRequest;
 import com.kwertie.api.gamestate.typinghero.FallingLetterState;
 import com.kwertie.api.gamestate.typinghero.LaneState;
 import com.kwertie.api.gamestate.typinghero.TypingHeroGameState;
+import com.kwertie.ui.application.GameEndListener;
 import com.kwertie.ui.controller.BaseController;
 import com.kwertie.ui.domain.GameModeConfig;
 
@@ -68,6 +69,8 @@ public class TypingHeroController extends BaseController {
 
     private final IntegerProperty scoreProperty = new SimpleIntegerProperty();
 
+    private GameEndListener gameEndListener;
+
     // ---------- Render Efficiency Helpers ----------
 
     private static final long BACKEND_POLL_INTERVAL_MS = 25;
@@ -104,7 +107,11 @@ public class TypingHeroController extends BaseController {
             scoreLabel.textProperty().bind(Bindings.concat(scoreProperty));
         }
         scoreProperty.set(0);
+    }
 
+    // Setter for GameEndListener
+    public void setGameEndListener(GameEndListener listener) {
+        this.gameEndListener = listener;
     }
 
     private void setupSession() {
@@ -125,6 +132,7 @@ public class TypingHeroController extends BaseController {
 
                 // Initialize frontend state with first snapshot
                 currentState = (TypingHeroGameState) update.getGameState();
+
                 render(currentState);
 
                 // Enable input
@@ -140,7 +148,7 @@ public class TypingHeroController extends BaseController {
 
         hitZone.setOnKeyTyped(event -> {
 
-            if (currentState == null || currentState.gameOver())
+            if (currentState == null || currentState.gameOver() || sessionId == null)
                 return;
 
             char typed = event.getCharacter().charAt(0);
@@ -150,8 +158,14 @@ public class TypingHeroController extends BaseController {
             backendService.submitLetter(request).thenAccept(update -> {
                 runOnFxThread(() -> {
                     currentState = (TypingHeroGameState) update.getGameState();
+
                     applyFeedback(update.isCorrect() ? HitResult.HIT : HitResult.MISS);
                     scoreProperty.set(update.getScore());
+
+                    if (currentState != null && currentState.gameOver()) {
+                        gameLoop.stop();
+                        handleGameOver();
+                    }
                 });
             });
         });
@@ -204,16 +218,30 @@ public class TypingHeroController extends BaseController {
                         latestState = (TypingHeroGameState) update.getGameState();
                     });
                 }
+
                 if (latestState != null) {
                     render(latestState);
                 }
+
                 if (latestState != null && latestState.gameOver()) {
-                    stop(); // TODO: trigger result screen
+                    gameLoop.stop();
+                    handleGameOver();
                 }
             }
         };
 
         gameLoop.start();
+    }
+
+    private void handleGameOver() {
+        if (sessionId == null)
+            return; // safety check
+
+        backendService.endGame(sessionId).thenAccept(response -> {
+            if (response != null && gameEndListener != null) {
+                runOnFxThread(() -> gameEndListener.onGameEnd(response));
+            }
+        });
     }
 
     // ---------- Layout ----------
