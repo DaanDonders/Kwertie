@@ -72,6 +72,13 @@ public class NavigationManager {
         controllerFactories.put(GameMode.TYPING_HERO, config -> {
             TypingHeroController controller = new TypingHeroController(config);
             controller.setBackendService(backendService);
+            controller.setGameEndListener(response -> {
+                TypingResultController resultController = (TypingResultController) startGame(
+                        GameMode.TYPING_RESULT,
+                        config.getDifficulty());
+                if (resultController != null)
+                    resultController.setResponse(response);
+            });
             return controller;
         });
     }

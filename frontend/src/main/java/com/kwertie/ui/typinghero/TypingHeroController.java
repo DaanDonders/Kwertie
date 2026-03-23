@@ -6,13 +6,11 @@ import java.util.UUID;
 
 import com.kwertie.api.dto.game.GameStartRequest;
 import com.kwertie.api.dto.game.LetterHitRequest;
-import com.kwertie.api.dto.score.ScoreCalculationResponse;
 import com.kwertie.api.gamestate.typinghero.FallingLetterState;
 import com.kwertie.api.gamestate.typinghero.LaneState;
 import com.kwertie.api.gamestate.typinghero.TypingHeroGameState;
+import com.kwertie.ui.application.GameEndListener;
 import com.kwertie.ui.controller.BaseController;
-import com.kwertie.ui.controller.TypingResultController;
-import com.kwertie.ui.domain.GameMode;
 import com.kwertie.ui.domain.GameModeConfig;
 
 import javafx.animation.AnimationTimer;
@@ -71,6 +69,8 @@ public class TypingHeroController extends BaseController {
 
     private final IntegerProperty scoreProperty = new SimpleIntegerProperty();
 
+    private GameEndListener gameEndListener;
+
     // ---------- Render Efficiency Helpers ----------
 
     private static final long BACKEND_POLL_INTERVAL_MS = 25;
@@ -81,8 +81,6 @@ public class TypingHeroController extends BaseController {
     private boolean hitZoneCurrentlyGlowing = false;
 
     private int lastVisibleLives = -1;
-
-    private boolean resultShown = false;
 
     public TypingHeroController(GameModeConfig config) {
         this.config = config;
@@ -109,7 +107,11 @@ public class TypingHeroController extends BaseController {
             scoreLabel.textProperty().bind(Bindings.concat(scoreProperty));
         }
         scoreProperty.set(0);
+    }
 
+    // Setter for GameEndListener
+    public void setGameEndListener(GameEndListener listener) {
+        this.gameEndListener = listener;
     }
 
     private void setupSession() {
@@ -130,7 +132,6 @@ public class TypingHeroController extends BaseController {
 
                 // Initialize frontend state with first snapshot
                 currentState = (TypingHeroGameState) update.getGameState();
-                latestState = currentState;
 
                 render(currentState);
 
@@ -147,33 +148,22 @@ public class TypingHeroController extends BaseController {
 
         hitZone.setOnKeyTyped(event -> {
 
-    if (currentState == null || currentState.gameOver() || sessionId == null) {
+            if (currentState == null || currentState.gameOver() || sessionId == null)
                 return;
-            }
 
-            String character = event.getCharacter();
-            if (character == null || character.isBlank()) {
-                return;
-            }
             char typed = event.getCharacter().charAt(0);
 
             LetterHitRequest request = new LetterHitRequest(sessionId.toString(), String.valueOf(typed));
 
             backendService.submitLetter(request).thenAccept(update -> {
                 runOnFxThread(() -> {
-                    if (update == null) {
-                        System.err.println("Failed to submit letter");
-                        return;
-                    }
-
                     currentState = (TypingHeroGameState) update.getGameState();
-                    latestState = currentState;
 
                     applyFeedback(update.isCorrect() ? HitResult.HIT : HitResult.MISS);
                     scoreProperty.set(update.getScore());
 
                     if (currentState != null && currentState.gameOver()) {
-                        stopGameLoop();
+                        gameLoop.stop();
                         handleGameOver();
                     }
                 });
@@ -225,19 +215,16 @@ public class TypingHeroController extends BaseController {
                     lastBackendPollTime = nowMs;
 
                     backendService.getGameState(sessionId).thenAccept(update -> {
-                        if (update != null && update.getGameState() != null) {
-                            latestState = (TypingHeroGameState) update.getGameState();
-                        }
+                        latestState = (TypingHeroGameState) update.getGameState();
                     });
                 }
 
                 if (latestState != null) {
-                    currentState = latestState;
                     render(latestState);
                 }
 
                 if (latestState != null && latestState.gameOver()) {
-                    stopGameLoop();
+                    gameLoop.stop();
                     handleGameOver();
                 }
             }
@@ -246,40 +233,17 @@ public class TypingHeroController extends BaseController {
         gameLoop.start();
     }
 
-        private void stopGameLoop() {
-        if (gameLoop != null) {
-            gameLoop.stop();
-        }
-    }
-
     private void handleGameOver() {
-        if (resultShown || sessionId == null) {
-            return;
-        }
-        resultShown = true;
+        if (sessionId == null)
+            return; // safety check
 
         backendService.endGame(sessionId).thenAccept(response -> {
-            runOnFxThread(() -> {
-                if (response == null) {
-                    System.err.println("Failed to end Typing Hero game.");
-                    return;
-                }
-
-                openResultScreen(response);
-            });
+            if (response != null && gameEndListener != null) {
+                runOnFxThread(() -> gameEndListener.onGameEnd(response));
+            }
         });
     }
 
-    private void openResultScreen(ScoreCalculationResponse response) {
-        TypingResultController resultController =
-                (TypingResultController) navigation.startGame(GameMode.TYPING_RESULT, config.getDifficulty());
-
-        if (resultController != null) {
-            resultController.setResponse(response);
-        } else {
-            System.err.println("Failed to open result screen.");
-        }
-    }
     // ---------- Layout ----------
 
     private void updateLayout() {
@@ -452,7 +416,7 @@ public class TypingHeroController extends BaseController {
 
         String current = result == HitResult.HIT ? "hit"
                 : result == HitResult.MISS ? "miss"
-                : null;
+                        : null;
 
         if (current == null)
             return;
