@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.EnumMap;
 import java.util.function.Function;
 
+import com.kwertie.ui.audio.SoundManager;
 import com.kwertie.ui.controller.AppShellController;
 import com.kwertie.ui.controller.BaseController;
 import com.kwertie.ui.controller.FallingWordsController;
@@ -68,7 +69,7 @@ public class NavigationManager {
             return controller;
         });
 
-        // Registreer factory voor Guitar Hero game mode Result
+        // Registreer factory voor Typing Hero game mode Result
         controllerFactories.put(GameMode.TYPING_HERO, config -> {
             TypingHeroController controller = new TypingHeroController(config);
             controller.setBackendService(backendService);
@@ -114,6 +115,8 @@ public class NavigationManager {
 
             // Toon view in AppShell
             appShellController.setContent(view, true);
+            if (mode == GameMode.TYPING_HERO)
+                SoundManager.playBackgroundMusic("typinghero_background");
 
             currentController = controller;
             return controller;

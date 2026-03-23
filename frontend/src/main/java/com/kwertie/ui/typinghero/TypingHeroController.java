@@ -10,6 +10,7 @@ import com.kwertie.api.gamestate.typinghero.FallingLetterState;
 import com.kwertie.api.gamestate.typinghero.LaneState;
 import com.kwertie.api.gamestate.typinghero.TypingHeroGameState;
 import com.kwertie.ui.application.GameEndListener;
+import com.kwertie.ui.audio.SoundManager;
 import com.kwertie.ui.controller.BaseController;
 import com.kwertie.ui.domain.GameModeConfig;
 
@@ -157,6 +158,7 @@ public class TypingHeroController extends BaseController {
 
             backendService.submitLetter(request).thenAccept(update -> {
                 runOnFxThread(() -> {
+                    SoundManager.playGameplayHit(update.isCorrect());
                     currentState = (TypingHeroGameState) update.getGameState();
 
                     applyFeedback(update.isCorrect() ? HitResult.HIT : HitResult.MISS);
@@ -387,6 +389,7 @@ public class TypingHeroController extends BaseController {
         int visibleLives = lifeBar.getChildren().size() - misses;
 
         if (misses > previousMisses) {
+            SoundManager.playMissedLetter();
             applyFeedback(HitResult.MISS);
         }
         previousMisses = misses;

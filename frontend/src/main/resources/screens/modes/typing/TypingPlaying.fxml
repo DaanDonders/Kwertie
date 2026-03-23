@@ -27,7 +27,7 @@
 
     <!-- Word label -->
     <Label fx:id="wordLabel"
-      text="EXAMPLE"
+      text="READY?"
       styleClass="game-word-label"
       prefWidth="800"
       prefHeight="150"

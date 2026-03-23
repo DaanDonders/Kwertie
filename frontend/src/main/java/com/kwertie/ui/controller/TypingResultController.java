@@ -7,7 +7,8 @@ import com.kwertie.api.dto.leaderboard.LeaderboardEntry;
 import com.kwertie.api.dto.leaderboard.LeaderboardResponse;
 import com.kwertie.api.dto.leaderboard.SubmitScoreRequest;
 import com.kwertie.api.dto.score.ScoreCalculationResponse;
-import com.kwertie.ui.LeaderboardRow;
+import com.kwertie.ui.audio.SoundManager;
+import com.kwertie.ui.domain.LeaderboardRow;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -63,6 +64,9 @@ public class TypingResultController extends BaseController {
         setupLeaderboardTable();
         setupUsernameEnterKey();
         updateUI();
+
+        submitButton.setOnMouseClicked(e -> SoundManager.playClick());
+        submitButton.setOnMouseEntered(e -> SoundManager.playHover());
     }
 
     // Injecteer backend response en update UI
@@ -95,7 +99,10 @@ public class TypingResultController extends BaseController {
 
         SubmitScoreRequest request = buildRequest(username, scoreResponse.getSessionId());
         backendService.submitScore(request)
-                .thenAccept(response -> Platform.runLater(() -> renderLeaderboard(response, username, score)))
+                .thenAccept(response -> Platform.runLater(() -> {
+                    SoundManager.playShow();
+                    renderLeaderboard(response, username, score);
+                }))
                 .exceptionally(ex -> {
                     Platform.runLater(() -> {
                         if (usernameErrorLabel != null) {

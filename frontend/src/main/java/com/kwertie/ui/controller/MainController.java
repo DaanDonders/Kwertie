@@ -2,6 +2,7 @@ package com.kwertie.ui.controller;
 
 import com.kwertie.api.dto.wordlist.AddWordRequest;
 import com.kwertie.ui.application.NavigationManager;
+import com.kwertie.ui.audio.SoundManager;
 import com.kwertie.ui.domain.Difficulty;
 import com.kwertie.ui.domain.GameMode;
 import com.kwertie.ui.infrastructure.BackendService;
@@ -54,6 +55,7 @@ public class MainController extends BaseController {
         // Stel ChoiceBoxes en play button in
         setupChoiceBoxes();
         setupPlayButton();
+
     }
 
     // Vul ChoiceBoxes met opties en selecteer eerste item
@@ -66,17 +68,38 @@ public class MainController extends BaseController {
 
         difficultyComboBox.setItems(FXCollections.observableArrayList("EASY", "MEDIUM", "HARD", "DIABOLICAL"));
         difficultyComboBox.getSelectionModel().selectFirst();
+
+        // Hover
+        gameModeComboBox.setOnMouseEntered(e -> SoundManager.playHover());
+        difficultyComboBox.setOnMouseEntered(e -> SoundManager.playHover());
+
+        // Open
+        gameModeComboBox.showingProperty().addListener((obs, wasShowing, isShowing) -> {
+            if (isShowing)
+                SoundManager.playOpen();
+        });
+        difficultyComboBox.showingProperty().addListener((obs, wasShowing, isShowing) -> {
+            if (isShowing)
+                SoundManager.playOpen();
+        });
+
+        // Selection
+        gameModeComboBox.setOnAction(e -> SoundManager.playClickMenu());
+        difficultyComboBox.setOnAction(e -> SoundManager.playClickMenu());
     }
 
     // Stel action handler in voor playButton
     private void setupPlayButton() {
         playButton.setOnAction(e -> {
+            SoundManager.playClick();
             GameMode selectedMode = gameModeComboBox.getValue();
             Difficulty difficulty = getSelectedDifficulty();
 
             // Start spel via NavigationManager
             navigation.startGame(selectedMode, difficulty);
         });
+
+        playButton.setOnMouseEntered(e -> SoundManager.playHover());
     }
 
     // Converteer geselecteerde string naar Difficulty enum
@@ -86,7 +109,7 @@ public class MainController extends BaseController {
 
     @FXML
     private void toggleWordPanel() {
-
+        SoundManager.playOpen();
         if (!wordPanel.isVisible()) {
             wordPanel.setVisible(true);
             wordPanel.setManaged(true);
@@ -114,7 +137,13 @@ public class MainController extends BaseController {
     }
 
     @FXML
+    private void handleAddWordHover() {
+        SoundManager.playHover();
+    }
+
+    @FXML
     private void addWord() {
+        SoundManager.playClick();
         String word = wordField.getText();
 
         if (word == null || word.isBlank() || word.length() > 50) {
@@ -135,4 +164,5 @@ public class MainController extends BaseController {
         System.out.println("Toegevoegd woord: " + word);
         wordField.clear();
     }
+
 }

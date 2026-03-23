@@ -61,7 +61,8 @@
       prefWidth="100" prefHeight="100"
       minWidth="100" minHeight="100"
       maxWidth="100" maxHeight="100"
-      onAction="#toggleWordPanel">
+      onAction="#toggleWordPanel"
+      onMouseEntered="#handleAddWordHover">
 
       <graphic>
         <SVGPath styleClass="icon-shape"
@@ -108,6 +109,7 @@
 
     <!-- Button -->
     <Button onAction="#addWord"
+      onMouseEntered="#handleAddWordHover"
       styleClass="app-button"
       prefWidth="40"
       prefHeight="40"
