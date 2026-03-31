@@ -178,12 +178,53 @@ public class TypingHeroSession implements GameSession {
             }
         }
 
+        removeIncorrectOrOutOfWindowLetter(input);
         stats.recordMiss();
         if (stats.getMissedWords() >= config.maxMisses()) {
             gameOver = true;
         }
 
         return HitResult.MISS;
+    }
+
+    private boolean removeIncorrectOrOutOfWindowLetter(char input) {
+
+        for (Lane lane : lanes) {
+            Iterator<FallingLetter> iter = lane.getLetters().iterator();
+            while (iter.hasNext()) {
+                FallingLetter letter = iter.next();
+                double pos = calculateLetterPosition(letter);
+                if (pos < config.hitWindowStart() || pos > config.hitWindowEnd()) {
+                    if (input == letter.getLetter()) {
+                        iter.remove();
+                        return true;
+                    }
+                }
+            }
+        }
+
+        for (Lane lane : lanes) {
+            Iterator<FallingLetter> iter = lane.getLetters().iterator();
+            while (iter.hasNext()) {
+                FallingLetter letter = iter.next();
+                double pos = calculateLetterPosition(letter);
+                if (pos >= config.hitWindowStart() && pos <= config.hitWindowEnd()) {
+                    iter.remove();
+                    return true;
+                }
+            }
+        }
+
+        for (Lane lane : lanes) {
+            Iterator<FallingLetter> iter = lane.getLetters().iterator();
+            if (iter.hasNext()) {
+                iter.next();
+                iter.remove();
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private void cleanupMissedLetters() {
