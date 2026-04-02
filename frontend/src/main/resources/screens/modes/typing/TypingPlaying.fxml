@@ -132,7 +132,7 @@
     StackPane.alignment="TOP_LEFT">
 
     <StackPane.margin>
-      <Insets top="240" left="50" />
+      <Insets top="240" left="60" />
     </StackPane.margin>
 
     <Label fx:id="timerLabel"
