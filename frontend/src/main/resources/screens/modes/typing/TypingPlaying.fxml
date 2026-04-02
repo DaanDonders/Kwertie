@@ -85,20 +85,17 @@
 
     <!-- Start button -->
     <Button fx:id="startButton"
+      text="Start Game"
       onAction="#startGame"
       styleClass="icon-button"
-      prefWidth="80"
+      prefWidth="160"
       prefHeight="80"
-      minWidth="80"
+      minWidth="160"
       minHeight="80"
-      maxWidth="80"
+      maxWidth="160"
       maxHeight="80">
 
-      <graphic>
-        <SVGPath
-          content="M0 45V0L35 22.5L0 45ZM6.36364 33.2679L23.0682 22.5L6.36364 11.7321V33.2679Z"
-          styleClass="play-icon" />
-      </graphic>
+
     </Button>
 
     <!-- Restart button -->

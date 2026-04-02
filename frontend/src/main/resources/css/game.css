@@ -66,8 +66,17 @@
 
 .icon-button {
     -fx-background-color: transparent;
-    -fx-border-color: transparent;
+    -fx-border-color: #00f5ff;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
     -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 245, 255, 0.35), 4, 0.3, 0, 0);
+
+    /* tekst */
+    -fx-text-fill: #00F5FF;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
 }
 
 .icon-button:hover {

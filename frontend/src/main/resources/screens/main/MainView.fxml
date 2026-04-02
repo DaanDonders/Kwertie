@@ -47,10 +47,8 @@
       <padding>
         <Insets top="0" right="0" bottom="0" left="10" />
       </padding>
-      <graphic>
-        <SVGPath content="M320-200v-560l440 280-440 280Zm80-280Zm0 134 210-134-210-134v268Z"
-          scaleX="0.12" scaleY="0.12"
-          fill="#00F5FF" />
+      <graphic> 
+      <SVGPath content="M320-200v-560l440 280-440 280Zm80-280Zm0 134 210-134-210-134v268Z" scaleX="0.12" scaleY="0.12" fill="#00F5FF" /> 
       </graphic>
     </Button>
 
